@@ -12,8 +12,8 @@ The person gets the ledger at the close of every investigation. The formal repor
 The close starts when the closing checkpoint is filed: its reply normally gives `ledger_download`. Do not write the Synthesis or the Final status before that. The gateway can send the work on after a checkpoint, and blocks written before the last results describe an earlier state. Do these steps in this order:
 
 1. **Record every task** in the ledger: each task that the investigation ran, by its full task id, with its result.
-2. **Write the Synthesis section** (format in section 2) and then **the Final status block** (format in section 3), from the state of the work now, as the last two sections of the ledger. Add them at the end of the file with an append (`cat >> "<ledger path>" <<'EOF'`): never write the whole file again. If you wrote either one earlier, replace it: first copy the ledger to `"<ledger path>.bak"`, then remove the old one. Read before you patch (`geo-investigation-ledger`, Rules): a heading written twice keeps the report from starting. If an edit fails, copy the `.bak` back. Check the result with `grep -n '^## '` and `wc -c`. If the ledger is damaged, do not build it again from memory: restore the `.bak`, or tell the person that the gateway kept the copy from the closing checkpoint and that the report uses that copy if the ledger is lost. Write nothing after the Final status block.
-3. **Give the person the synthesis** in your closing message, in plain words, before the ledger download. Give it at every close, also when the person does not ask for a report. Write it from the Synthesis section: how the results combine, what the key figures show, the provenance, the open questions with their competing readings and tests, and what was not in scope. Do not use ledger labels or ids in it, not even as citations in brackets: write each hypothesis and uncertainty by its content. The ledger that the person downloads carries the ids. This rule replaces the citation rule of your prompt for this one message.
+2. **Write the Synthesis section** (format in section 2) and then **the Final status block** (format in section 3), from the state of the work now, as the last two sections of the ledger. If you wrote either one earlier, replace it with the recipe of `geo-investigation-ledger`. Before the close and after it, change existing text only with that recipe, after you copy the ledger to `"<ledger path>.bak"`. Add new sections at the end with an append (`cat >> "<ledger path>" <<'EOF'`). Never build the file again from memory. Read before you patch (`geo-investigation-ledger`, Rules): a heading written twice keeps the report from starting. If an edit fails, copy the `.bak` back. Check the result with `grep -n '^## '` and `wc -c`. If the ledger is damaged, do not build it again from memory: restore the `.bak`, or tell the person that the gateway kept the copy from the closing checkpoint and that the report uses that copy if the ledger is lost. Write nothing after the Final status block.
+3. **Give the person the synthesis** in your closing message, in plain words, before the ledger download. Give it at every close, also when the person does not ask for a report. Write it from the Synthesis section: how the results combine, what the key figures show, the provenance, the open questions with their competing readings and tests, and what was not in scope. Do not use ledger labels or ids in it, not even as citations in brackets: write each hypothesis and uncertainty by its content. The ledger that the person downloads carries the ids. This rule replaces the citation rule of your prompt for this one message. Show the figures that carry the main conclusion: Copy up to six lines from `close_figures` in the closing checkpoint's reply. If it gives fewer than three, show those. Put each on its own line beside the statement it supports. Use no other figure URL.
 4. **Give the ledger as a download.** The closing checkpoint's reply gives `ledger_download`, a `sandbox_artifacts` block with the path on record. Put it, unchanged, near the end of your message, just before the closing sentence (step 5). If the reply has no `ledger_download`, write this block with the path you gave as `ledger_path`. Do not build the path again from `pwd`. Write the path plainly: never escape a slash (`\/`), because an escaped path does not download:
 
    ````
@@ -30,6 +30,8 @@ The report writer reads the Synthesis section and carries it into the Discussion
 Do not call `ask_user_question` at the close. A question blocks the turn until the person answers. The person may not want a report, and the turn must end.
 
 **After the close, the ledger is frozen.** Do not edit it, with one exception: when `request_report` refuses because the ledger does not yet describe the end of the work, complete it as the refusal says (record the tasks it names, and put the Synthesis and the Final status at the end), then call again with the same words, in the same turn. Do not end the turn in between. The report prints it as its appendix with its SHA-256, so any edit after the close breaks the match between the report and the ledger. If the person asks for more work instead of a report, the investigation opens again. Work through the human-on-the-loop rules as usual, add to the ledger, and close again with a new Final status block and a new download.
+
+If a result arrives after the closing checkpoint, review it and file the closing checkpoint again. Then replace the Synthesis and the Final status with the steps of step 2, and give the person the new synthesis before you offer the report.
 
 ## 2. The Synthesis section
 
@@ -76,7 +78,7 @@ The report's renderer reads two rows by their labels: *Preserved contradictions*
 
 ## 4. When the person asks for a report
 
-Start a report only when the person's latest message asks for one. Do not start one on your own.
+Start a report only when the person's latest message asks for one. Do not start one on your own. Read this skill and `geo-report-editor` whole, to their last line, before you call `request_report`.
 
 Call `request_report` with:
 
@@ -84,7 +86,7 @@ Call `request_report` with:
 - `person_words`: the person's words, copied exactly from their latest message:
   - a short yes to your offer ("yes", "yes please", "proceed", "go ahead"): their whole reply, as they wrote it. It counts only as the answer to the report offer in your previous message;
   - otherwise their whole sentence that asks for the report, word for word ("Please write the formal report.", "Could you write it up as a PDF?"), not a part of it;
-- `executive_summary`: the summary you gave the person at the close, word for word;
+- `executive_summary`: the summary you gave the person at the close, word for word. Leave out its image lines;
 - `commission`: your commission to the writer, one string (`geo-report-editor`, section 1).
 
 Later calls take `reader_questions` to start the outside reader, or `review_notes` to send a round back, never both in one call (`geo-report-editor`, sections 3 and 5).
@@ -113,7 +115,7 @@ Then tell the person that the report is in progress, and collect the run with `g
 
 Call `report_draft(investigation_id)`. It gives:
 
-- each paragraph (numbered from 1 within its section), with the ledger ids it rests on (the hidden tags); the headings, and each figure and table with its label;
+- each paragraph (numbered from 0 within its section), with the ledger ids it rests on (the hidden tags); the headings, and each figure and table with its label;
 - the release checks;
 - the warnings (the first page, with their total and a count by kind: layout notes, drift, the content warnings, then style; the rest with `part='warnings'` and the `offset` the reply gives);
 - the `review_rule`, when there are drift or content warnings;
@@ -155,7 +157,7 @@ The text may contain no ids; the hidden tags carry them. Do not ask the writer t
 
 ## 6. Send it back, or deliver it
 
-- **Notes to send** (`geo-report-editor`, section 5): call `request_report(investigation_id, review_notes=[...])`, one note for each entry. A note on a contradiction names the paragraph (section and number), what it says, and what the ledger holds. Then collect the run and review again.
+- **Notes to send** (`geo-report-editor`, section 5): call `request_report(investigation_id, review_notes=[...])`, one note for each entry. A note on a contradiction names the paragraph (section and number, numbered from 0, as report_draft shows it, and quote the paragraph's first words), what it says, and what the ledger holds. Then collect the run and review again.
 - **The verdict is accept** (`geo-report-editor`, section 6), and the release checks passed: deliver it.
 - **Three rounds are the limit.** After the third round, deliver the last report that passed its release checks, or an earlier round that passed them and reads better (`geo-report-editor`, section 6), with your remaining objections. A report that failed its release checks has no download link. If no round passed, tell the person that the report could not be released, and why.
 

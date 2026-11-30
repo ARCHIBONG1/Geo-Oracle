@@ -136,7 +136,7 @@ Put the ledger inconsistencies you found, and the published works you added, in 
 
 ## 9. Revisions
 
-A revision brief carries Geo Oracle's review notes as evidence `R1`, `R2` and so on. A note asks you to revise a passage for the reader, to cut one, or to correct a contradiction with the analysis. For each note, read the bundle again and revise the passage it names; read the warnings of the last render too (section 7). Then render with the round the brief gives. There are three rounds at most, so correct every note in one round. The bundle parts you read in round 1 stay read.
+A revision brief carries Geo Oracle's review notes as evidence `R1`, `R2`, .... A note asks you to revise, cut or correct a passage. It names a block by section and number: numbers count from 0, and headings, figures and tables are blocks. For each note, read the bundle again, revise that passage, and read the last render's warnings (section 7). Then render with the brief's round. There are three rounds at most: correct every note in one round. The bundle parts you read in round 1 stay read.
 
 ## Methods statements
 

@@ -19,6 +19,8 @@ The tool proposes; you settle. It never classifies a dry well as a failure: it r
 
 The tool reads the result without case. Whole phrases such as "oil discovery" or "gas producer" are successes. D&A, dry and abandoned, water wet and wet count as dry. A plugging status alone is not an outcome (discovery wells are plugged too): P&A or abandoned leaves the well undetermined. Any word the tool does not know is listed in `unrecognised_results`. Such a well is missing data, not a failed test: PT5 reads not tested for it. Put the well's outcome in the table and register it again, or, when the cell states it in other words, give `explanations` `{well: {result, quote}}`: `result` is one of the tool's words and `quote` is the words of the cell that state it.
 
+A cell that says no hydrocarbons or no shows were found is a `dry` reading. Quote those words: the negation is the support. "No tests were run" does not make the well not a test when the well reached the target. Put evidence from logs or other results in the `explanations` reason. Never put it in the quote.
+
 What the tool proposes for a dry or shows well:
 - `candidate_elements`: the elements the stated reason reads as failed, by keyword. A keyword counts only in a negative clause ("no", "not", "absent", "poor", "thin", "leaking" or a failure word such as "tight"). Negated or all-clear wording ("not breached", "ruled out", "seal not an issue") counts nothing. For a dry well outside every closure whose reason names no failed element, the candidate is trap (trapping_mechanism for CO2 storage).
 - `mentioned_elements`: every element the reason mentions, failed or not.

@@ -24,25 +24,29 @@ Long investigations outgrow the context window. Compaction removes ids and statu
 
   Give the path that the command printed to `set_hotl_mode` as `ledger_path`. The gateway checks that the file is there, and gives this path to the risk specialist, the close and the report. From then on, write to that path only. Do not build the path again from `pwd`, and never write a second ledger. If you lose the path, find the file: `find / -name ledger.md -path '*investigation*' 2>/dev/null`.
 - **When to update.** Update after every reviewed result, before calling the next specialist. In each edit, set the time on the `Updated:` line.
-- **Read before you patch.** Before an edit replaces text in the ledger, read that text (`grep -n` or `sed -n`). A find-and-replace edit checks that the old text occurs exactly once. If not, it stops with a clear message and changes nothing. Before you add a section, check with `grep -n '^## <name>' <ledger path>` that the heading is not there yet. Never write a section heading that already exists: change the section that is there. For example:
+- **Read before you patch.** Before an edit replaces text in the ledger, read that text (`grep -n` or `sed -n`). A find-and-replace edit checks that the old text occurs exactly once. If not, it stops with a clear message and changes nothing. Before you add a section, check with `grep -n '^## <name>' <ledger path>` that the heading is not there yet. Never write a section heading that already exists: change the section that is there. Make all the changes of one update in one command with this recipe. It changes nothing when one old text does not occur exactly once:
 
   ```
   python3 - "<ledger path>" <<'EOF'
-  import os, sys
+  import os, re, sys, datetime
   path = sys.argv[1]
-  old = "| T03-seis | seismic_interpretation | ... | running |"
-  new = "| T03-seis | seismic_interpretation | ... | completed |"
+  pairs = [("| T03-seis | ... | running |", "| T03-seis | ... | completed |"),
+           ("| F1 | ... |", "| F1 | ... |\n| F2 | ... |")]
   text = open(path).read()
-  n = text.count(old)
-  if n != 1:
-      sys.exit(f"Not changed: the old text occurs {n} times, not once. Read the ledger again.")
-  changed = text.replace(old, new)
+  for old, new in pairs:
+      if text.count(old) != 1:
+          sys.exit(f"Not changed: this old text does not occur exactly once: {old!r}. Read the ledger again.")
+      text = text.replace(old, new)
+  now = datetime.datetime.now().astimezone().isoformat(timespec="minutes")
+  text, n = re.subn(r"(?m)^Updated: [^|\n]*", f"Updated: {now} ", text, count=1)
   with open(path + ".tmp", "w") as f:
-      f.write(changed)
+      f.write(text)
   os.replace(path + ".tmp", path)
-  print("Changed:", old, "->", new)
+  print("Changed", len(pairs), "places;", f"Updated: {now}" if n else "no Updated: line was found")
   EOF
   ```
+
+  Before the close and after it, change existing text only with this recipe, after you copy the ledger to `"<ledger path>.bak"`. Add new sections at the end with an append (`cat >> "<ledger path>" <<'EOF'`). Never build the file again from memory.
 
 - **Global ids.** Use them exactly as returned, e.g. `T03-seis/E2` or `T05-struct/C1`. Your own items use `H#` (hypotheses), `X#` (contradictions), `U#` (uncertainties) and `Q#` (open questions). Each row of the Figures table uses `F#`.
 - **Sources.** Every row needs a source. Record only what exists.
@@ -51,7 +55,7 @@ Long investigations outgrow the context window. Compaction removes ids and statu
 - **History.** Mark items as superseded. Do not delete them. The history is part of the audit trail.
 - **Rivals.** Record every alternative a specialist names, in the Hypotheses table or beside its claim, with its test and result. It stays until a test or a checkpoint resolves it.
 - **Open outputs.** List each required output a specialist left open by its token (`T05-struct#2`) in *Next steps* until it is delivered or dismissed.
-- **The close.** Only after the closing checkpoint is filed (its reply normally gives `ledger_download`), record every task, then write the *Synthesis* section and the *Final status* block as the last two sections (formats in skill `geo-investigation-report`). Add them at the end of the file with an append (`cat >> "<ledger path>" <<'EOF'`): never write the whole file again. If you wrote either one earlier, first copy the ledger to `"<ledger path>.bak"`, then remove the old one. If an edit fails, copy the `.bak` back. Check the result with `grep -n '^## '` and `wc -c`. If the ledger is damaged, do not build it again from memory: restore the `.bak`, or tell the person that the gateway kept the copy from the closing checkpoint and that the report uses that copy if the ledger is lost. Write nothing after the two sections. Give the ledger as a download: the closing checkpoint's reply gives the block (`ledger_download`). Write its absolute path plainly: never escape a slash (`\/`), because an escaped path does not download. After that, the ledger is frozen: the formal report prints it unchanged as its appendix, with its hash. Edit it again only when the person asks for more work and the investigation opens again, or when `request_report` refuses because the ledger does not yet describe the end of the work. Then complete it as the refusal says, and call `request_report` again with the same words in the same turn.
+- **The close.** Only after the closing checkpoint is filed (its reply normally gives `ledger_download`), record every task, then write the *Synthesis* section and the *Final status* block as the last two sections (formats in skill `geo-investigation-report`). Add them at the end of the file with an append. If you wrote either one earlier, replace it with the recipe. Before the close and after it, change existing text only with this recipe, after you copy the ledger to `"<ledger path>.bak"`. Add new sections at the end with an append (`cat >> "<ledger path>" <<'EOF'`). Never build the file again from memory. If an edit fails, copy the `.bak` back. Check the result with `grep -n '^## '` and `wc -c`. If the ledger is damaged, do not build it again from memory: restore the `.bak`, or tell the person that the gateway kept the copy from the closing checkpoint and that the report uses that copy if the ledger is lost. Write nothing after the two sections. Give the ledger as a download: the closing checkpoint's reply gives the block (`ledger_download`). Write its absolute path plainly: never escape a slash (`\/`), because an escaped path does not download. After that, the ledger is frozen: the formal report prints it unchanged as its appendix, with its hash. Edit it again only when the person asks for more work and the investigation opens again, or when `request_report` refuses because the ledger does not yet describe the end of the work. Then complete it as the refusal says, and call `request_report` again with the same words in the same turn.
 - **Resuming.** When you resume after a new turn or compaction, use the ledger path that you gave as `ledger_path` (`hotl_status` also gives it). A long ledger is more than one tool reply holds (about 24,000 characters), and a `cat` of it does not come back whole. So read it by sections:
   1. List the sections: `grep -n '^## ' <ledger path>`.
   2. Read only the parts you need, by their line numbers: `sed -n '<start>,<end>p' <ledger path>`. Read *Tasks*, *Pending checkpoint*, *Pending question* and *Next steps*.
