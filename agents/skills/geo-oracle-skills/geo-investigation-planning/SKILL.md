@@ -17,6 +17,20 @@ Write down these items. Ask the user for anything that is unclear and material:
 - constraints: available data, deadlines, and the depth of analysis wanted (screening or detailed);
 - what "done" looks like, for example "a ranked list of supported play concepts with the evidence gaps for each".
 
+## 1a. Check that the system can deliver each result
+
+Do this step before the activation question and before `set_hotl_mode`. Call `system_map`. Compare each requested result with the "won't" entries of each specialist. The system never delivers these results:
+- a chance of success, a probability or a risk score for a play, a prospect or a target;
+- a volume on a lead;
+- a recovery factor, a price or economics (for example NPV).
+
+For each result that the system cannot deliver:
+1. Tell the person in one sentence why.
+2. Propose the nearest result that the system can deliver. For a chance of success, that is the element statuses, the material uncertainties and their flip tests. For a volume on a lead, that is the work that makes the lead a prospect.
+3. Ask for approval with `ask_user_question`.
+
+Only the approved results become `deliverables`. The gateway warns when a deliverable names a result from this list and no question about it is on record. The gateway does not find "Pg" (a geological chance of success) automatically, because "Pg" is also the abbreviation for the Paleogene. If a request asks for Pg as a chance, ask about it yourself.
+
 ## 2. Write testable questions
 
 Each question must be answerable from evidence. It must name what would count as an answer.

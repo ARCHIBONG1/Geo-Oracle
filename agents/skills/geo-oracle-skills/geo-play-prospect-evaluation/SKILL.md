@@ -72,6 +72,11 @@ All of the following must hold:
 - the trap geometry comes from structural or seismic results in depth, with the depth-conversion status stated;
 - no element would have to be filled by an assumption that is absent from the integrated model.
 
+When the person wants volumes, plan the petrophysics inputs before `prospect_target`:
+- Task `wells_petrophysics` for a `zone_summary` product of the reservoir zone: porosity, net-to-gross and water saturation.
+- If no water analysis is given, ask for the water resistivity from a known water leg by the Pickett method.
+- If no fluid contact is observed, the prospect volume uses a fill-to-spill scenario. Say so in the brief.
+
 If the gate fails, do not call the tool just because prospects were requested. Tell the user which elements are missing and what would supply them.
 
 ### Maturity
