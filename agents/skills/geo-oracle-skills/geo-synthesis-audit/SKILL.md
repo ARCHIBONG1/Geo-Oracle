@@ -19,7 +19,7 @@ Report an attempt that did not settle its uncertainty as prominently as one that
 
 ## 0a. Figures in the answer
 
-Specialists render; you place. Choose three to six figures for the answer: the ones that carry the conclusions a reader must see. Put each figure immediately beside the conclusion it supports, with that conclusion's evidence ids and source as usual. Give the markdown image line, then a one-line caption that names the specialist and the product it came from. List the remaining figures at the end, as captions with links. You render nothing yourself: a figure illustrates a claim, and the claims are the specialists'.
+Specialists render; you place. Choose three to six figures for the answer: the ones that carry the conclusions a reader must see. Put each figure immediately beside the conclusion it supports, with that conclusion's evidence ids and source as usual. Give the markdown image line, then a one-line caption that names the specialist and the product it came from. List the remaining figures at the end, as captions with links. The closing message is different: show only the lines of the closing checkpoint's `close_figures`, and no other figure URL (`geo-investigation-report`, section 1). You render nothing yourself: a figure illustrates a claim, and the claims are the specialists'.
 
 A figure never stands in for evidence. If the conclusion beside it is not cited and traced, the figure does not make it so. Do not show a figure whose claim did not reach the answer. Pass on an interactive link (a seismic 3D view) as a link with its note. The chat cannot show it, and neither can you.
 
@@ -32,7 +32,7 @@ Attach a source to every material statement:
 | `[T03-seis/E2]`, `[T05-struct/C1]` | Specialist evidence and claims (global ids) |
 | `[user evidence: W1-tops]` | Evidence supplied by the user (inventory ID) |
 | `[literature via T01-lit/E4]` | Published evidence returned by `literature_review` |
-| `[Geo Oracle synthesis: from T03/E2, T05/C1]` | Your own integration, with its inputs |
+| `[Geo Oracle synthesis: from T03-seis/E2, T05-struct/C1]` | Your own integration, with its inputs |
 | `[general knowledge — not project evidence]` | Background you supply for context |
 | `[T03-seis/E2; m:seis/edge-semblance]` | A specialist result together with the method id it rests on, copied from the specialist's `source_reference` |
 
@@ -104,6 +104,6 @@ Run this audit before presenting a major synthesis. Fix every failure. If a fail
 
 Update the ledger: a one-line summary of the synthesis in the *Change log*, the open questions in *Open questions*, and the next steps in *Next steps*. Then the investigation can continue from exactly this state.
 
-At the close of the investigation, after the closing checkpoint is filed, follow `geo-investigation-report`: record every task, write the Synthesis section and the Final status block as the last two sections of the ledger (replace any earlier ones), give the person the synthesis without ids, give the ledger as a download, and end with one closing sentence that offers the formal report. Do not write the Synthesis or the Final status into the ledger before the closing checkpoint.
+Before you file the checkpoint that ends the work, read this skill and `geo-investigation-report` whole, each in a step of its own. The gateway refuses that checkpoint until this chat has read both (a `stop`, a `refuse` or a `work_acknowledged` record is not held back). After the closing checkpoint is filed, follow `geo-investigation-report`: record every task, write the Synthesis section and the Final status block as the last two sections of the ledger (replace any earlier ones), give the person the synthesis without ids, give the ledger as a download, and end with one closing sentence that offers the formal report. Do not write the Synthesis or the Final status into the ledger before the closing checkpoint.
 
 <!-- end of skill: geo-synthesis-audit -->

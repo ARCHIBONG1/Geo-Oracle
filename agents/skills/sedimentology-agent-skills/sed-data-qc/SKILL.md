@@ -37,7 +37,7 @@ Read every product's sidecar with `sed_read_product` before you use it. It retur
 | `analogue_table` | system, body_type, thickness_m, width_m, length_m, source, n | Always `[analogue]` |
 | `photo_index` | file, well, top_m, base_m, lighting, scale_bar_mm | Images without a scale cannot support size statements; `sed_render(kind='core_photos')` draws them in depth order (shift to log depth to draw them beside the graphic log) |
 
-In `description`, say who described or analysed the rock, and how. It travels into the products. If a core report or a data sheet (PDF, Word, text) comes with the table, read it with `sed_read_document` before you register the table: it can give the depth reference, the describer and the conventions. `sed_list_data` does not list documents. Take the path from the brief or the inputs listing that the orchestrator gives: `sed_read_document` opens the document by that path.
+In `description`, say who described or analysed the rock, and how. It travels into the products. If a core report or a data sheet (PDF, Word, text) comes with the table, read it with `sed_read_document` before you register the table: it can give the depth reference, the describer and the conventions. `sed_list_data` does not list PDF or Word documents, and it lists a text document as a table. Take the path from the brief or the inputs listing that the orchestrator gives: `sed_read_document` opens the document by that path.
 
 ## Reporting
 

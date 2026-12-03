@@ -1,6 +1,6 @@
 ---
 name: geo-specialist-tasking
-description: Brief templates and rules for Geo Oracle's specialist tools (literature_review, regional_geology, seismic_interpretation, structural_geology, stratigraphy, sedimentology, wells_petrophysics, subsurface_play, prospect_target, risk_uncertainty) and their job tools (get_specialist_result, cancel_specialist_job, list_specialist_jobs). Load when writing a specialist brief, especially for validation, challenge or reanalysis, and when a call was rejected or returned warnings about its arguments.
+description: Brief templates and rules for Geo Oracle's specialist tools (literature_review, regional_geology, seismic_interpretation, structural_geology, stratigraphy, sedimentology, wells_petrophysics, subsurface_play, prospect_target, risk_uncertainty) and their job tools (get_specialist_result, resume_specialist_job, cancel_specialist_job, list_specialist_jobs). Load when writing a specialist brief, especially for validation, challenge or reanalysis, and when a call was rejected or returned warnings about its arguments.
 ---
 
 # Specialist tasking
@@ -150,12 +150,13 @@ Route by the method id's domain (`m:seis/` → `seismic_interpretation`, `m:petr
 - **Starting several specialists**: `geo-investigation-planning`, section 5.
 - **No result at all** (your call or poll errors out: "other side closed", "read ECONNRESET", "Failed to process successful response", a call that timed out) is the connection, not the specialist. The job runs on its own thread, and the job id stays valid. Poll it again. Never re-dispatch, and never record it as a failed specialist: either mistake throws away a finished wave.
 - **A result reporting `execution_status: error`** ("the specialist's turn failed") is a dead turn. Retry with a new task id, as the `next_action` says. Record it as an execution failure, not a scientific one.
-- **A result with `transport_failure: true`** lost its result to a dropped connection. Part of the work may be done. When the connection is back, send the same brief, unchanged, with the same `task_id`. Up to three losses per task do not count as runs.
-- **Jobs still running.** If a result says `running`, call `get_specialist_result(job_id='<session>:<turn>')` or `get_specialist_result(task_id='T06-...')` with `wait_seconds = min(cap, remaining turn time - 120)` (see `geo-investigation-planning`, section 7). The call returns as soon as the specialist finishes, so a long wait costs nothing. A wait that outlasts the turn costs the checkpoint. If a poll returns `running` again, poll again, and update the ledger between polls. A poll that fails is the connection (see **No result at all** above).
-- **Collecting a wave.** Each `get_specialist_result` returns one result in its own step, so TrueForge's single-result limit (about 6,000 tokens) applies (see **Trimmed results**).
-- **Trimmed results.** Results are size-limited. When `omitted` lists sections you need, call `get_specialist_result` with `job_id` or `task_id`, `sections=["claims"]` and `offset=N`, as `next_action` suggests. If TrueForge replaced a result with a "too big" preview, re-fetch it the same way.
-- **Unneeded work.** Cancel unneeded jobs with `cancel_specialist_job`. TrueForge asks the person to approve each cancel first.
-- **Lost ids.** `list_specialist_jobs` recovers job ids, e.g. after context compaction.
+- **A result with `transport_failure: true`** lost its result to a dropped connection. When the connection is back, send the same brief, unchanged, with the same `task_id`. Up to three losses per task do not count as runs.
+- **Jobs still running.** If a result says `running`, call `get_specialist_result(job_id='<session>:<turn>')` or `get_specialist_result(task_id='T06-...')` with `wait_seconds = min(cap, remaining turn time - 120)` (see `geo-investigation-planning`, section 7). The call returns as soon as the specialist finishes, so a long wait costs nothing. A wait that outlasts the turn costs the checkpoint. If a poll returns `running` again, poll again, and update the ledger between polls.
+- **Collecting a wave.** Each `get_specialist_result` returns one result in its own step, so TrueForge's single-result limit (about 6,000 tokens) applies.
+- **Trimmed results.** Results are size-limited. When `omitted` lists sections you need, call `get_specialist_result` with `job_id` or `task_id`, `sections=["claims"]` and `offset=N`, as `next_action` suggests. If TrueForge gave a preview in place of a result, fetch it again the same way.
+- **Stopped jobs.** A result with `stalled: true` or `resumable: true` has stopped: continue it with `resume_specialist_job(job_id=...)`.
+- **Unneeded work.** Cancel it with `cancel_specialist_job`. TrueForge asks the person to approve each cancel first.
+- **Lost ids.** `list_specialist_jobs` recovers them.
 
 ## 5. Rejections and warnings
 

@@ -81,8 +81,9 @@ These checks ask whether the specialist produced the evidence the right way. The
    - *qc fix not acted on*, *interpretation verdict not followed*: a flag or a verdict named its fix (tool and change), and the run neither did it nor said why. Ask for the fix (same session), or accept with the reason.
    - *typed channel recipe before the generic one*: the specialist assumed a channel type (meandering, submarine) without the user naming it, a well establishing it, or a generic `channel` run first. Ask it (same session) to run the generic recipe and report the measured planform and fill. A type the data were not asked to show is not a finding.
    - *no tool calls*: the specialist ran nothing in that turn, and its result restates the brief. A validation that ran nothing has validated nothing. Send it back, or keep only what the brief itself established.
-   - *sandbox unavailable*: the specialist's sandbox never started, so it read no skill. The cause is the infrastructure. Tell the person, and treat the method as unchecked.
+   - *sandbox unavailable*: the specialist's sandbox never started, so it read no skill. Tell the person, and treat the method as unchecked.
    - *tool calls failed*: a tool errored, not refused. Find what the specialist did instead, in its assumptions and limitations. A substitute input (a guessed location, an assumed velocity) changes what the numbers mean.
+   - *any other flag*: do what its text says.
 
    Answer each flag by its id in the checkpoint's `record.items` (followed_up, accepted or rejected, with a note). The gateway refuses the next wave until every flag is answered.
 

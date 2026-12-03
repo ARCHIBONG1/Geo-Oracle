@@ -13,15 +13,15 @@ You cannot see the figures: a tool returns a URL, not an image. Check the number
 
 ## The plan (`ru_reduction_plan`)
 
-For every material entry: the action, the owning specialist, the analysis mode and a task framing.
+For every material entry, give these keys: `action`, `owner` (the owning specialist), `analysis_mode`, `task_framing` and `data_in_hand`. Use these key names exactly. The tool ignores a key with another name (`mode`, `framing`), and then it uses its defaults.
 
-- The mode is one of these:
+- `analysis_mode` is one of these:
   - `challenge` (test a conclusion against its alternatives);
   - `validation` (audit a product or record);
   - `follow_up` (the owner continues in its own session and builds on its earlier results).
 
   It is never `initial`, which re-asks the question. If you give no mode, the tool uses `challenge`.
-- Framing is a test: "test whether the closure survives V1 and V7 against the alternative pick uncertainty". The tool refuses "confirm", "prove", "verify that", "show that", "establish that".
+- `task_framing` is a test: "test whether the closure survives V1 and V7 against the alternative pick uncertainty". The tool refuses "confirm", "prove", "verify that", "show that", "establish that".
 - `data_in_hand` says whether the owner can act now (a rerun, a different model on existing data) or the item needs acquisition (a record, a sample, a survey). State it. The tool infers it from the wording only as a fallback.
 - Mark an irreducible entry (oil or gas before drilling) as irreducible, with a reason. It is carried as a scenario.
 

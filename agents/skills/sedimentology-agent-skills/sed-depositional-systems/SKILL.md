@@ -19,7 +19,7 @@ description: The diagnostic matrix per depositional environment, and how an asso
 | Delta front | None: the coarsening-upward succession is shared with wave-formed shorefaces (Bhattacharya 2010, p. 246) | Coarsening upward, cross-bedding, current ripples, planar lamination, grading, convolute lamination, wave ripples, hummocky (Bhattacharya 2010, p. 247) | None |
 | Storm-dominated shelf | None | Hummocky, planar lamination, bioturbation (Dott & Bourgeois 1982, p. 663) | None |
 | Prodelta | None | Heterolithic bedding, planar lamination, grading, massive beds (Bhattacharya 2010, p. 246) | None |
-| Estuary | None | Cross-bedding, current ripples, planar lamination, lags, mud drapes, bioturbation, lateral accretion (IHS), fining upward, brackish traces, organic-rich mud (Dalrymple 2010, p. 222; Boyd 2010, pp. 273-274) | None |
+| Estuary | None | Cyclical tidal rhythmites (Rh) at estuarine-channel margins (Fan 2013, p. 74; shared with the tidal flat), cross-bedding, current ripples, planar lamination, lags, mud drapes, bioturbation, lateral accretion (IHS), fining upward, brackish traces, organic-rich mud (Dalrymple 2010, p. 222; Boyd 2010, pp. 273-274) | None |
 | Clastic lagoon | None | Organic-rich mud, bioturbation, planar lamination, coarsening upward at the margins (Boyd 2010, p. 274) | None |
 
 The delta front, storm-dominated shelf, prodelta, estuary and clastic lagoon rows are rivals for the shoreface, the turbidite, the tidal channel and the lake. They have no diagnostic feature, so S2 for them is at most `suggestive_only`. The matrices cannot test an alluvial fan: report such a rival as not tested, never as rejected.

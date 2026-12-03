@@ -98,7 +98,7 @@ alone whether it needs a document.
 | `<tag>-core` | 9 | The pack's operating procedure, read first: how to read a task, handle a tool result, classify evidence, set claim status, report missing data, and shape the findings. |
 | `<tag>-data-qc` | 8 | Getting data in and judging whether it can bear the question: uploads, units, depth conventions, reading other agents' products. |
 | `<tag>-visualisation` | 7 | What the figure tools enforce, describing before interpreting, and what a figure may and may not support. |
-| Domain skills | 69 | One per body of method: attributes, saturation, fault seal, sequence stratigraphy, flip tests and so on. |
+| Domain skills | 72 | One per body of method: attributes, saturation, fault seal, sequence stratigraphy, flip tests and so on. |
 
 Not every pack has all three of the first kinds. Geo Oracle's procedure is spread
 across planning, tasking and review, and the literature specialist's sits in
@@ -473,7 +473,7 @@ are done.
 2. Add a row to the skills table at the end of
    `agents/system_instructions/<agent>_system_prompt.md`, or it will not be read.
 3. Add the directory name to the agent's pack in `[skills.packs]` in
-   `ops/agents.toml`, then run `python ops/provision_trueforge.py --apply`.
+   `ops/agents.toml`, then run `ops/provision.sh <instance> --apply` (`standalone` or `hosted`).
 4. Commit and push. TrueForge reads the skill from GitHub, so until it is pushed
    the skill is registered but empty.
 

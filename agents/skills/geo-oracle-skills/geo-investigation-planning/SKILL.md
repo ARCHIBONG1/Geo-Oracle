@@ -215,6 +215,6 @@ hotl_checkpoint(investigation_id="INV-<slug>-YYYYMMDDTHHMM", decision="accept",
   "pre_mortem": [{"reason": "...", "covered_by": "U2"}]})
 ```
 
-Then read `geo-synthesis-audit` and produce the synthesis.
+Read `geo-synthesis-audit` and `geo-investigation-report` whole before you file this checkpoint: the gateway refuses it until both are read. After it is filed, write the close (`geo-investigation-report`, section 1).
 
 <!-- end of skill: geo-investigation-planning -->

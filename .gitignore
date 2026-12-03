@@ -1,6 +1,6 @@
 # Secrets. keys.env holds live API keys: keep it out of any repository, and
-# chmod 600 on disk. trueforge.env is harness CONFIGURATION, not credentials,
-# so it ships -- see keys.env.example for the template of the one that does not.
+# chmod 600 on disk. settings.env is configuration, not credentials; see
+# keys.env.example for the template of keys.env.
 keys.env
 *.env.local
 
@@ -26,16 +26,15 @@ venv/
 
 
 # Runtime state: job records, rendered figures, provenance, HOTL state
-operations/work/
+operations/instance/
 #operations/inputs/*
 #!operations/inputs/.gitkeep
 logs/
 
 
-# Ignoring everything except the agent skills directory and the .gitignore file itself. This is to ensure that
-# the agent skills directory is always included in the repository, while other files and directories are ignored
+# Ignoring everything except the agent skills directory (this file included): only agents/skills/ reaches
+# GitHub, where TrueForge reads the skills. Everything else in GeoOracle_Agentic_System stays on this machine.
 /*
-!/.gitignore
 !/agents/
 /agents/*
 !/agents/skills/

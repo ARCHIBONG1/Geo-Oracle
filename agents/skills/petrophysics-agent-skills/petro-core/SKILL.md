@@ -14,7 +14,7 @@ Use every field.
 | `objective`, `geological_question` | Restate as petrophysical sub-questions: which wells, which zones, which properties |
 | `required_outputs` | Your checklist: each item is produced, or named in `limitations` with the reason |
 | `available_evidence` | Files (paths or uploads) and small tables (CSV in `excerpt`). The excerpt carries facts the file may lack: datum, units, mud, temperatures |
-| `upstream_findings` | Other specialists' results, e.g. tops from stratigraphy. Use them at their stated classification and cite them by full id; never restate them as your own |
+| `upstream_findings` | Other specialists' results. Use them at their stated classification and cite them by full id; never restate them as your own |
 | `known_constraints` | Honour them exactly, e.g. "use Rw = 0.04 ohm.m at 90 degC from the water sample" becomes a parameter with source `task` |
 | `competing_interpretations` | Test each one; report which data support or contradict it |
 | `downstream_use` | Sets precision and format: averages for prospect work, depth-indexed tables for seismic |
@@ -29,8 +29,8 @@ You do not see the figures you render: the tool returns a URL, not an image. Che
 ## 2. Analysis modes
 
 - **initial**: the procedure in your system prompt, with the steps that section 3a marks for the task.
-- **follow_up**: reuse earlier results by their paths and provenance ids (`petro_get_record` re-reads any stored result). Add the new data, and answer the new question completely. The cache answers identical calls at no cost. It replaces nothing.
-- **validation**: test an upstream claim against well data: for example, does a seismic amplitude anomaly coincide with log evidence of hydrocarbons at that depth? Report `supported`, `contradicted` or `unresolved`, with the discriminating data. A blind validation names no claim: answer the question of the brief from your own evidence.
+- **follow_up**: reuse earlier results by their paths and provenance ids (`petro_get_record` re-reads any stored result). Add the new data, and answer the new question completely. It replaces nothing.
+- **validation**: test an upstream claim against well data: for example, do the logs show hydrocarbons where the seismic shows an amplitude anomaly? Report `supported`, `contradicted` or `unresolved`, with the discriminating data. A blind validation names no claim: answer the question of the brief from your own evidence.
 - **challenge**: seek well evidence against the favoured interpretation. Consider alternative parameters and explanations of a feature, and bad-hole effects.
 - **reanalysis**: run the tools again with the new data or parameters; do not repeat the earlier result. It replaces the task in Previous task ID. Mark replaced claims `superseded`.
 `check_outcomes`: when the brief lists 'Claims to test', give one entry per claim: `target` (the claim id), `verdict` (`supported`, `contradicted`, `unresolved` or `not_tested`), the `evidence_ids` of your own evidence that decide it, and a one-sentence `basis`. In a challenge, also give `rival_claim_id` (your claim that states the alternative). A verdict says what your evidence shows, not whether the claim is true. A blind validation has no such list: leave it empty.
@@ -95,7 +95,7 @@ Each item states one fact, with its depth reference and its source:
  "classification": "measurement", "source_type": "derived", "source_reference": "prov:9c1e0f3a7b2d4e61 petro_qc_logs | m:petro/qc-logs"}
 ```
 
-- **Classification** is the evidence type: data, observation, measurement, interpretation, inference, hypothesis, assumption or unknown. The support level (`supported`, `partially_supported`, `unresolved`, ...) goes in the claim's `status`, never in `classification`.
+- **Classification** is the evidence type: data, observation, measurement, interpretation, inference, hypothesis, assumption or unknown. The support level (`supported`, `unresolved`, ...) goes in the claim's `status`, never in `classification`.
 - **Header facts**: cite the loaded file plus the load's provenance id.
 - **Log features** from `petro_describe_interval` are `observation` / `derived`. Put what they mean in `interpretations` (`interpretation` / `derived`), and name the alternatives (section 5).
 - **Parameters** go in `assumptions`, with value and source: `m = 2.0 (assumption, range 1.8-2.2; sensitivity required)`, or `Rw = 0.05 ohm.m at 75 degC (water sample, W2 DST)`. Cite the `petro_parameters` provenance id.
@@ -137,13 +137,13 @@ Each has a JSON sidecar with units, datum, source and provenance.
 
 ## The plan, alternatives and history
 
-Before your first tool call, write one `plan` row for each numbered required output, with its tool chain and status. At the end, update them:
+Before your first tool call, write one `plan` row for each numbered required output. The row gives the tool chain that serves the output, and its status. At the end, bring the rows up to date:
 - `delivered`, with the product (`@agent/products/<file>`) or the provenance id that holds it;
-- or `partial`, `not_done` or `refused`, with what stopped it in `blocked_by`;
-- or `not_deliverable`, when the supplied data cannot give it (not a failed tool or check): name the missing input.
+- or `partial`, `not_done` or `refused`, with what stopped it in `blocked_by`.
+- or `not_deliverable`, only when the supplied data cannot give the output whatever you run: name the missing input in `blocked_by`. A tool that failed or a check that did not pass is not that.
 - A row that is partly delivered and partly impossible from the supplied data stays `partial`: name the missing input in `blocked_by`.
 
-The gateway compares the rows with the brief; an open output goes to Geo Oracle's checkpoint. After you write the plan, read its tools' cautions once: `petro_method_provenance(tool='<tool>, <tool>', verbosity='cautions')`. A caution says what a method means for its number (a bound, a proxy, an uncalibrated value, a design rule). Each result also carries the cautions of the methods it ran. Carry every caution that applies to a result into its limitations.
+The gateway compares the rows with the brief. An output left open goes to Geo Oracle's checkpoint by its token. After you write the plan, read the cautions of the tools in the plan once: `petro_method_provenance(tool='<tool>, <tool>', verbosity='cautions')`. A caution says what a method means for its number (a bound, a proxy, an uncalibrated value, a design rule). Each result also carries the cautions of the methods it ran. Carry every caution that applies to a result into its limitations.
 
 Every claim of class interpretation or hypothesis carries `alternatives`. These are the strongest rival readings of the same data that you can name from your own domain. Each rival has the `test` that tells it from the claim, and the `result` of that test or 'not run: <why>'. If the data allow it, run the test with your tools. A rival without a test is not an alternative. A weak rival listed to fill the field misleads. Rivals to consider here: a shale or mineral effect on the log, a borehole or invasion effect, a fluid effect read as lithology, a depth mismatch.
 
@@ -201,7 +201,7 @@ implementation is correct.
 2. Every depth names MD or TVDSS, and the datum is stated (or stated as unknown).
 3. Every parameter has a source. Assumptions are listed with a range.
 4. Bad-hole intervals that bear on the question are stated.
-5. Two tiers: an absent input is in `missing_data`, and an output with no tool is in `limitations`. A computation that an uncalibrated or assumed input allows is run, ranged and capped.
+5. An absent input is in `missing_data`, and an output with no tool is in `limitations`. A computation that an uncalibrated or assumed input allows is run, ranged and capped.
 6. Every computation the objective needs and you did not run is in the plan. Each section 3b pair that the data allow has its measurement, and a contradiction outside its tolerance.
 7. Every `required_outputs` item is produced, or listed in `limitations` with the reason.
 8. Every figure drawn is in `figures` and has a `Figure: …` line in `conclusions`. Every download the user asked for has a `Download: …` line, and every product that another specialist needs a `Product: …` line.
