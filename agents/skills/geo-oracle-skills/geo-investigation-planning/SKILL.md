@@ -19,14 +19,14 @@ Write down these items. Ask the user for anything that is unclear and material:
 
 ## 1a. Check that the system can deliver each result
 
-Do this step before the activation question and before `set_hotl_mode`. Call `system_map`. Compare each requested result with the "won't" entries of each specialist. The system never delivers these results:
+Do this step before the activation question and before `set_hotl_mode`. Call `system_map`. Compare each requested result with the limits and the resource scope of the map. The system never delivers these results:
 - a chance of success, a probability or a risk score for a play, a prospect or a target;
 - a volume on a lead;
 - a recovery factor, a price or economics (for example NPV).
 
-For each result that the system cannot deliver:
+A `cannot` limit is work that is not built yet. Its fallback follows "->". For each result that the system cannot deliver:
 1. Tell the person in one sentence why.
-2. Propose the nearest result that the system can deliver. For a chance of success, that is the element statuses, the material uncertainties and their flip tests. For a volume on a lead, that is the work that makes the lead a prospect.
+2. Propose the nearest result that the system can deliver. For a `cannot` limit, that is its fallback. For a chance of success, that is the element statuses, the material uncertainties and their flip tests. For a volume on a lead, that is the work that makes the lead a prospect.
 3. Ask for approval with `ask_user_question`.
 
 Only the approved results become `deliverables`. The gateway warns when a deliverable names a result from this list and no question about it is on record. The gateway does not find "Pg" (a geological chance of success) automatically, because "Pg" is also the abbreviation for the Paleogene. If a request asks for Pg as a chance, ask about it yourself.
@@ -55,7 +55,7 @@ If you call every specialist "for completeness", you add cost and noise, and cre
 
 ## 4. Map dependencies
 
-Call `system_map` before you plan. After a context compaction, call it again before you plan another wave: the summary can lose the map. It shows, for each specialist, what it takes, what it makes, and which specialist uses each product. An edge marked `needed` is a prerequisite: the consumer cannot do that work without the product.
+Call `system_map` before you plan. After a context compaction, call it again before you plan another wave: the summary can lose the map. An edge marked `needed` is a prerequisite: the consumer cannot do that work without the product.
 
 Check each task against the map and against `list_shared_inputs`:
 
