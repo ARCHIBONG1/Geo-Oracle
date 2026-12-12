@@ -1,6 +1,3 @@
-# Secrets. keys.env holds live API keys: keep it out of any repository, and
-# chmod 600 on disk. settings.env is configuration, not credentials; see
-# keys.env.example for the template of keys.env.
 keys.env
 *.env.local
 
@@ -32,8 +29,8 @@ operations/instance/
 logs/
 
 
-# Ignoring everything except the agent skills directory (this file included): only agents/skills/ reaches
-# GitHub, where TrueForge reads the skills. Everything else in GeoOracle_Agentic_System stays on this machine.
+# Ignoring everything except the agent skills directory: only agents/skills/ reaches
+# GitHub, where TrueForge reads the skills
 /*
 !/agents/
 /agents/*

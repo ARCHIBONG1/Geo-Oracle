@@ -28,6 +28,8 @@ Read every product's sidecar with `sed_read_product` before you use it. It retur
 
 ## Tables (`sed_register_table`)
 
+**Layout**: the tool reads comma, tab or semicolon tables. It finds a header below a metadata block (well, datum, units) or on a `#` line. It lists the lines above the header, and the `#` comment lines, in `result.comment_lines`. Read them: they can give the datum, the units and the depth reference.
+
 | Kind | Columns | Notes |
 |---|---|---|
 | `core_description` | well, top_m, base_m, lithology; grain_size, sorting, structures, contacts, bioturbation_index (0-6, or a range such as 3-4), colour, fossils, notes, accessories, shows | The describer's words are kept; the vocabulary is standardised afterwards. Accessories are read for features; shows are kept, not coded. A row with md_m and no top_m or base_m is a point sample |

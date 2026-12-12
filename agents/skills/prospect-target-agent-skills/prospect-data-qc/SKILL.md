@@ -24,6 +24,8 @@ A closure names its cell table in the sidecar (`closure_cells`). Read the table 
 
 ## Supplied tables (`pt_register_table`)
 
+**Layout**: the tool reads comma, tab or semicolon tables. It finds a header below a metadata block (well, datum, units) or on a `#` line. It lists the lines above the header, and the `#` comment lines, in `result.comment_lines`. Read them: they can give the datum, the units and the depth reference.
+
 The columns before the semicolon are required; the others are optional.
 
 | Kind | Columns | Notes |

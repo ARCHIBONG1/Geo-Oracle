@@ -18,7 +18,7 @@ A specialist's answer can only be as good as its brief. A good brief gives the s
 |---|---|---|
 | `objective` | What this task must achieve, in one sentence | Restating the whole investigation |
 | `geological_question` | The specific, answerable question | "Analyse the data" |
-| `investigation_id` | The same id for the whole investigation | A new id per call |
+| `investigation_id` | The same id for the whole investigation; empty for one task | A new id per call |
 | `task_id` | A new, meaningful id per run, e.g. `T07-seis-challenge` | Reusing an id; the gateway renames duplicates |
 | `analysis_mode` | `initial`, `follow_up`, `validation`, `challenge` or `reanalysis` | Leaving `initial` on reruns |
 | `project_context` | Area, target interval, resource type, decision context | Pasting the full chat history |

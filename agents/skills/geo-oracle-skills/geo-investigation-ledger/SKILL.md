@@ -11,6 +11,7 @@ Long investigations outgrow the context window. Compaction removes ids and statu
 
 - **Before any inline question**, fill Pending question and save the ledger. If the ledger does not exist yet, create it first. A question blocks the turn until the person answers it. If the person walks away, the harness cuts the turn at its limit with no message. Then this block is the only thing that makes the work recoverable. Write it first, ask second. Clear it when you file the answer.
 - **The investigation id** is new for every new objective, with today's UTC date and time from `get_current_datetime` in it: `INV-<slug>-YYYYMMDDTHHMM`. The gateway refuses a new id dated more than a day from today. Use it for every task and every gateway call of that investigation. If you reuse a previous id, this investigation inherits that id's counters and its approved plan.
+- **A single task** needs no id and no ledger: the gateway gives the call an id (`INV-gatewayid-...`). If the work grows, use that id for this ledger and every later call, and record the first task as one line of the tasks list (task id, job id, specialist, one-line result). Never write an id with `gatewayid` yourself.
 - **Location.** Keep the file at `<home>/investigation/ledger.md`. `<home>` is what `pwd` prints in a new command, before any `cd`. If one session holds several investigations, use `<home>/investigation/<investigation_id>/ledger.md`. Never put the ledger under `/tmp` or in a folder you choose.
 - **Create it, then give its path.** Create the ledger in one command that sets the path from `pwd` and prints it:
 
@@ -22,7 +23,7 @@ Long investigations outgrow the context window. Compaction removes ids and statu
   ls -l "$L"
   ```
 
-  Give the path that the command printed to `set_hotl_mode` as `ledger_path`. The gateway checks that the file is there, and gives this path to the risk specialist, the close and the report. From then on, write to that path only. Do not build the path again from `pwd`, and never write a second ledger. If you lose the path, find the file: `find / -name ledger.md -path '*investigation*' 2>/dev/null`.
+  Give the path that the command printed to `set_hotl_mode` as `ledger_path`; the gateway refuses the mode without it. The gateway checks that the file is there, and gives this path to the risk specialist, the close and the report. From then on, write to that path only. Do not build the path again from `pwd`, and never write a second ledger. If you lose the path, find the file: `find / -name ledger.md -path '*investigation*' 2>/dev/null`.
 - **When to update.** Update after every reviewed result, before calling the next specialist. In each edit, set the time on the `Updated:` line.
 - **Read before you patch.** Before an edit replaces text in the ledger, read that text (`grep -n` or `sed -n`). A find-and-replace edit checks that the old text occurs exactly once. If not, it stops with a clear message and changes nothing. Before you add a section, check with `grep -n '^## <name>' <ledger path>` that the heading is not there yet. Never write a section heading that already exists: change the section that is there. Make all the changes of one update in one command with this recipe. It changes nothing when one old text does not occur exactly once:
 

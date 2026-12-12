@@ -26,6 +26,8 @@ Without the ledger (a direct chat, a task that did not name it, a path where the
 
 ## The decision context
 
+**Layout**: the tool reads comma, tab or semicolon tables. It finds a header below a metadata block (well, datum, units) or on a `#` line. It lists the lines above the header, and the `#` comment lines, in `result.comment_lines`. Read them: they can give the datum, the units and the source.
+
 `ru_register_table(kind="decision_context")`: what is being decided and its geological thresholds with sources (a planned pressure increase, a minimum column, a minimum useful capacity). Thresholds are facts about the decision. A commercial threshold is out of scope. The tool refuses a probability in the table.
 
 ## A prior register

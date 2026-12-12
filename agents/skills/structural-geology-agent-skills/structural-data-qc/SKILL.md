@@ -27,6 +27,8 @@ Read a supplied document (a PDF, Word or text report or data sheet) with `sg_rea
 
 ## Supplied tables (`sg_register_table`)
 
+**Layout**: the tool reads comma, tab or semicolon tables. It finds a header below a metadata block (well, datum, units) or on a `#` line. It lists the lines above the header, and the `#` comment lines, in `result.comment_lines`. Read them: they can give the datum, the units and the depth reference.
+
 - `structural_measurements`: `dip_deg`, `dip_azimuth_deg` (the direction of dip, degrees from north; strike + 90), optional type, x, y, z_m, location, source. The tool recognises column aliases (dip, dipdir, azimuth). Otherwise, give a `columns` mapping.
 - `fracture_picks`: `depth_m`, `dip_deg`, `dip_azimuth_deg`, optional set, aperture, type, well.
 - `section_line`: x, y points.

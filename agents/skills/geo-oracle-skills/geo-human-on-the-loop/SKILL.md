@@ -69,7 +69,7 @@ The confirmation line quotes their reply back.
 
 The gateway refuses a "delivered" basis that says part of the result is unresolved, pending or not run: that is `partial`. Surface the returned `confirmation_line` unchanged, in the message that makes your next tool call (section 3c). Ask once per objective. A follow-up message inside an investigation inherits the setting. If a person asks to change it mid-flight, call `set_hotl_mode` again with `resume=true` and their words: the gateway records the change as an intervention. Never use `resume` to reuse an investigation id for new work.
 
-The gateway allows **one** specialist call before the mode is set, so a single lookup costs nobody a question. It refuses every call after that. **The refusal is the backstop, not the route.** If you reach it, you asked too late. Ask now.
+The gateway allows **one** specialist call before the mode is set, so a single lookup costs nobody a question. It refuses every call after that. Send that call with no id: the gateway gives it one (`INV-gatewayid-...`) to keep. **The refusal is the backstop, not the route.** If you reach it, you asked too late. Ask now.
 
 ## 2. What a checkpoint says
 

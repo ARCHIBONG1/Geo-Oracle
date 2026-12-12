@@ -27,6 +27,8 @@ description: How to read correlation_logs and well_tops products and their sidec
 
 ## Tables (`stg_register_table`)
 
+**Layout**: the tool reads comma, tab or semicolon tables. It finds a header below a metadata block (well, datum, units) or on a `#` line. It lists the lines above the header, and the `#` comment lines, in `result.comment_lines`. Read them: they can give the datum, the units and the depth reference.
+
 | Kind | Columns | Rules |
 |---|---|---|
 | `biostrat_events` | well, md_m, taxon, event (FO, LO, ACME, FCO, LCO), sample_type (cuttings, core, sidewall, outcrop), confidence | A first occurrence from cuttings is never a datum (caving); it is kept as rank-5 support and flagged. A last occurrence above a younger datum suggests reworking: report it |

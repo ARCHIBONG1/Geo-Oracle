@@ -24,6 +24,8 @@ Geo Oracle's `upstream_findings` carry the id, classification, status and scope 
 
 ## Tables (`play_register_table`)
 
+**Layout**: the tool reads comma, tab or semicolon tables. It finds a header below a metadata block (well, datum, units) or on a `#` line. It lists the lines above the header, and the `#` comment lines, in `result.comment_lines`. Read them: they can give the datum, the units and the depth reference.
+
 | Kind | Columns | Notes |
 |---|---|---|
 | `well_outcomes` | well, result (discovery, dry, shows, tight, not reached); year, target, stated_failure_reason, x, y, crs | The stated reason is the operator's view; the classification is yours |

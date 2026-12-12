@@ -55,7 +55,7 @@ Ingest refuses duplicate inline/crossline pairs, which mean prestack data or wro
 4. `seismic_describe_volume` gives the ranges, content id and lineage. Quote the inline, crossline and z ranges before you choose sections.
 5. `seismic_extract_window` crops by inline, crossline and z, and keeps the exact geometry. If the volume is much larger than the target area, use it before attribute work.
 6. `seismic_convert_coordinates` converts between inline/crossline and X/Y. Use it whenever the task gives well or prospect locations in X/Y.
-7. `seismic_register_table` validates and stores supplied tables: time_depth (twt_ms, depth_m), well_tops (well, top, twt_ms) and horizon_picks (inline, crossline, z). It rejects malformed or non-monotonic tables. Report a rejection in `missing_data` or `contradictions`. Never repair the table yourself.
+7. `seismic_register_table` validates and stores supplied tables: time_depth (twt_ms, depth_m), well_tops (well, top, twt_ms) and horizon_picks (inline, crossline, z). It reads comma, tab or semicolon tables, and it finds a header below a metadata block or on a `#` line. It lists the lines above the header in `result.comment_lines`: read them for the datum and the units. It rejects malformed or non-monotonic tables. Report a rejection in `missing_data` or `contradictions`. Never repair the table yourself.
 
 ## Quality checks with seismic_qc
 

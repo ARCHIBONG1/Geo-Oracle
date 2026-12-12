@@ -89,7 +89,7 @@ Give a CSV file path, or `csv_text` for small tables from the task. Column names
 | dip_picks | md_m (or md_ft), dip_deg, dip_azimuth_deg (or azimuth_deg) | type, quality, well, structural_dip_removed |
 | well_tests | md_top_m and md_base_m (or _ft; or one depth md_m / tvdss_m), fluid or recovery | well, test, formation, interpretation, pressure_psi (or _bar, _mpa); text kept as text |
 
-- **Layout**: the tool detects comma, tab, semicolon or whitespace delimiters. Lines that start with `#` are comments.
+- **Layout**: the tool detects comma, tab, semicolon or whitespace delimiters. It finds a header below a metadata block (well, datum, units) or on a `#` line. It lists the lines above the header, and the `#` comment lines, in `result.comment_lines`. Read them: they can give the datum, the units and the depth reference. A column name that differs from a standard name only in case or punctuation (`MD(FT)`) is read as that name.
 - **Vendor column names**: map them with `columns`. The unit in the canonical name drives the conversion, for example `{"MD (ft)": "md_ft", "TVDSS (ft)": "tvdss_ft"}`. Report the mapping in `assumptions`.
   - **Times must be in milliseconds**: `twt_ms` (two-way) or `owt_ms` (one-way, doubled on registration). A mapping cannot convert seconds: ask for milliseconds.
 - **Refusals**: the tool refuses malformed tables (a non-increasing survey, core porosity above 0.6, which is probably percent). A refusal for a missing column proposes a `columns` mapping: check it, then retry with it.
