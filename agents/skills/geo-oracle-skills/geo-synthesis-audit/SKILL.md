@@ -106,4 +106,12 @@ Update the ledger: a one-line summary of the synthesis in the *Change log*, the 
 
 Before you file the checkpoint that ends the work, read this skill and `geo-investigation-report` whole, each in a step of its own. The gateway refuses that checkpoint until this chat has read both (a `stop`, a `refuse` or a `work_acknowledged` record is not held back). After the closing checkpoint is filed, follow `geo-investigation-report`: record every task, write the Synthesis section and the Final status block as the last two sections of the ledger (replace any earlier ones), give the person the synthesis without ids, give the ledger as a download, and end with one closing sentence that offers the formal report. Do not write the Synthesis or the Final status into the ledger before the closing checkpoint.
 
+## 5. The decision record of the close
+
+The checkpoint that ends the work also carries the decision record. The gateway keeps it as the record of what the investigation concluded. Each entry agrees with the Synthesis and the ledger.
+
+- `recommendation`: the action in one sentence, and its class: proceed, proceed with conditions (give the conditions), do not proceed, defer, or no recommendation (when the objective asks for no decision). Give each reason with the element or factor it rests on and its basis (task, product or evidence ids).
+- `claims_reviewed`: one entry for each claim of the supplied material that you checked, for example an interpretation, a risk rating, a volume or a statement in a supplied report or table. Use the id that the source gives. If it gives none, use C1, C2 and so on. The verdict is upheld, rejected, partly upheld, biased (say in the note in which direction and by how much), or not tested. Give [] if you checked no claim.
+- `data_issues`: each problem that you found in the supplied data, with its file. The kind is interpretation error (a mistake in a supplied interpretation), data artefact (noise, a mistie or a normal measurement error, which is not a mistake), or data gap. Give [] if there are none.
+
 <!-- end of skill: geo-synthesis-audit -->

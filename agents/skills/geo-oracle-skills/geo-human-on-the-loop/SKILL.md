@@ -47,7 +47,7 @@ ask_user_question(
 | more than one specialist, or any waves | **ask before dispatching anything**, then set the mode, then start |
 | you cannot tell | ask. A line costs little; an unasked investigation costs a wave |
 
-The test is your plan, not the person's wording. If the planning skill gives you more than one task, the objective is multi-specialist, however casually the person asked it.
+The test is your plan, not the person's wording. If the planning skill gives you more than one task, the objective is multi-specialist.
 
 Ask it with `ask_user_question`, and carry on in the same turn when they answer. Ask it alone, with no other question in the call, and give the three options of section 0 word for word. The gateway sets a mode only from words that name it: `run automatically`, `every wave`, `key decisions`, or a whole answer of `no` or `off`. It refuses words that name no mode, and words that name two.
 
@@ -106,7 +106,7 @@ When the person asks to stop or to close, in any mode: collect what is in flight
 
 ## 3a. Each wave needs its own answer
 
-The activation answer approves wave 1 and nothing else. Every later wave is a question you put to the person, and an answer they give to **that** question. The gateway refuses a decision whose words are the activation answer, or any reply already on file from an earlier checkpoint. Recycled quotes are how a supervised investigation quietly becomes an unsupervised one.
+The activation answer approves wave 1 and nothing else. Every later wave is a question you put to the person, and an answer they give to **that** question. The gateway refuses a decision whose words are the activation answer, or any reply already on file from an earlier checkpoint.
 
 At every wave boundary, follow this sequence:
 1. File nothing yet.
@@ -153,9 +153,9 @@ Wave 3: Refused — opening nothing. 7 of 40 runs used.
 Wave 3: Stopped at your request — nothing further opened. 7 of 40 runs used.
 ```
 
-Read the second and third lines out: to someone who asked for key decisions, a bare "Wave 2 automatic" reads as if you skipped them.
-
 **Where it goes.** Put the line, unchanged, in the message that makes your next tool call. If nothing else runs, put it in your final answer. Never send it as a reply on its own: a reply with no tool call ends your turn, and in `off` or `key_decisions` nothing else opens the next wave.
+
+**The progress note.** An `automatic` filing that opens a wave also gives `record.progress`: a concise but complete account of what the wave established and what is still uncertain, with its key numbers, each copied from a result, and the images that show it, as many as the wave needs, or none. The reply's `progress_message` begins with the line: put it in the line's place, unchanged. It is not a question.
 
 **Two of the four triggers are checked, not trusted.** If any specialist in the wave returned a contradiction, or published a `reduction_plan`, the gateway refuses a record filed as "no key decision here" and tells you to ask. The gateway cannot see a change of scope and some refusals, so those remain your judgement. If the plan you had approved no longer fits what you found, that is a trigger, whether or not anything flags it.
 
@@ -170,7 +170,7 @@ Read the second and third lines out: to someone who asked for key decisions, a b
 
 ## 5. The work gate
 
-**The ceiling is theirs, not yours.** It starts at 40. The gateway refuses a different one unless the person's own words contain that number, in digits or spelled out. Do not decide that a long investigation deserves more rope. The work gate is the only gate that holds in every mode, so it is the one thing between an unattended run and unlimited spending. To choose your own ceiling is to choose how much rope you get. If you think 40 is too low for the scope, say so when you ask the activation question, and let them name a number. Or let the gate fire at 40 and ask then, which costs one interruption.
+**The ceiling is theirs, not yours.** It starts at 40. The gateway refuses a different one unless the person's own words contain that number, in digits or spelled out. Do not decide that a long investigation deserves more rope. The work gate is the only gate that holds in every mode, so it is the one thing between an unattended run and unlimited spending. If you think 40 is too low for the scope, say so when you ask the activation question, and let them name a number. Or let the gate fire at 40 and ask then, which costs one interruption.
 
 Every specialist run counts, including a repeat of the same specialist, a follow-up, a challenge run and a reduction task. At the ceiling (40 by default) the gateway stops and waits, **in every mode**, and again at every later ceiling. Put the work line in every checkpoint summary, so the ceiling is never a surprise. The person can raise it at a checkpoint before it bites. Clear the gate with `decision: "work_acknowledged"` and their words, and with `new_ceiling` if they set one.
 
@@ -193,7 +193,7 @@ When a checkpoint asks the person to choose between competing models, show them 
 - evidence and test records first;
 - no option pre-chosen: **no `" (Recommended)"` here** (section 0).
 
-With more than five alternatives, say how many there are and offer those that differ most, or ask them to narrow it first. Do not drop one silently to fit. Give your own preference only **after** they have answered. If the models genuinely tie, say so and offer none. A confident recommendation is a strong anchor, and the checkpoint asks for their judgement, not your agreement.
+With more than five alternatives, say how many there are and offer those that differ most, or ask them to narrow it first. Do not drop one silently to fit. Give your own preference only **after** they have answered. If the models genuinely tie, say so and offer none.
 
 ## 8. What the system cannot vouch for
 
