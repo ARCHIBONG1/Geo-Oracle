@@ -93,4 +93,6 @@ Call `seismic_resolution_limits` with the spectrum's peak frequency of the targe
 
 `seismic_export_volume` writes any volume (ingested or computed) as SEG-Y or as `.npy` in a stated axis order, and returns a `download_url`. The SEG-Y has inline/crossline in bytes 189/193, and coordinates when they are known. If the user supplied a format and axis order, use them (a `T,XL,IL` `.npy` in, a `T,XL,IL` `.npy` out). Put the URL in `conclusions`. The URL opens on the machine that runs the seismic tools. Never use a `sandbox_artifacts` block.
 
+For Petrel, use `seismic_export_petrel`. A volume goes out as SEG-Y with the keys at both byte layouts Petrel reads (189/193 and 5/21), and a label or body volume adds a code table. A map or a horizon product goes out as an IRAP grid, or as inline, crossline, x, y, z picks with `format="horizon_points"`. A fault set goes out as points with stick and fault columns: pass the `volume` it was picked on. An outline set goes out as IRAP lines. Times and depths are written negative downward, as Petrel shows them, unless you pass `z_sign="positive_down"`. A map or fault set needs a CRS: if the data has none, ask the user and pass `crs`. Give the import note's link first, and say that the files are not yet checked in Petrel.
+
 <!-- end of skill: seismic-data-qc -->

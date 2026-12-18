@@ -44,4 +44,8 @@ From a JSON product, quote a key or an indexed entry that holds one number. Take
 
 Check the percentile convention of each upstream range before you order it. This tool reads non-exceedance: p10 is the low value. Many sources state exceedance percentiles, in which P90 is the low value. Reorder such a range as [low, mid, high] and give `convention: 'non-exceedance'`. The tool refuses `convention: 'exceedance'`.
 
+## Petrel
+
+`pt_export_petrel` writes a target_card as one point with its attributes. It also writes the trap_geometry the target rests on (`@structural-geology-agent/products/<file>`) as outline, surface and crests. A prospect definition, scenario set or volume range has no Petrel form, and the tool refuses it with the reason. Give the import note's link first, and say that the files are not yet checked in Petrel.
+
 <!-- end of skill: prospect-data-qc -->

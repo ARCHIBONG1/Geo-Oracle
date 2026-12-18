@@ -38,4 +38,8 @@ Read a supplied document (a PDF, Word or text report or data sheet) with `sg_rea
 
 The seismic sidecar states it (one sample interval by default). The tools run throw and closure ranges within it. A conclusion finer than the uncertainty is not supported.
 
+## Petrel
+
+`sg_export_petrel` writes a trap_geometry as the closure outline (IRAP lines at the spill depth), the mapped surface (IRAP grid) and the crests (points). It writes a structural_model as its modelled surface, and a fault_network as map traces, not fault planes. Depths are written negative downward unless you pass `z_sign="positive_down"`. Give the import note's link first, and say that the files are not yet checked in Petrel.
+
 <!-- end of skill: structural-data-qc -->

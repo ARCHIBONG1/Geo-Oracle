@@ -48,4 +48,8 @@ In `description`, say who produced the data and how. It travels into the product
 - Events and markers: `[observation, project_data]`.
 - Ages: `[measurement, project_data]`.
 
+## Petrel
+
+`stg_export_petrel` writes correlated_tops or a zonation as a Petrel well tops file, with each surface once per well, by MD and TVDSS. It writes isopach_trends as points with the thickness as Z. The wells must already exist in Petrel with the same names. Give the import note's link first, and say that the files are not yet checked in Petrel.
+
 <!-- end of skill: strat-data-qc -->
