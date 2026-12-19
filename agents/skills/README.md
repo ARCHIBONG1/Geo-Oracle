@@ -1,6 +1,6 @@
 # Skills: the agents' operating procedures
 
-This folder holds 96 skills in 11 packs, one pack per agent. There are eleven
+This folder holds 97 skills in 11 packs, one pack per agent. There are eleven
 agents, all running on the TrueForge agent platform: Geo Oracle, which plans
 and runs an investigation for a person, and the ten specialists it calls
 (literature review, regional geology, seismic interpretation and so on). A
@@ -30,7 +30,7 @@ Every skill is a directory holding a single `SKILL.md`.
 agents/skills/
    |______ README.md                             this file
    |
-   |______ geo-oracle-skills/                    the orchestrator (10)
+   |______ geo-oracle-skills/                    the orchestrator (11)
    |______ literature-review-agent-skills/       (11)
    |______ regional-geology-agent-skills/        (9)
    |______ seismic-interpreter-agent-skills/     (8)
@@ -304,7 +304,7 @@ planned tool's method means for its numbers, read once from the lookup tool.
 *Validation and challenge* tasks re-check or contest earlier work in a fresh
 session that cannot see it.
 
-### `geo-oracle-skills` (10): the orchestrator
+### `geo-oracle-skills` (11): the orchestrator
 
 The specialist packs govern doing geology; this pack governs running an
 investigation, and each skill corresponds to gateway machinery rather than to a
@@ -322,6 +322,7 @@ compute tool.
 | `geo-investigation-report` | the close (the ledger's Synthesis section and Final status block, the synthesis given to the person, the ledger as a download, one closing sentence that offers the report, no question); on the person's request, `request_report`, the review of the draft with `report_draft`, three rounds at most, and the delivery |
 | `geo-report-editor` | Geo Oracle as the report's editor in chief: the commission to the writer, the reader's questions and a private answer key, starting the outside reader, reading the outline, the reader's report and the draft, the record check, few ranked notes that ask for revision, and the verdict |
 | `geo-human-on-the-loop` | how to ask (the summary in the chat, the decision in a short question), the supervision question, the objective and deliverables recorded at activation (one result per deliverable), the checkpoint, accept, refuse and edit, partial deliveries, changing mode mid-investigation, and the work gate; one decision per question, and an upstream follow-up option when a result fails a test |
+| `geo-webapp-guide` | the web app as the person sees it (sessions, uploads to the inputs folder, Progress, Results, the Viewer and its editing, Petrel files), for answering how-to questions; the only skill not about running an investigation |
 
 `geo-human-on-the-loop` is the counterpart of `hotl.py`: the gateway enforces the
 gates by refusing calls, and this skill tells Geo Oracle how to satisfy them.
