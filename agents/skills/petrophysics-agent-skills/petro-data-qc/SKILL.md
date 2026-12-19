@@ -173,6 +173,8 @@ Register every interpretation parameter before you use it, one set per zone or c
 
 A loaded well as LAS or CSV (MD, plus TVDSS when a trajectory exists, and the chosen curves).
 
-For Petrel, `petro_export_petrel` takes a loaded well (LAS of every curve, the well head and the well path) or a well_header, well_tops, tops_time, fluid_contacts, time_depth, vshale_log or correlation_logs product. Tops and contacts become a Petrel well tops file, and a time-depth relation becomes a checkshot file. Petrel attaches them to wells by name, so export the well head first. Give the import note's link first, and say that the files are not yet checked in Petrel.
+For Petrel, `petro_export_petrel` takes a loaded well (LAS of every curve, the well head and the well path) or a well_header, well_tops, tops_time, fluid_contacts, time_depth, vshale_log or correlation_logs product. Tops and contacts become a Petrel well tops file, and a time-depth relation becomes a checkshot file. Petrel attaches them to wells by name, so export the well head first. Give the import note's link first.
+
+To read a file from Petrel, use `petro_import_petrel`: well tops, well heads, a well path, a deviation survey or checkshots. It writes the canonical table. Then register that table with `petro_register_table`. Well heads come back as the values that `petro_load_well` takes. If the user does not give a value, the tool proposes one and publishes nothing: ask the user to confirm it, then call again. Never pass a value that you guessed.
 
 <!-- end of skill: petro-data-qc -->

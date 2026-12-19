@@ -40,6 +40,8 @@ The seismic sidecar states it (one sample interval by default). The tools run th
 
 ## Petrel
 
-`sg_export_petrel` writes a trap_geometry as the closure outline (IRAP lines at the spill depth), the mapped surface (IRAP grid) and the crests (points). It writes a structural_model as its modelled surface, and a fault_network as map traces, not fault planes. Depths are written negative downward unless you pass `z_sign="positive_down"`. Give the import note's link first, and say that the files are not yet checked in Petrel.
+`sg_export_petrel` writes a trap_geometry as the closure outline (IRAP lines at the spill depth), the mapped surface (IRAP grid) and the crests (points). It writes a structural_model as its modelled surface, and a fault_network as map traces, not fault planes. Depths are written negative downward unless you pass `z_sign="positive_down"`. Give the import note's link first.
+
+To read a file from Petrel, use `sg_import_petrel`. A surface (IRAP grid, ZMAP+ grid or points) becomes a horizon product on a survey grid: pass the seismic volume, map or horizon product as `survey`. Outlines come from IRAP lines. The user states the CRS, the z sign and the domain. If the user does not give a value, the tool proposes one and publishes nothing: ask the user to confirm it, then call again. Never pass a value that you guessed. The product is marked as imported.
 
 <!-- end of skill: structural-data-qc -->

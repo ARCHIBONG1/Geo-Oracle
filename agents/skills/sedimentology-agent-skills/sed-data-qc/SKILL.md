@@ -49,6 +49,8 @@ In `description`, say who described or analysed the rock, and how. It travels in
 
 ## Petrel
 
-`sed_export_petrel` writes a facies_log as one discrete LAS per well and one code table (code, facies) for all the wells. The LAS gives the depths as MD. If the log's depth reference is not stated, say so: a driller's depth needs the core depth shift first. Give the import note's link first, and say that the files are not yet checked in Petrel.
+`sed_export_petrel` writes a facies_log as one discrete LAS per well and one code table (code, facies) for all the wells. The LAS gives the depths as MD. If the log's depth reference is not stated, say so: a driller's depth needs the core depth shift first. Give the import note's link first.
+
+To read a discrete facies log from Petrel, use `sed_import_petrel` with the LAS and its `code_table` (code, name). Each run of one code becomes one interval of the facies_log. The product is marked as imported. Check the depth reference before you compare it with core.
 
 <!-- end of skill: sed-data-qc -->

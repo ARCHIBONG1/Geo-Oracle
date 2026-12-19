@@ -46,6 +46,8 @@ Check the percentile convention of each upstream range before you order it. This
 
 ## Petrel
 
-`pt_export_petrel` writes a target_card as one point with its attributes. It also writes the trap_geometry the target rests on (`@structural-geology-agent/products/<file>`) as outline, surface and crests. A prospect definition, scenario set or volume range has no Petrel form, and the tool refuses it with the reason. Give the import note's link first, and say that the files are not yet checked in Petrel.
+`pt_export_petrel` writes a target_card as one point with its attributes. It also writes the trap_geometry the target rests on (`@structural-geology-agent/products/<file>`) as outline, surface and crests. A prospect definition, scenario set or volume range has no Petrel form, and the tool refuses it with the reason. Give the import note's link first.
+
+To read outlines from Petrel (IRAP lines), use `pt_import_petrel`. The user states the CRS. If the user does not give a value, the tool proposes one and publishes nothing: ask the user to confirm it, then call again. Never pass a value that you guessed. The polygon_set is marked as imported.
 
 <!-- end of skill: prospect-data-qc -->
