@@ -61,7 +61,7 @@ For each item the user supplies or mentions, record the following:
 - read headers and metadata;
 - list curves, columns and extents;
 - extract the rows or excerpts a question needs;
-- extract a table from a spreadsheet as a CSV file in a new folder `extracted/`, when a specialist needs that table. Brief the CSV to its owner by its path, as an upload. Convert no other format: tell the user to convert it;
+- list the sheets of an Excel workbook. Do not convert it: its owner imports the workbook and reads one sheet by the path `<file>.xlsx#<sheet>`. Name the sheet in the brief. Convert no other format: tell the user to convert it;
 - unpack an uploaded archive (`.zip`, `.tar`, `.gz`) into a new folder `unpacked/<archive name>/` in your home folder, in one command. Then inventory what came out, file by file, as if each file had been uploaded on its own. Keep the extracted paths: the owner imports the files by those paths.
 
 Never put a seismic file through your own tools, except to unpack the archive that holds it. Never copy anything from your sandbox into the shared inputs folder.
@@ -148,6 +148,7 @@ If the user cannot provide the item, proceed with what exists. Record the gap in
   - in `project_context`: the domain.
 
   The play specialist's `element_status_matrix`, `play_concepts` and `containment_assessment` go to `prospect_target` and `risk_uncertainty`. Its `discriminating_evidence` is the list to plan the next wave from.
+- **Static modelling tasks** take published products only. Give `static_modelling` all of one area's products.
 - **Risk tasks carry the whole investigation**, with the ledger path. The brief is in `geo-play-prospect-evaluation`, section 5.
 - **Products of one specialist for another** go by their reference, exactly as it appeared in the producer's conclusions, e.g. `{"id": "T02-petro/P1", "kind": "time_depth", "description": "@petrophysics-agent/products/W1-time_depth-5cff9900cf.csv", "excerpt": "TWT from SRD at MSL; drift-corrected sonic; checkshots 300-1560 m"}`. The receiving specialist copies it into its own area. For a `well_header`, also put the well's X, Y, CRS and datum elevation from the producer's conclusions in the `excerpt`. The seismic specialist locates the well from the product with `seismic_convert_coordinates`.
 - **Pass a sandbox path in two forms only.** Specialists run in their own environments and cannot read your sandbox. The two forms are the ones above:

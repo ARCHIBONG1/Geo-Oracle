@@ -120,7 +120,7 @@ Write each entry as one string. Do not list your own unfinished outputs here: pu
 ## Not available
 
 No tool serves these analyses:
-- 2D SEG-Y lines. Ingest a 2D line only as an array of shape (1, traces, samples).
+- Closure, bodies, fault planes and time slices on one 2D line (see seismic-2d-lines).
 - Velocity models that vary laterally. No tool uses one. Use a 1D function with `seismic_depth_residual_correction` at the wells, or ask the `user` for a depth-converted product.
 - Fault-dependent closure, juxtaposition and fault seal. structural_geology owns them.
 - 4D time-shift volumes and time-strain volumes at full sample resolution. `seismic_4d_difference` gives one value per 100 ms window.

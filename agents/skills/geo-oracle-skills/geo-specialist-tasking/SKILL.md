@@ -1,11 +1,11 @@
 ---
 name: geo-specialist-tasking
-description: Brief templates and rules for Geo Oracle's specialist tools (literature_review, regional_geology, seismic_interpretation, structural_geology, stratigraphy, sedimentology, wells_petrophysics, subsurface_play, prospect_target, risk_uncertainty) and their job tools (get_specialist_result, resume_specialist_job, cancel_specialist_job, list_specialist_jobs). Load when writing a specialist brief, especially for validation, challenge or reanalysis, and when a call was rejected or returned warnings about its arguments.
+description: Brief templates and rules for Geo Oracle's specialist tools (literature_review, regional_geology, seismic_interpretation, structural_geology, stratigraphy, sedimentology, wells_petrophysics, subsurface_play, prospect_target, risk_uncertainty, static_modelling) and their job tools (get_specialist_result, resume_specialist_job, cancel_specialist_job, list_specialist_jobs). Load when writing a specialist brief, especially for validation, challenge or reanalysis, and when a call was rejected or returned warnings about its arguments.
 ---
 
 # Specialist tasking
 
-A specialist's answer can only be as good as its brief. A good brief gives the specialist:
+An answer can only be as good as its brief. A good brief gives the specialist:
 - one geological question;
 - the evidence needed to answer it;
 - the upstream findings it builds on, with their ids;
@@ -28,7 +28,7 @@ A specialist's answer can only be as good as its brief. A good brief gives the s
 | `known_constraints` | Assumptions that must not be made; fixed facts; methods required or excluded; limits on the work (a tool-call budget) | Turning an upstream caveat into a prohibition (see 1a) |
 | `known_unknowns` | Missing data and open questions | Hiding gaps; calling a supplied file absent |
 | `competing_interpretations` | Rival models the specialist must test | Only the favoured model |
-| `required_outputs` | Concrete deliverables, each unconditional: "a depth map of the horizon at W1, converted with its time-depth table" | "A comprehensive analysis"; a conditional ("a depth map if a valid conversion exists; otherwise state cannot-determine"): it is an exit. The chain behind a product is the specialist's job; the only acceptable "cannot" names a missing input. For a seismic volume with a well the standing set is: fault volume, body volume, a horizon at the well, the well tie, the depth map (two or more wells: one conversion for all, then the residual at each well), and each feature's distance to the well. For a closure a prospect will use: `sg_build_model` on that horizon, then `sg_closure_spill` with it as `model` (without it the candidate stays a lead). Every analysis task also gets the standing line "figures for every product you publish that has a renderer" |
+| `required_outputs` | Concrete deliverables, each unconditional: "a depth map of the horizon at W1, converted with its time-depth table" | "A comprehensive analysis"; a conditional ("a depth map if a valid conversion exists; otherwise state cannot-determine"): it is an exit. The chain behind a product is the specialist's job; the only acceptable "cannot" names a missing input. For a seismic volume with a well the standing set is: fault volume, body volume, a horizon at the well and at the target (give the event's time there if a source states it), the well tie, the depth map (two or more wells: one conversion for all, then the residual at each well), and each feature's distance to the well. For a closure a prospect will use: `sg_build_model` on that horizon, then `sg_closure_spill` with it as `model` (without it the candidate stays a lead). Every analysis task also gets the standing line "figures for every product you publish that has a renderer" |
 | `downstream_use` | Which task or decision consumes the result | Leaving it out |
 | `previous_task_id`, and `reason_for_followup` (a follow-up) or `reason_for_reanalysis` (the other modes) | For every non-initial mode. From the fifth attempt at one result, the gateway refuses a task whose reason does not name what is different, or repeats an earlier one | Leaving them empty |
 | `check_targets` | Validation or challenge: the claim ids tested (ledger; a plan's `settles`) | Prose |
@@ -46,7 +46,7 @@ A document that the person or a constraint names goes in each brief that needs i
 
 ## 1b. A specialist that returns partially_completed
 
-A specialist that ran out of its own turn budget returns `partially_completed`. Its `conclusions` list the products it published, and its `recommended_followups` name the remaining work. Continue it as a `follow_up`, with the task as `previous_task_id` (the gateway continues its session) and the remaining items, in your words, as the `geological_question`. Its records, products and context are still there. Do not start a new session for this. Do not treat the partial result as a failure to retry from scratch.
+A specialist that ran out of its own turn budget returns `partially_completed`. Its `conclusions` list the products it published, and its `recommended_followups` name the remaining work. Continue it as a `follow_up`, with the task as `previous_task_id` (the gateway continues its session) and the remaining items, in your words, as the `geological_question`. Do not start a new session for this. Do not treat the partial result as a failure to retry from scratch.
 
 ## 2. Session choice
 
@@ -73,7 +73,7 @@ When the person rejects or questions a result ("this is wrong", "there are more 
    - a method only if they named one, quoted in `known_constraints` as theirs ("The person asked: 'use the coherence attribute'"). Never add a method of your own, and never write "rather than <method>" unless they said it.
 2. **Ask when a reaction has two possible readings.** "Coherence does a better job" may describe what they see, or tell you how to compute. Before you spend a run, ask one question with both readings as options.
 3. **Diagnose before rerunning.** Send a rejected result back to the same session, as a `follow_up` that asks why: "The person says <their words>. From your own tool calls and your skills' procedure, explain why the result misses it." Send the full redo as a `reanalysis`. A fresh session cannot read the run.
-4. **Carry what each run did, not a method to keep using.** Put earlier runs in `upstream_findings` and `project_context`, as what each did and produced, with `prov:` ids. Unless the person approved it, do not call an earlier run's approach "the workflow", "the guided volume" or the like. A guess restated as context becomes a premise.
+4. **Carry what each run did, not a method to keep using.** Put earlier runs in `upstream_findings` and `project_context`, as what each did and produced, with `prov:` ids. Unless the person approved it, do not call an earlier run's approach "the workflow", "the guided volume" or the like.
 5. **A number the person expects is a hypothesis to test, never a target.** "The person expects four faults: test whether the data support four and report what you find, with the persistence table." Never "can three be separated?", and never a count in `required_outputs`.
 6. **A `follow_up` adds to a result or corrects part of it, and replaces nothing. A `reanalysis` redoes the whole task and replaces it.** Both name `previous_task_id` and run in the specialist's session.
 

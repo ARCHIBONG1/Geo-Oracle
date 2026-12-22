@@ -32,12 +32,13 @@ Only you can confirm what a file contains. Be exact: give paths as listed, and i
 | document (PDF, Word, text) | you | read on request; cite pages |
 | table (CSV/TSV) | you (preview) and the specialist it concerns | per-well tops, core measurements, pressures, checkshots, deviation surveys, image-log dip picks → wells_petrophysics; core and cuttings descriptions, photo indexes → sedimentology; biostratigraphic, dated-sample and marker tables, tops quoted from reports → stratigraphy; structural measurements, fracture picks → structural_geology; well outcomes, shows, seeps, geochemistry → subsurface_play; horizon picks → seismic_interpretation; point layers with coordinates, temperatures, backstrip columns → regional_geology |
 | seismic (SEG-Y), array / volume | seismic_interpretation | pass the path as given |
-| well logs (LAS) | wells_petrophysics | pass the path as given |
-| well logs (DLIS/LIS) | not supported | ask for LAS |
+| well logs (LAS, DLIS) | wells_petrophysics | pass the path as given |
+| well logs (LIS) | not supported | ask for LAS or DLIS |
 | GIS vector (GeoJSON, shapefile, KML/GML), GIS layers (GeoPackage), grid (netCDF, GRD, GeoTIFF) | regional_geology | pass the path as given; a shapefile needs its .shx, .dbf and .prj beside it (listed as "shapefile part"); a KMZ needs its .kml extracted |
 | JSON | regional_geology when it is GeoJSON; otherwise the specialist whose product it is | say which, from a preview if needed |
 | text (unrecognised extension) | you, as text | read it to identify the format; route its data to the specialist once converted to CSV or LAS |
-| spreadsheet, image, archive, legacy Office | nobody | say what would make it usable (export to CSV, save as PDF, unpack); a georeferenced TIFF is listed as "grid (GeoTIFF)", not as an image |
+| spreadsheet (Excel) | you (preview, one sheet as `<path>#<sheet>`) and the specialist its table concerns | route each sheet as a table, by the same path; read a sheet of notes for units and sources |
+| image, archive, legacy Word or PowerPoint | nobody | say what would make it usable (save as PDF, unpack); a georeferenced TIFF is listed as "grid (GeoTIFF)", not as an image |
 
 ## Reading: `lit_read_document`
 

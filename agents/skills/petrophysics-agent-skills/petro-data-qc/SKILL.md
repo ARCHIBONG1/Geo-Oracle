@@ -23,7 +23,7 @@ The import returns a path such as `uploads/W1.las`. Use it from then on. The imp
 
 `petro_prepare_wells` handles several wells in one call: it loads and locates them, and publishes `correlation_logs` and `well_tops`. It locates each well by a survey, a track, or `vertical: true` where the task says so. Use it first for any multi-well task, then QC each well as below. Its reply has a provenance id. Its `warnings` carry every load, unit and trajectory warning, prefixed with the file path: carry them into `limitations`.
 
-The loader reads LAS 2.0/3.0 or CSV logs. It does not support DLIS: ask for LAS.
+The loader reads LAS 2.0/3.0, CSV and DLIS (`petro-nmr-image`), not LIS.
 
 **What it does:**
 - **Depth**: converted to metres MD (the loader detects feet from the header). The index must be MD. The loader refuses a file indexed in TVD or TVDSS.

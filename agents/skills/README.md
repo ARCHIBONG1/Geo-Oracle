@@ -1,8 +1,8 @@
 # Skills: the agents' operating procedures
 
-This folder holds 97 skills in 11 packs, one pack per agent. There are eleven
+This folder holds 101 skills in 12 packs, one pack per agent. There are twelve
 agents, all running on the TrueForge agent platform: Geo Oracle, which plans
-and runs an investigation for a person, and the ten specialists it calls
+and runs an investigation for a person, and the eleven specialists it calls
 (literature review, regional geology, seismic interpretation and so on). A
 skill is a Markdown document that an agent reads during a task. It says what to
 do and in what order, which tool to use, what may not be assumed, and in what
@@ -33,7 +33,7 @@ agents/skills/
    |______ geo-oracle-skills/                    the orchestrator (11)
    |______ literature-review-agent-skills/       (11)
    |______ regional-geology-agent-skills/        (9)
-   |______ seismic-interpreter-agent-skills/     (8)
+   |______ seismic-interpreter-agent-skills/     (9)
    |______ structural-geology-agent-skills/      (8)
    |______ stratigraphy-geology-agent-skills/    (8)
    |______ sedimentology-agent-skills/           (7)
@@ -41,6 +41,7 @@ agents/skills/
    |______ subsurface-play-agent-skills/         (8)
    |______ prospect-target-agent-skills/         (7)
    |______ risk-uncertainty-agent-skills/        (7)
+   |______ static-modelling-agent-skills/        (2)
               |
               |______ <skill-name>/
                          |______ SKILL.md
@@ -357,12 +358,13 @@ gates by refusing calls, and this skill tells Geo Oracle how to satisfy them.
 | `regional-seismicity` | catalogue summaries, magnitude of completeness, b-values and their limits |
 | `regional-visualisation` | maps, rose diagrams and profiles; describing before interpreting |
 
-### `seismic-interpreter-agent-skills` (8)
+### `seismic-interpreter-agent-skills` (9)
 
 | Skill | Covers |
 | --- | --- |
 | `seismic-core` | the operating procedure and the findings contract; the plan rows and alternatives with tests; the method cautions read at planning; methods statements for the investigation report |
 | `seismic-data-qc` | uploads, SEG-Y header scanning, ingest decisions, resolution |
+| `seismic-2d-lines` | 2D lines: loading, what one line can show, ties at crossings, a horizon mapped from lines |
 | `seismic-attributes` | choosing, setting up, running and reading the attribute tools |
 | `seismic-structural` | horizon tracking with seeds guided by the synthetic, faults and throw, structure and isochron maps, closure and spill |
 | `seismic-attribute-interpretation` | bodies by recipe: channels by stratal slices first and per sample second, over the whole volume between all tracked horizons (an interval only on request), with wells; faults when the fault-likelihood check looks poor; karst and other bodies; constraints, seeds and the catalogue |
@@ -370,7 +372,7 @@ gates by refusing calls, and this skill tells Geo Oracle how to satisfy them.
 | `seismic-qi` | when amplitudes can be trusted; wavelet, synthetic and well tie, including the range of phase the tie searches; AVO |
 | `seismic-visualisation` | reading `seismic_describe_section`, the agent's only view of a section |
 
-### `petrophysics-agent-skills` (13)
+### `petrophysics-agent-skills` (14)
 
 | Skill | Covers |
 | --- | --- |
@@ -382,6 +384,7 @@ gates by refusing calls, and this skill tells Geo Oracle how to satisfy them.
 | `petro-saturation-height` | Leverett J and Brooks–Corey fits, laboratory-to-reservoir conversion |
 | `petro-permeability` | core transforms with 10th to 90th percentile bands, flow units, Timur |
 | `petro-net-pay` | cut-offs, evaluation with bad hole excluded, zone summaries |
+| `petro-nmr-image` | DLIS frames; NMR volumes and permeability; borehole images, with candidates that a person confirms |
 | `petro-lithology` | matrix identification, multimineral solutions checked by reconstruction |
 | `petro-core-scal` | core-to-log depth shift, overburden correction, log against core statistics |
 | `petro-rock-physics` | fluid properties including CO2, measured or predicted shear velocity, Gassmann substitution and the clay moduli in the mineral mix |
@@ -462,6 +465,13 @@ gates by refusing calls, and this skill tells Geo Oracle how to satisfy them.
 | `risk-failure-modes` | failure modes by domain from a fixed library: mechanism, elements, detection |
 | `risk-audit` | contradictions carried with both sides; load-bearing assumptions |
 | `risk-planning-and-visualisation` | the reduction plan: actions, owners, modes, neutral framing; after the wave, every attempt's outcome by name (settled, settled as a failure, narrowed, unchanged, newly material, overturned, newly a settled failure, changed) |
+
+### `static-modelling-agent-skills` (2)
+
+| Skill | Covers |
+| --- | --- |
+| `static-core` | what the agent can do now (check the inputs of a 3D static model) and what it cannot do yet (build one); compute in tools, reason in the model; the modelling stages and who makes each input; the validity ledger M1-M7; conflicts and ceilings |
+| `static-data-qc` | the input check and how to read its stages and conflicts; what to look for in a sidecar; supplied files that are not products |
 
 ## Working on skills
 

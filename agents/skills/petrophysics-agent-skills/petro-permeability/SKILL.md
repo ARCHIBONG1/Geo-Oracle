@@ -7,7 +7,7 @@ description: Permeability. It covers core porosity-permeability transforms with 
 
 ## Rule
 
-**No core, no transform.** Permeability from logs is always a transform calibrated on core, or on NMR, which is not yet available. The tool refuses `core_transform` without core permeability. Timur's estimate needs a sourced `swirr`. Without core, the tool flags it `UNCALIBRATED`.
+**No core, no transform.** Permeability from logs is always a transform calibrated on core. For permeability from an NMR log, see `petro-nmr-image`. The tool refuses `core_transform` without core permeability. Timur's estimate needs a sourced `swirr`. Without core, the tool flags it `UNCALIBRATED`.
 
 ## Core transform
 

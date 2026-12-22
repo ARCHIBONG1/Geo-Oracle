@@ -48,7 +48,7 @@ Ingest refuses duplicate inline/crossline pairs, which mean prestack data or wro
 | domain, z_unit, z_step | The user or task | `z_unit: "sample"` without z_step: z counts samples, and frequency, resolution, tie and depth tools will refuse. Say so. |
 | inline/crossline numbering | The user or task | Defaults 1, 2, 3, …; say that numbers are indices. |
 
-- A 2D line can be ingested only as an array of shape (1, traces, samples) with `seismic_ingest_array`. If you have only a 2D SEG-Y, ask the user for the line as a .npy array of that shape.
+- For a 2D line, use the SEG-Y file and `seismic_ingest_segy(survey="2d")` (see `seismic-2d-lines`). An array carries no track, so its line has no positions, ties or map.
 
 **Axis order after ingest.** The tool transposes a stated order (for example `T,XL,IL`) into IL,XL,T with a numpy transpose. It reports `axis_order_in` and `transposed_to_IL_XL_T`. From then on, everything is IL,XL,T: kernels are [inline, crossline, samples], preview axes 0/1/2 are inline/crossline/time, and sections are inlines or crosslines. Every tool refuses files that have not been ingested (raw `.npy`, plain `.h5`). The reason: the attribute library assumes inline, crossline, z order, so it would compute an array in another order along the wrong axes.
 
