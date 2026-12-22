@@ -46,7 +46,7 @@ A document that the person or a constraint names goes in each brief that needs i
 
 ## 1b. A specialist that returns partially_completed
 
-A specialist that ran out of its own turn budget returns `partially_completed`. Its `conclusions` list the products it published, and its `recommended_followups` name the remaining work. Continue it as a `follow_up`, with the task as `previous_task_id` (the gateway continues its session) and the remaining items, in your words, as the `geological_question`. Do not start a new session for this. Do not treat the partial result as a failure to retry from scratch.
+A specialist that ran out of its own turn budget returns `partially_completed`. Its `conclusions` list the products it published, and its `recommended_followups` name the remaining work. Continue it as a `follow_up`, with the task as `previous_task_id` (the gateway continues its session) and the remaining items, in your words, as the `geological_question`. Do not start a new session for this. Do not treat the partial result as a failure to retry from scratch. Its records, products and context are still there.
 
 ## 2. Session choice
 
@@ -153,7 +153,7 @@ Route by the method id's domain (`m:seis/` → `seismic_interpretation`, `m:petr
 - **A result with `transport_failure: true`** lost its result to a dropped connection. When the connection is back, send the same brief, unchanged, with the same `task_id`. Up to three losses per task do not count as runs.
 - **Jobs still running.** If a result says `running`, call `get_specialist_result(job_id='<session>:<turn>')` or `get_specialist_result(task_id='T06-...')` with `wait_seconds = min(cap, remaining turn time - 120)` (see `geo-investigation-planning`, section 7). The call returns as soon as the specialist finishes, so a long wait costs nothing. A wait that outlasts the turn costs the checkpoint. If a poll returns `running` again, poll again, and update the ledger between polls.
 - **Collecting a wave.** Each `get_specialist_result` returns one result in its own step, so TrueForge's single-result limit (about 6,000 tokens) applies.
-- **Trimmed results.** Results are size-limited. When `omitted` lists sections you need, call `get_specialist_result` with `job_id` or `task_id`, `sections=["claims"]` and `offset=N`, as `next_action` suggests. If TrueForge gave a preview in place of a result, fetch it again the same way.
+- **Trimmed results.** When `omitted` lists sections you need, call `get_specialist_result` with `job_id` or `task_id`, `sections=["claims"]` and `offset=N`, as `next_action` suggests. If TrueForge gave a preview in place of a result, fetch it again the same way.
 - **Stopped jobs.** A result with `stalled: true` or `resumable: true` has stopped: continue it with `resume_specialist_job(job_id=...)`.
 - **Unneeded work.** Cancel it with `cancel_specialist_job`. The cancel is your decision and takes effect at once.
 - **Lost ids.** `list_specialist_jobs` recovers them.

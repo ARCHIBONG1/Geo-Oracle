@@ -16,14 +16,16 @@ If a reference is refused, the file does not exist or the reference is wrong. Re
 ## 2. Read the result
 
 - `stages`: for each stage, `inputs`:
+  - `built`: a product of this stage is among the references, and `built` names it;
   - `inputs_present`: each input has at least one product that can supply it;
   - `inputs_missing`: see `missing`. `given_but_not_usable` lists products of the correct kind that cannot supply the stage. The conflicts say why;
   - `waits_for_earlier_stage`: its own inputs are present, but `waits_for` names the stage that must come first.
+- `built_by`: the tool that builds the stage, or `no tool yet`.
 - `conflicts`: each has a `kind`, a sentence and the products:
 
 | Kind | Meaning | What to do |
 |---|---|---|
-| `domain` | A surface or fault product is in time, or states no domain | Ask `seismic_interpretation` for the depth version |
+| `domain` | A surface or fault product is in time, or states no domain | Ask `seismic_interpretation` for the depth version, then `structural_geology` for the surface |
 | `crs` | The products state different coordinate systems | Report both names; ask the producers to confirm |
 | `crs_unstated` | A surface or well product states no coordinate system | Ask the producer; do not assume that it is the same as the others |
 | `wells_without_position` | No product places these wells | Ask `wells_petrophysics` for the `well_header` |
@@ -45,7 +47,7 @@ The tool reads what the products state. You must look at these yourself with `sm
 - **Property curves.** `correlation_logs` lists its curves and units. Say which of them are properties for a model (porosity, saturation, permeability, shale volume), and which are raw logs. A raw log is not a property.
 - **Depths of facies.** A `facies_log` can be in core depth. If its `depth_reference` is not the log depth, a depth shift is necessary. Ask `wells_petrophysics` for the `core_depth_shift`.
 - **Names.** The same well or surface can have two names. The tool ignores only case, spaces, hyphens, underscores and slashes in the names of wells.
-- **Coverage.** No tool measures yet whether the surfaces cover the wells. Do not state that they do.
+- **Coverage.** The inventory does not measure whether the surfaces cover the wells. `sm_build_framework` does: it names the wells outside the mapped area.
 - **Age of a product.** If the brief gives two versions of one product, ask which one stands. The person's own version outranks the other.
 
 ## 4. Supplied files

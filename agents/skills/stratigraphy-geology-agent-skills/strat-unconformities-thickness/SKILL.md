@@ -1,6 +1,6 @@
 ---
 name: strat-unconformities-thickness
-description: Isopachs between panel surfaces, and eroded thickness under an unconformity. It covers how to tell erosion from fault cut-outs with the structural fault network, missing time, zonation and the framework product. Load before stg_isopach, stg_eroded_thickness, stg_gap_vs_fault, stg_zonation or stg_framework.
+description: Isopachs between panel surfaces, eroded thickness under an unconformity, and the zone isochores and zero edges of a static model. It covers how to tell erosion from fault cut-outs with the structural fault network, missing time, zonation and the framework product. Load before stg_isopach, stg_isochore_set, stg_eroded_thickness, stg_gap_vs_fault, stg_zonation or stg_framework.
 ---
 
 # Unconformities, thickness and the framework
@@ -41,19 +41,49 @@ Run `stg_age_model` with the surface's depth in `hiatuses_tvdss`. The tool build
 
 Zones bounded by the admitted panel's surfaces, per well, with MD and TVDSS and the weaker tie rank of the two surfaces. The product `zonation` goes to `wells_petrophysics` for zone averages. Zones built on a panel that is not admitted inherit its status.
 
+## `stg_isochore_set`
+
+Use it when a static model needs the zones between two depth surfaces. For one interval and its trend, use `stg_isopach`. One call takes the admitted panel and every zone, and publishes one `isochore_set`. Run `stg_zonation` too: a static model needs both.
+
+**Zones.** Give them from top to base. The base of each zone is the top of the next one. If the zonation leaves an interval out, give that interval as a zone of its own.
+
+**Absences.** For each zone that a well does not show in full, decide the reason and give the evidence. The tool does not decide it.
+
+| `reason` | Meaning | How to decide | Thickness |
+|---|---|---|---|
+| `eroded` | the zone was there, and erosion removed it | an unconformity at that point; `stg_eroded_thickness` | zero |
+| `not_deposited` | the zone never formed there | the zone thins toward the well with no erosion surface | zero |
+| `faulted_out` | a fault removed all or part of it | `stg_gap_vs_fault` finds a fault that matches | none: the well does not control the zone |
+| `not_reached` | the well stops above the base of the zone | the end of the well's record | none |
+
+Run `stg_gap_vs_fault` before you call a zone eroded or not deposited. If you cannot decide the reason, leave it out: the tool then marks the zone `not_known` and does not use the well. An absent zone needs a pick at the point where it is missing. The tool uses that depth as the base of the zone above and the top of the zone below.
+
+**Rules.** Give each zone a `rule`: `conformable`, `erosional` (an unconformity cuts its top) or `onlap` (it laps onto the surface below).
+
+**Remainder.** Between the wells, the zones seldom add up to the interval between two mapped surfaces. By default, the static model shares the difference by the uncertainty of each zone. Set `remainder: true` on one zone only if the evidence makes it clearly the least certain, for example a zone with few picks. Say why in the findings. That zone then takes the whole difference.
+
+**Uncertainty.** It comes from the two picks of the zone: the `uncertainty_m` that you gave in `stg_build_panel`, or one sample of the log. One sample is often too small for a doubtful pick. State `uncertainty_m` for such picks.
+
+**The sum.** The tool checks at each well that the zones add up to the whole interval. If it reports `zones_do_not_add_up`, check the picks, the well path and the dip of that well.
+
+**Zero edges.** Where a zone is present in one well and absent in the next, the tool draws the line of zero thickness between them, and publishes `zero_edges`. The thickness trend places each point. If the trend gives no position, the point is halfway. The type is `erosional_limit` or `pinch_out`, from your reason. The edges are your interpretation. Say in the findings: "interpreted by the stratigraphy specialist, not given". Give the distance between the wells as the range that the edge can lie in. Wells on one line give a point and no direction. The tool draws no edge for a fault cut-out.
+
+**A person's work.** If the task gives a zonation, `correlated_tops` or `zero_edges` that a person made, pass it in `person_products`. It outranks your picks and your edges. If the person's edge does not pass between the wells that it must separate, the tool keeps it and warns. Report that to the person.
+
 ## `stg_framework`
 
 The `stratigraphic_framework` product holds:
 - the admitted panel with its ledger;
 - the alternatives with theirs;
 - the unconformities;
-- the attached products (correlated_tops, age_model, zonation, isopach_trends, correlation_alternatives).
+- the attached products (correlated_tops, age_model, zonation, isopach_trends, isochore_set, zero_edges, correlation_alternatives).
 
 It is the skeleton that the other specialists hang their work on. Its status is the admitted panel's. A panel that is `lithostratigraphic_only` or declared lithostratigraphic is not admitted as a time framework: the product records it as a rock-unit framework (`admitted_as`), and a limitation says so. A declared lithostratigraphic panel is always a rock-unit framework. A crossing contradiction of the admitted panel is in `admitted_panel.contradicted_by_crossing`.
 
 ## Reporting
 
 - Thicknesses, eroded thickness and missing time: `[measurement, derived]`.
+- Zone isochores: `[measurement, derived]`. The reason for an absence and the zero edges: `[interpretation]`.
 - The erosion-versus-fault reading: `[interpretation]`, with the structural product cited.
 - The framework: `[interpretation]`, with its ledger.
 

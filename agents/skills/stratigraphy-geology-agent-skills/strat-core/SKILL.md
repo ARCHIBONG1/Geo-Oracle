@@ -84,7 +84,7 @@ Caveats include an uncalibrated Vsh, a provisional operator top and a regional c
 
 ## 7. Products and requests
 
-- `correlated_tops` (every pick with tag, rank, basis, source, and the ledger in the sidecar), `correlation_alternatives`, `age_model`, `zonation`, `isopach_trends` and `stratigraphic_framework`.
+- `correlated_tops` (every pick with tag, rank, basis, source, and the ledger in the sidecar), `correlation_alternatives`, `age_model`, `zonation`, `isopach_trends`, `isochore_set`, `zero_edges` and `stratigraphic_framework`.
 - `missing_data` names: `wells_petrophysics` (logs, tops, zone averages), `seismic_interpretation` (horizons, ties, terminations), `structural_geology` (fault cut-outs), `regional_geology` (chart, nomenclature), `sedimentology` (facies), `literature_review` (zonations, calibrated ages).
 
 ## Analysis modes

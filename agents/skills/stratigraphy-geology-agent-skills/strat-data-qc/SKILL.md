@@ -50,7 +50,7 @@ In `description`, say who produced the data and how. It travels into the product
 
 ## Petrel
 
-`stg_export_petrel` writes correlated_tops or a zonation as a Petrel well tops file, with each surface once per well, by MD and TVDSS. It writes isopach_trends as points with the thickness as Z. The wells must already exist in Petrel with the same names. Give the import note's link first.
+`stg_export_petrel` writes correlated_tops or a zonation as a Petrel well tops file, with each surface once per well, by MD and TVDSS. It writes isopach_trends as points with the thickness as Z. It writes isochore_set the same way, with one file for each zone, and zero_edges as lines. The wells must already exist in Petrel with the same names. Give the import note's link first.
 
 To read well tops from Petrel, use `stg_import_petrel`. It makes a correlated_tops product with the basis `imported from Petrel`. Treat these tops as a hypothesis to test on the panel, not as a correlation. The user states the z sign and the depth unit. If the user does not give a value, the tool proposes one and publishes nothing: ask the user to confirm it, then call again. Never pass a value that you guessed.
 

@@ -110,8 +110,8 @@ These checks ask whether the specialist produced the evidence the right way. The
 
    "Found at 9/9 settings" is persistence, not identity: a merger of channels, sheets and fault zones is stable. For other deliverables, if the ids do not make the method plain, ask the specialist which method produced it.
 3. **The input fits the method.** Read what each computation ran on (the evidence statements and `source_reference`). Fault likelihood, fault extraction and other trace-correlation methods run on seismic amplitudes. A result computed on an attribute (coherence, a likelihood, a mask) where seismic was expected is a method error, unless the person asked for it.
-4. **Compare with earlier runs of the same question.** If a rerun changes a key number by a large factor (a likelihood percentile ten times smaller, a fault count from 3 to 9), find out why before you accept it. The inputs or the method changed, not the earth.
-5. **Faults come with persistence.** `seismic_interpret_faults` reports how many of the nearby settings find each fault (`found_at`). Report the drawn faults with that table. Report a count that changes across settings as unstable; never tune it.
+4. **Compare with earlier runs of the same question.** If a rerun changes a key number by a large factor (a likelihood percentile ten times smaller, a fault count from 3 to 9), find out why before you accept it: the inputs or the method changed.
+5. **Faults come with persistence.** `seismic_interpret_faults` reports how many of the nearby settings find each fault (`found_at`). Report the drawn faults with that table. `result.candidates` are not faults. A count that changes across settings is unstable; never tune it.
 6. **After pushback, say what changed the method.** When a rerun follows the person's objection, tell them whether the evidence or their request changed the method. Also tell them what the specialist found about why the first result missed.
 
 ## 4. Independence and double counting

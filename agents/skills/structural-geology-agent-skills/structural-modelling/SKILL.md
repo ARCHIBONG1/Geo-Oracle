@@ -1,6 +1,6 @@
 ---
 name: structural-modelling
-description: How to build the structural model (fault planes, horizons per fault block). It also covers the validity tests V1 and V7, seeded realizations within pick uncertainty, and closures and spill points with fault-bounded cases. It covers the model's V1 and V7 carried into the closure, and the structural_model and trap_geometry products. Load before sg_build_model or sg_closure_spill.
+description: How to build the structural model (fault planes, horizons per fault block). It also covers the validity tests V1 and V7, seeded realizations within pick uncertainty, and closures and spill points with fault-bounded cases. It covers the model's V1 and V7 carried into the closure, and the structural_model and trap_geometry products. It covers the framework of several horizons that share their faults. Load before sg_build_model, sg_build_framework or sg_closure_spill.
 ---
 
 # Structural modelling, closures and spill
@@ -18,6 +18,21 @@ description: How to build the structural model (fault planes, horizons per fault
 - If the tool cannot read a throw on a fault (for example, another fault is too near), it still builds the model. V1 fails for that fault, and `throw_unreadable` names it. Merge the two faults if they are one fault zone. Leave a fault out with `fault_ids` only when its throw cannot be read. Report each fault that you leave out. The result and the product name it in `faults_excluded`.
 - `trace_vs_strike_misfit` flags a trace that is not perpendicular to the dip azimuth. The plane follows the trace, and the result gives the misfit.
 - The product `structural_model` carries the ledger (V1, V7 and the untested ones honestly "not tested") and the model grid file. Later tools read the ledger and propagate failures.
+
+## `sg_build_framework`
+
+Use it for two or more depth horizons cut by the same faults: for a static model, and when one horizon has few picks. For one horizon, use `sg_build_model`.
+
+- Give `horizons` youngest first. The horizons share one shape, and the tool then corrects each surface so that it honours its own picks. A horizon with few picks is guided by its neighbours.
+- **Not every pair of horizons shares a shape.** Name an erosion surface in `erosion_surfaces`: the tool removes each older horizon where it rises above that surface. Name a horizon in `independent_horizons` when its thickness to its neighbours changes strongly.
+- **`FRAMEWORK_WORSE_THAN_ALONE`** names a horizon whose held-out picks are predicted worse with the others than alone. Decide why: an erosion surface, growth, or a wrong correlation. Then build the framework again with that decision, and report it.
+- **`PICKS_OFF_THEIR_WALL`** names picks beside a fault that have the depth of the other wall, or a depth between the walls. A normal fault opens a gap where the horizon does not exist, so the tool leaves these picks out. Many such picks can also mean a wrong fault dip. Report them, and ask for a check.
+- The throw comes from the horizons, along the strike of each fault. A limitation names a fault whose throw changes between horizons. That can be growth on the fault, or a mis-tie of one horizon.
+- V1 tests the cutoffs and that no two neighbouring horizons cross. V7 tests the held-out picks of each horizon. Compare `holdout_rms_m` with `holdout_rms_alone_m`.
+- Between the picks, the surface is a model result. Do not report it as an observation.
+- For a closure, give `sg_closure_spill` the horizon and the `structural_model` that this tool made from that same horizon.
+- Send static modelling the `structural_framework` and the `structural_model` of each horizon in it. Do not mix surfaces of two frameworks.
+- **A request that is too large is refused.** The message names the limit (faults, fault blocks or horizons) and the faults with the smallest throw. Merge the faults of one zone, or leave out the smallest with `fault_ids`, and report each fault that you leave out. Do not split one field into two frameworks to get below a limit.
 
 ## Alternatives
 

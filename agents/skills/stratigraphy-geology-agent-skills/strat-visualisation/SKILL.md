@@ -18,6 +18,7 @@ You do not see the figures: a tool returns a URL, not an image. Figures are for 
   - `stg_age_model` draws the well's age-depth plot.
   - `stg_consistency` with `age_models` draws the panel's Wheeler diagram.
   - `stg_isopach` draws the isopach map.
+  - `stg_isochore_set` draws one small map for each zone: the thickness at each well, the reason where the zone is absent, and the zero edges.
 - Draw the other products with `stg_render`. If a product's figure must show a change (a tested panel, another datum, several wells' age models on one plot), draw it again with `stg_render`.
 - If one kind has many instances, publish the ones that a claim rests on, and at least the most representative one.
 - A user request can add figures. It is never the condition for the standard ones.

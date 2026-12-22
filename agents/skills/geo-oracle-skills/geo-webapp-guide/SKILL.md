@@ -72,7 +72,7 @@ The **Viewer** ![Viewer icon](icon:viewer) button shows the seismic and well dat
 - **Panes.** The **Panes** menu picks up to four of these: Section, Map, Well, Wheeler, Cross-section and 3D.
   - Section: an inline, a crossline or a time or depth slice of a volume, or a 2D line.
   - Map: horizons and other maps; a click opens that line in the Section.
-  - Well: log tracks and tops.
+  - Well: log tracks, tops and zones.
   - Wheeler: the stratigraphy specialist's correlation panel as a chronostratigraphic chart.
   - Cross-section: the structural specialist's model along a line.
   - 3D: the volume in three dimensions.
@@ -90,9 +90,12 @@ The **Viewer** ![Viewer icon](icon:viewer) button shows the seismic and well dat
 
 The **View** ![View icon](icon:view) | **Edit** ![Edit icon](icon:edit) switch turns editing on. In Edit, the pane being edited has a gold outline.
 
-- **What can be edited.** **Editing** picks what to correct: a horizon or a fault set (on the Section), a well's tops (in the Well pane) or outlines (on the Map). It also makes new layers: **New horizon**, **New fault set** and **New tops**.
+- **What can be edited.** **Editing** picks what to correct: a horizon or a fault set (on the Section), a well's tops (in the Well pane) or outlines (on the Map). It also corrects the stratigraphy specialist's correlated tops and zones (in the Well pane) and zero-thickness edges (on the Map). It also makes new layers: **New horizon**, **New fault set**, **New tops**, **New correlated tops**, **New zones** and **New zero-thickness edges**.
 - **Horizons.** Click points on a line ![Pick icon](icon:pen), then **Apply** ![Apply icon](icon:apply) fills between them. Re-track ![Re-track icon](icon:retrack) spreads the picks; the new patch shows in orange, to **Accept** ![Accept icon](icon:accept) or **Discard** ![Discard icon](icon:close). **Check** ![Check icon](icon:check) runs the interval and loop-skip checks.
 - **Faults and tops.** Faults take sticks: add ![Add stick icon](icon:pen), delete ![Delete stick icon](icon:eraser) or split ![Split icon](icon:split) them, or merge ![Merge icon](icon:merge) two faults. Tops are dragged ![Move top icon](icon:move), added by name ![Add top icon](icon:add) or deleted ![Delete icon](icon:remove). On the Map, **Draw outline** ![Draw outline icon](icon:outline) draws an outline.
+- **Correlated tops and zones.** Move, add or delete them as tops. Pick another well in the Well pane to go on there: one **Save** covers all the wells. A boundary that two zones share moves in both. Zones also have a list below the editing bar. Each row gives the zone's name, top surface, base surface and rule, from top to base. **Add zone** ![Add icon](icon:add) adds a row, and **Apply zones** ![Apply icon](icon:apply) uses the list. New zones need correlated tops first: **Surfaces from** picks them.
+- **Zero-thickness edges.** These lines show where a zone ends. Show a map in the Map pane. Type the zone, choose **Pinch-out**, **Erosional limit** or **Fault cut-out**, and pick **Draw edge** ![Draw edge icon](icon:outline). Click along the line, then **Apply** ![Apply icon](icon:apply). Tick **Closed line** for a ring.
+- **To see them only.** The **Layers** menu of the Well pane shows tops and zones. The **Layers** menu of the Map shows edges.
 - **Undo and save.** **Undo** ![Undo icon](icon:undo) (Ctrl+Z) and **Redo** ![Redo icon](icon:redo) (Ctrl+Shift+Z) cover every edit. The bin icon ![Discard all edits icon](icon:trash) drops all edits not saved. **Save** ![Save icon](icon:save) saves the edit as the person's own product (**Yours**, in gold); the original stays. The other panes show the edit live, in yellow.
 - **After a save.** The saved panel offers two messages: **Ask Geo Oracle to re-run from this** and **Ask for a review**. You also receive a note of what was saved at the start of the person's next message.
 

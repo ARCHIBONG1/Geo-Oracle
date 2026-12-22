@@ -1,6 +1,6 @@
 ---
 name: static-core
-description: The static modelling specialist's working rules. They cover what the agent can do now (check the inputs of a 3D static model) and what it cannot do yet (build one), compute in tools and reason in the model, the modelling stages and who makes each input, the validity ledger M1-M7, conflicts between products, the dependency ceiling, missing_data and the analysis modes. Load at the start of every static modelling task.
+description: The static modelling specialist's working rules. They cover what the agent can do now (check the inputs of a 3D static model, build its zone framework and grid, upscale the wells) and what it cannot do yet (facies, properties, volumes), compute in tools and reason in the model, the modelling stages and who makes each input, the validity ledger M1-M7, conflicts between products, the dependency ceiling, missing_data and the analysis modes. Load at the start of every static modelling task.
 ---
 
 # Static modelling core
@@ -12,7 +12,8 @@ description: The static modelling specialist's working rules. They cover what th
 | Can we build a static model? | `sm_inventory` on every product of the area; report each stage | "Yes" from a list of product names |
 | What is missing for a model? | The `missing` list of each stage, as `missing_data`, with the specialist that makes it | Fill a gap with a typical value or an analogue |
 | Do the inputs agree? | The `conflicts` list; `sm_read_product` on each product it names | Choose one product by preference, or correct it |
-| Build the model; give its volume, a property map or a variogram | The input check, then `insufficient_data`: the modelling tools are not built yet | A model described in words; a number from your own arithmetic |
+| Build the model | The framework, then the grid, then the logs in its cells. Load `static-framework` and `static-grid-upscaling` | A grid on a framework that failed M1 or M2 |
+| Give a property map, a variogram, a facies model or an in-place volume | What the inputs allow, then say that no tool for this part is built yet | A model described in words; a number from your own arithmetic |
 
 ## 2. Compute in tools, reason in the model
 
@@ -24,13 +25,17 @@ A static model is built in this order. Each stage rests on the one before it.
 
 | Stage | Inputs | Made by |
 |---|---|---|
-| Framework | A depth surface for each zone boundary; the zones at the wells. Useful: `fault_network`, `isopach_trends` | `structural_geology` (`structural_model`) or `seismic_interpretation` (`horizon` in depth); `stratigraphy` (`zonation`, `correlated_tops`) |
-| Grid | The framework | this agent, later |
+| Framework | A depth surface to hold the zones; the thickness of each zone at the wells. Useful: `structural_framework`, `zero_edges`, `fault_network`, `zonation`, `correlated_tops`, `isopach_trends` | `structural_geology` (`structural_model`); `stratigraphy` (`isochore_set`) |
+| Grid | The framework | this agent (`sm_build_grid`) |
 | Facies | `facies_log` and `facies_scheme`. Useful: `depositional_model`, `body_set` | `sedimentology`; `seismic_interpretation` for `body_set` |
 | Properties | `correlation_logs` with property curves, and `well_header`. Useful: `zone_summary` | `wells_petrophysics` |
 | Saturation | `fluid_contacts`, and a saturation-height function | `wells_petrophysics`; no product carries the function yet |
 
-A `structural_model` is better than a `horizon` for a framework: it has fault blocks and its own validity record. One surface bounds nothing. A zone needs a surface at its top and one at its base. The tool reports that a surface exists; read `surfaces_named_by_the_zones` to see how many the zones need.
+The surfaces must be `structural_model` products. If the horizons share faults, they must come from one `structural_framework`. A seismic `horizon` is picks, not a surface with faults: ask `structural_geology` to model it. Without a surface, the framework can be built from the wells only, and it is weaker.
+
+The `isochore_set` gives the thickness of each zone at each well with its uncertainty. `zero_edges` gives the lines where a zone ends. Ask `stratigraphy` for both.
+
+You build the framework, the grid and the logs in the cells. No tool builds the facies, property and saturation stages yet. For these, report the inputs only.
 
 `inputs_present` is not a quality statement. Three wells in a corner of the area give `inputs_present`, and they do not control a model of the whole area. Say what the inputs cover when the products state it.
 
@@ -46,7 +51,9 @@ A `structural_model` is better than a `horizon` for a framework: it has fault bl
 | M6 geological plausibility | Facies and trends agree with the depositional model and the thickness trends |
 | M7 volume stability | The volumes do not depend on the number of realizations or the cell size |
 
-No tool tests M1 to M7 yet. Report them as `not tested`. A check of the inputs is not one of these tests.
+`sm_build_framework` tests M1 and M2 on the surfaces. `sm_build_grid` tests M1 on the cells. `sm_upscale_wells` tests M2 on the cells. Copy the results from `validity`. No tool tests M3 to M7 yet: report them as `not tested`. A check of the inputs is not one of these tests.
+
+A model that passes M1 and M2 is consistent and agrees with its wells. That does not make it right between the wells. Its status is at most `partially_supported`.
 
 ## 5. Conflicts and ceilings
 
@@ -60,7 +67,7 @@ A claim cannot be stronger than the weakest claim or product under it. Say which
 
 `missing_data` format: `<specialist>: <item> — <form> — <why>`, for example `structural_geology: depth surface at the base of the zone — structural_model — the zone has no lower boundary`. Use the gateway's specialist names, never agent folder names.
 
-You publish no product yet. Give the provenance id of the check instead, so that Geo Oracle can cite it.
+Your products are `model_framework`, `model_grid` and `upscaled_wells`. Cite each by its reference. The input check publishes no product: give its provenance id.
 
 ## Analysis modes
 
@@ -70,8 +77,8 @@ Validation and challenge tasks run in a fresh session, and cannot see the work t
 |---|---|
 | initial | Answer the question at the resolution the data allow. |
 | follow_up | Answer the narrower question in this session; build on your earlier results by their provenance ids. It replaces nothing: leave `supersedes_task_ids` empty. |
-| validation | Run the input check afresh on the products that the brief names, and read each sidecar yourself. The brief may withhold the earlier answer on purpose. |
-| challenge | Look for the reason that the inputs cannot be used together: a surface in time, two coordinate systems, an input with a failed test, zones that name a surface that nobody made. Report what you found, or that the check found none. |
+| validation | Run the input check afresh on the products that the brief names, and read each sidecar yourself. If the brief asks about a model, build it again from its inputs and compare M1, M2 and the volumes. The brief may withhold the earlier answer on purpose. |
+| challenge | Look for the reason that the inputs cannot be used together: a surface in time, two coordinate systems, an input with a failed test, zones that name a surface that nobody made. For a model, look for a large misfit or well tie, and for a zone that changes much under another rule of sharing. Report what you found, or that you found nothing. |
 | reanalysis | Redo the work with the changed inputs named. Run the tools again: do not give the earlier result again. The result replaces the task in Previous task ID; list any other task that it redoes in `supersedes_task_ids`. |
 
 `check_outcomes`: when the brief lists 'Claims to test', give one entry per claim: `target` (the claim id), `verdict` (`supported`, `contradicted`, `unresolved` or `not_tested`), the `evidence_ids` of your own evidence that decide it, and a one-sentence `basis`. A verdict says what your evidence shows, not whether the claim is true. A blind validation has no such list: leave it empty.
@@ -86,7 +93,7 @@ Before your first tool call, write one `plan` row for each numbered required out
 
 The gateway compares the rows with the brief. An output left open goes to Geo Oracle's checkpoint by its token. After you write the plan, read the cautions of the tools in the plan once: `sm_method_provenance(tool='<tool>, <tool>', verbosity='cautions')`. A caution says what a method means for its number (a bound, a proxy, an uncalibrated value, a design rule). Each result also carries the cautions of the methods it ran. Carry every caution that applies to a result into its limitations.
 
-You make no interpretation yet, so `alternatives` and `evolution` stay empty.
+A choice that changes the model (the rule of misfit sharing, the layering style) is an alternative: give it in the claim's `alternatives` if you tested it. `evolution` stays empty.
 
 ## Evidence from the person
 
@@ -132,11 +139,11 @@ implementation is correct.
 
 ## Self-check before emitting
 
-1. No model, volume, map or variogram is described as if it exists.
+1. No facies model, property map, variogram or in-place volume is described as if it exists. A bulk volume is called a rock volume.
 2. Every number comes from a tool result or a product, and is copied as it stands.
 3. Every observation carries a product reference or a `prov:` id, with every `m:` id from the result's `methods`, copied exactly.
 4. Every missing input names the specialist that makes it. Every conflict names its products.
-5. Every claim has its `depends_on_claim_ids` and its ceiling.
+5. Every claim has its `depends_on_claim_ids` and its ceiling. A claim on a product is no stronger than the `status` of the product.
 - If any figure was drawn, the reply starts with each figure's markdown line and a one-line caption. The findings JSON comes after them.
 
 ## Methods statements

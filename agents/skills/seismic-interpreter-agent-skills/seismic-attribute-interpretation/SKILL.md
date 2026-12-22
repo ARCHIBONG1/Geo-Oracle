@@ -23,13 +23,13 @@ The tools here are general: one engine, driven by recipes. It serves faults when
 
 `seismic_interpret_faults` and `seismic_fault_likelihood` return `result.qc`. Read it before you trust the faults:
 
-1. **Dip beyond the lag**: if `qc.suggested_max_dip_samples` is present, reflectors dip more than the likelihood's correlation follows (`reflector_dip.steepest_samples_per_trace_p90` > `max_dip_samples`). If `qc.rerun.followed` is true, `seismic_interpret_faults` has rerun at that value. After `seismic_fault_likelihood`, or with `follow_qc: false`, rerun with that `max_dip_samples` first.
+1. **Dip beyond the lag** (`method: "classical"`): if `qc.suggested_max_dip_samples` is present, reflectors dip more than the likelihood's correlation follows (`reflector_dip.steepest_samples_per_trace_p90` > `max_dip_samples`). If `qc.rerun.followed` is true, `seismic_interpret_faults` has rerun at that value. After `seismic_fault_likelihood`, or with `follow_qc: false`, rerun with that `max_dip_samples` first.
 2. **Then judge** from the evidence, and say which evidence you used:
    - `measured_fraction` low: much of the interval is too quiet to measure, and likelihood is blind there.
    - `separability.otsu_eta` low, or null. Near 1, the likelihood splits clearly into two values. A smooth spread with no fault tail gives about 0.64, so eta alone does not show a small fault tail.
    - the extraction finds no fault, or faults that make no geological sense, although `seismic_describe_section` shows sharp lateral breaks.
-   These are judgements, not cut-offs. If likelihood looks poor, run `fault_attribute` too, and report both. Give `seismic_compare_extractions` between the likelihood fault volume (`seismic_interpret_faults` with `output: "binary"`) and the recipe's volume.
-3. **An explicit request wins.** If the user names an approach ("use fault likelihood only", "extract faults from coherence"), run exactly that. Report any QC concern, but do not switch methods. "Extract faults from coherence" means the `fault_attribute` recipe, which reads coherence by design. Fault likelihood itself needs the seismic. It refuses a coherence volume unless you give `override_reason` because the user asked for exactly that.
+   These are judgements, not cut-offs. If the faults look poor, run the other `method` first, then `fault_attribute`. Report both, with `seismic_compare_extractions` between the binary volumes.
+3. **An explicit request wins.** If the user names an approach ("fault likelihood only" is `method: "classical"`; "faults from coherence"), run exactly that. Report any QC concern, but do not switch methods. "Extract faults from coherence" means the `fault_attribute` recipe, which reads coherence by design. Fault likelihood itself needs the seismic. It refuses a coherence volume unless you give `override_reason` because the user asked for exactly that.
 
 ## Procedure
 

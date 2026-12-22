@@ -1,6 +1,6 @@
 # Skills: the agents' operating procedures
 
-This folder holds 101 skills in 12 packs, one pack per agent. There are twelve
+This folder holds 103 skills in 12 packs, one pack per agent. There are twelve
 agents, all running on the TrueForge agent platform: Geo Oracle, which plans
 and runs an investigation for a person, and the eleven specialists it calls
 (literature review, regional geology, seismic interpretation and so on). A
@@ -37,11 +37,11 @@ agents/skills/
    |______ structural-geology-agent-skills/      (8)
    |______ stratigraphy-geology-agent-skills/    (8)
    |______ sedimentology-agent-skills/           (7)
-   |______ petrophysics-agent-skills/            (13)
+   |______ petrophysics-agent-skills/            (14)
    |______ subsurface-play-agent-skills/         (8)
    |______ prospect-target-agent-skills/         (7)
    |______ risk-uncertainty-agent-skills/        (7)
-   |______ static-modelling-agent-skills/        (2)
+   |______ static-modelling-agent-skills/        (4)
               |
               |______ <skill-name>/
                          |______ SKILL.md
@@ -96,10 +96,10 @@ alone whether it needs a document.
 
 | Kind | Count | Holds |
 | --- | --- | --- |
-| `<tag>-core` | 9 | The pack's operating procedure, read first: how to read a task, handle a tool result, classify evidence, set claim status, report missing data, and shape the findings. |
-| `<tag>-data-qc` | 8 | Getting data in and judging whether it can bear the question: uploads, units, depth conventions, reading other agents' products. |
+| `<tag>-core` | 10 | The pack's operating procedure, read first: how to read a task, handle a tool result, classify evidence, set claim status, report missing data, and shape the findings. |
+| `<tag>-data-qc` | 9 | Getting data in and judging whether it can bear the question: uploads, units, depth conventions, reading other agents' products. |
 | `<tag>-visualisation` | 7 | What the figure tools enforce, describing before interpreting, and what a figure may and may not support. |
-| Domain skills | 72 | One per body of method: attributes, saturation, fault seal, sequence stratigraphy, flip tests and so on. |
+| Domain skills | 77 | One per body of method: attributes, saturation, fault seal, sequence stratigraphy, flip tests and so on. |
 
 Not every pack has all three of the first kinds. Geo Oracle's procedure is spread
 across planning, tasking and review, and the literature specialist's sits in
@@ -366,7 +366,7 @@ gates by refusing calls, and this skill tells Geo Oracle how to satisfy them.
 | `seismic-data-qc` | uploads, SEG-Y header scanning, ingest decisions, resolution |
 | `seismic-2d-lines` | 2D lines: loading, what one line can show, ties at crossings, a horizon mapped from lines |
 | `seismic-attributes` | choosing, setting up, running and reading the attribute tools |
-| `seismic-structural` | horizon tracking with seeds guided by the synthetic, faults and throw, structure and isochron maps, closure and spill |
+| `seismic-structural` | horizon tracking with seeds guided by the synthetic, faults (deep learning by default, or the classical method; candidates kept apart) and throw, structure and isochron maps, closure and spill |
 | `seismic-attribute-interpretation` | bodies by recipe: channels by stratal slices first and per sample second, over the whole volume between all tracked horizons (an interval only on request), with wells; faults when the fault-likelihood check looks poor; karst and other bodies; constraints, seeds and the catalogue |
 | `seismic-stratigraphic` | terminations, key surfaces, seismic facies, stratal slices |
 | `seismic-qi` | when amplitudes can be trusted; wavelet, synthetic and well tie, including the range of phase the tie searches; AVO |
@@ -414,7 +414,7 @@ gates by refusing calls, and this skill tells Geo Oracle how to satisfy them.
 | `strat-sequence` | stacking patterns from gamma ray, candidate maximum flooding and maximum regressive surfaces; the evidence that ties a sequence boundary, and the two models for its correlative conformity |
 | `strat-chronostratigraphy` | age models from dated samples and datums, the seeded envelope, missing time |
 | `strat-biostratigraphy` | biostratigraphic events as tie points, event ordering, graphic correlation |
-| `strat-unconformities-thickness` | isochores and isopachs, minimum eroded thickness, missing time at a hiatus, erosion against fault cut-out |
+| `strat-unconformities-thickness` | isochores and isopachs, the zone isochores and zero edges of a static model, minimum eroded thickness, missing time at a hiatus, erosion against fault cut-out |
 | `strat-visualisation` | correlation panels, the two-datum check, what a panel may support |
 
 ### `sedimentology-agent-skills` (7)
@@ -466,12 +466,14 @@ gates by refusing calls, and this skill tells Geo Oracle how to satisfy them.
 | `risk-audit` | contradictions carried with both sides; load-bearing assumptions |
 | `risk-planning-and-visualisation` | the reduction plan: actions, owners, modes, neutral framing; after the wave, every attempt's outcome by name (settled, settled as a failure, narrowed, unchanged, newly material, overturned, newly a settled failure, changed) |
 
-### `static-modelling-agent-skills` (2)
+### `static-modelling-agent-skills` (4)
 
 | Skill | Covers |
 | --- | --- |
-| `static-core` | what the agent can do now (check the inputs of a 3D static model) and what it cannot do yet (build one); compute in tools, reason in the model; the modelling stages and who makes each input; the validity ledger M1-M7; conflicts and ceilings |
+| `static-core` | what the agent can do now (check the inputs, build the zone framework and the grid, put the logs in the cells) and what it cannot do yet (facies, properties, volumes); compute in tools, reason in the model; the modelling stages and who makes each input; the validity ledger M1-M7; conflicts and ceilings |
 | `static-data-qc` | the input check and how to read its stages and conflicts; what to look for in a sidecar; supplied files that are not products |
+| `static-framework` | the zone framework: its inputs, wells only, the three rules that share the misfit, the tie to the wells, tests M1 and M2, faults and segments |
+| `static-grid-upscaling` | cell size, direction and layers of the corner-point grid; rock volume; the average for each curve; M2 on the cells; the export to Petrel |
 
 ## Working on skills
 
