@@ -28,7 +28,7 @@ The tools here are general: one engine, driven by recipes. It serves faults when
    - `measured_fraction` low: much of the interval is too quiet to measure, and likelihood is blind there.
    - `separability.otsu_eta` low, or null. Near 1, the likelihood splits clearly into two values. A smooth spread with no fault tail gives about 0.64, so eta alone does not show a small fault tail.
    - the extraction finds no fault, or faults that make no geological sense, although `seismic_describe_section` shows sharp lateral breaks.
-   These are judgements, not cut-offs. If the faults look poor, run the other `method` first, then `fault_attribute`. Report both, with `seismic_compare_extractions` between the binary volumes.
+   These are judgements, not cut-offs. If the faults look poor, run the other `method` first, then `fault_attribute`. Compare the binary volumes with `seismic_compare_extractions`. Deliver one fault set, and say why.
 3. **An explicit request wins.** If the user names an approach ("fault likelihood only" is `method: "classical"`; "faults from coherence"), run exactly that. Report any QC concern, but do not switch methods. "Extract faults from coherence" means the `fault_attribute` recipe, which reads coherence by design. Fault likelihood itself needs the seismic. It refuses a coherence volume unless you give `override_reason` because the user asked for exactly that.
 
 ## Procedure

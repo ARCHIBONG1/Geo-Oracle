@@ -41,7 +41,7 @@ agents/skills/
    |______ subsurface-play-agent-skills/         (8)
    |______ prospect-target-agent-skills/         (7)
    |______ risk-uncertainty-agent-skills/        (7)
-   |______ static-modelling-agent-skills/        (4)
+   |______ static-modelling-agent-skills/        (5)
               |
               |______ <skill-name>/
                          |______ SKILL.md
@@ -466,14 +466,15 @@ gates by refusing calls, and this skill tells Geo Oracle how to satisfy them.
 | `risk-audit` | contradictions carried with both sides; load-bearing assumptions |
 | `risk-planning-and-visualisation` | the reduction plan: actions, owners, modes, neutral framing; after the wave, every attempt's outcome by name (settled, settled as a failure, narrowed, unchanged, newly material, overturned, newly a settled failure, changed) |
 
-### `static-modelling-agent-skills` (4)
+### `static-modelling-agent-skills` (5)
 
 | Skill | Covers |
 | --- | --- |
-| `static-core` | what the agent can do now (check the inputs, build the zone framework and the grid, put the logs in the cells) and what it cannot do yet (facies, properties, volumes); compute in tools, reason in the model; the modelling stages and who makes each input; the validity ledger M1-M7; conflicts and ceilings |
+| `static-core` | what the agent can do now (check the inputs, build the zone framework and the grid, put the logs in the cells, estimate a property) and what it cannot do yet (facies, saturation, realizations, volumes); compute in tools, reason in the model; the modelling stages and who makes each input; the validity ledger M1-M7; conflicts and ceilings |
 | `static-data-qc` | the input check and how to read its stages and conflicts; what to look for in a sidecar; supplied files that are not products |
 | `static-framework` | the zone framework: its inputs, wells only, the three rules that share the misfit, the tie to the wells, tests M1 and M2, faults and segments |
 | `static-grid-upscaling` | cell size, direction and layers of the corner-point grid; rock volume; the average for each curve; M2 on the cells; the export to Petrel |
+| `static-geostatistics` | the well data in the cells, declustering, when a variogram can be fitted and when a prior range is needed, the choice of kriging, test M5, what a kriged estimate cannot show |
 
 ## Working on skills
 

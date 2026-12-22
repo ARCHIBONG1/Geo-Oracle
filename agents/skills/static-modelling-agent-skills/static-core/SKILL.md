@@ -1,6 +1,6 @@
 ---
 name: static-core
-description: The static modelling specialist's working rules. They cover what the agent can do now (check the inputs of a 3D static model, build its zone framework and grid, upscale the wells) and what it cannot do yet (facies, properties, volumes), compute in tools and reason in the model, the modelling stages and who makes each input, the validity ledger M1-M7, conflicts between products, the dependency ceiling, missing_data and the analysis modes. Load at the start of every static modelling task.
+description: The static modelling specialist's working rules. They cover what the agent can do now (check the inputs of a 3D static model, build its zone framework and grid, upscale the wells, estimate a property between them) and what it cannot do yet (facies, saturation, realizations, volumes), compute in tools and reason in the model, the modelling stages and who makes each input, the validity ledger M1-M7, conflicts between products, the dependency ceiling, missing_data and the analysis modes. Load at the start of every static modelling task.
 ---
 
 # Static modelling core
@@ -13,7 +13,8 @@ description: The static modelling specialist's working rules. They cover what th
 | What is missing for a model? | The `missing` list of each stage, as `missing_data`, with the specialist that makes it | Fill a gap with a typical value or an analogue |
 | Do the inputs agree? | The `conflicts` list; `sm_read_product` on each product it names | Choose one product by preference, or correct it |
 | Build the model | The framework, then the grid, then the logs in its cells. Load `static-framework` and `static-grid-upscaling` | A grid on a framework that failed M1 or M2 |
-| Give a property map, a variogram, a facies model or an in-place volume | What the inputs allow, then say that no tool for this part is built yet | A model described in words; a number from your own arithmetic |
+| Give a property between the wells | The variogram, then the kriged estimate. Load `static-geostatistics` | A range that no well and no product gives |
+| Give a facies model, realizations, a saturation model or an in-place volume | What the inputs allow, then say that no tool for this part is built yet | A model described in words; a number from your own arithmetic |
 
 ## 2. Compute in tools, reason in the model
 
@@ -28,14 +29,14 @@ A static model is built in this order. Each stage rests on the one before it.
 | Framework | A depth surface to hold the zones; the thickness of each zone at the wells. Useful: `structural_framework`, `zero_edges`, `fault_network`, `zonation`, `correlated_tops`, `isopach_trends` | `structural_geology` (`structural_model`); `stratigraphy` (`isochore_set`) |
 | Grid | The framework | this agent (`sm_build_grid`) |
 | Facies | `facies_log` and `facies_scheme`. Useful: `depositional_model`, `body_set` | `sedimentology`; `seismic_interpretation` for `body_set` |
-| Properties | `correlation_logs` with property curves, and `well_header`. Useful: `zone_summary` | `wells_petrophysics` |
+| Properties | `correlation_logs` with property curves, and `well_header`. Useful: `zone_summary`, and `depositional_model` for the range between wells | `wells_petrophysics`; this agent (`sm_property_model`) |
 | Saturation | `fluid_contacts`, and a saturation-height function | `wells_petrophysics`; no product carries the function yet |
 
 The surfaces must be `structural_model` products. If the horizons share faults, they must come from one `structural_framework`. A seismic `horizon` is picks, not a surface with faults: ask `structural_geology` to model it. Without a surface, the framework can be built from the wells only, and it is weaker.
 
 The `isochore_set` gives the thickness of each zone at each well with its uncertainty. `zero_edges` gives the lines where a zone ends. Ask `stratigraphy` for both.
 
-You build the framework, the grid and the logs in the cells. No tool builds the facies, property and saturation stages yet. For these, report the inputs only.
+You build the framework, the grid, the logs in the cells and the properties. No tool builds the facies and saturation stages yet. For these, report the inputs only.
 
 `inputs_present` is not a quality statement. Three wells in a corner of the area give `inputs_present`, and they do not control a model of the whole area. Say what the inputs cover when the products state it.
 
@@ -51,9 +52,9 @@ You build the framework, the grid and the logs in the cells. No tool builds the 
 | M6 geological plausibility | Facies and trends agree with the depositional model and the thickness trends |
 | M7 volume stability | The volumes do not depend on the number of realizations or the cell size |
 
-`sm_build_framework` tests M1 and M2 on the surfaces. `sm_build_grid` tests M1 on the cells. `sm_upscale_wells` tests M2 on the cells. Copy the results from `validity`. No tool tests M3 to M7 yet: report them as `not tested`. A check of the inputs is not one of these tests.
+`sm_build_framework` tests M1 and M2 on the surfaces. `sm_build_grid` tests M1 on the cells. `sm_upscale_wells` tests M2 on the cells. `sm_property_model` tests M5. Copy the results from `validity`. No tool tests M3, M4, M6 and M7 yet: report them as `not tested`. A check of the inputs is not one of these tests.
 
-A model that passes M1 and M2 is consistent and agrees with its wells. That does not make it right between the wells. Its status is at most `partially_supported`.
+A model that passes M1 and M2 is consistent and agrees with its wells. M5 says how well the property of an unseen well is estimated. None of them makes the model right between the wells. Its status is at most `partially_supported`.
 
 ## 5. Conflicts and ceilings
 
@@ -67,7 +68,7 @@ A claim cannot be stronger than the weakest claim or product under it. Say which
 
 `missing_data` format: `<specialist>: <item> — <form> — <why>`, for example `structural_geology: depth surface at the base of the zone — structural_model — the zone has no lower boundary`. Use the gateway's specialist names, never agent folder names.
 
-Your products are `model_framework`, `model_grid` and `upscaled_wells`. Cite each by its reference. The input check publishes no product: give its provenance id.
+Your products are `model_framework`, `model_grid`, `upscaled_wells`, `variogram_set` and `property_model`. Cite each by its reference. The input check publishes no product: give its provenance id.
 
 ## Analysis modes
 
@@ -93,7 +94,7 @@ Before your first tool call, write one `plan` row for each numbered required out
 
 The gateway compares the rows with the brief. An output left open goes to Geo Oracle's checkpoint by its token. After you write the plan, read the cautions of the tools in the plan once: `sm_method_provenance(tool='<tool>, <tool>', verbosity='cautions')`. A caution says what a method means for its number (a bound, a proxy, an uncalibrated value, a design rule). Each result also carries the cautions of the methods it ran. Carry every caution that applies to a result into its limitations.
 
-A choice that changes the model (the rule of misfit sharing, the layering style) is an alternative: give it in the claim's `alternatives` if you tested it. `evolution` stays empty.
+A choice that changes the model (the rule of misfit sharing, the layering style, a prior range) is an alternative: give it in the claim's `alternatives` if you tested it. `evolution` stays empty.
 
 ## Evidence from the person
 
@@ -139,7 +140,7 @@ implementation is correct.
 
 ## Self-check before emitting
 
-1. No facies model, property map, variogram or in-place volume is described as if it exists. A bulk volume is called a rock volume.
+1. No facies model, realization, saturation model or in-place volume is described as if it exists. A kriged property is called an estimate. A bulk volume is called a rock volume.
 2. Every number comes from a tool result or a product, and is copied as it stands.
 3. Every observation carries a product reference or a `prov:` id, with every `m:` id from the result's `methods`, copied exactly.
 4. Every missing input names the specialist that makes it. Every conflict names its products.

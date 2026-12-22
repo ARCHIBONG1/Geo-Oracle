@@ -42,7 +42,7 @@ A `model_grid` is a geometry. No cell has a property.
 
 ## 3. The logs in the cells
 
-`sm_upscale_wells` gives one value for each cell that a well crosses. It fills no cell between the wells. Never describe its table as a property model.
+`sm_upscale_wells` gives one value for each cell that a well crosses. It fills no cell between the wells. Never describe its table as a property model. To estimate a property between the wells, load `static-geostatistics`.
 
 - `logs`: one `correlation_logs` product for each well. It places the well, so facies also need it.
 - `facies`: the `facies_log` products. Each cell gets its most frequent facies, and `facies_part` tells how much of the cell it is. A low part means that the layer is too thick for the facies.
@@ -67,6 +67,7 @@ A `model_grid` is a geometry. No cell has a property.
 |---|---|
 | `model_framework` | One IRAP grid for each boundary |
 | `model_grid` | `.grdecl` (exact) and `.egrid` (positions rounded to 32-bit), a `-properties.grdecl` with ZONE and SEGMENT, and a table of the zone names |
+| `property_model` | One GRDECL property for the exported grid |
 | `upscaled_wells` | Points with attributes |
 
 Tell the person to use the GRDECL file first. The grid files state no coordinate system: the note tells the person which one to set.

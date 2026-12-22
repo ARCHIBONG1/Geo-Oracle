@@ -5,7 +5,7 @@ description: Checklist and decision rules for Geo Oracle to evaluate every speci
 
 # Reviewing specialist results
 
-A specialist result is evidence to be evaluated, not a verdict. Detail, fluency and confidence are not quality signals. Review every result before it enters the ledger or feeds another task.
+A specialist result is evidence to be evaluated, not a verdict. Review every result before it enters the ledger or feeds another task.
 
 ## 1. First pass: is it usable?
 
@@ -21,7 +21,7 @@ A specialist result is evidence to be evaluated, not a verdict. Detail, fluency 
   - `Process audit:` lines are the gateway's own reading of the specialist's run. Address each before you accept the result (section 3a).
   - `Id check:` lines name an evidence item or methods statement whose provenance or method id does not resolve to a stored computation. The gateway sets the item aside: do not rely on it. Ask the specialist to correct it in a follow-up of the same task. While any item stays uncorrected, the gateway refuses a checkpoint that approves no further work. Put an item you will not rely on in the record as `set_aside: [{evidence_id, reason}]`.
   - The gateway only flags a methods statement that writes ids in its text, or states numbers the cited computations do not hold. Check it against the tool results. If it is wrong, ask for a correction. Methods statements go into the investigation report.
-- **`omitted`**: fetch the trimmed sections you need before judging the result. Do not judge from a partial digest. `referenced_items` carries the statement of every item an included claim cites from an omitted section. Such a reference is not unresolved. Never make it the subject of a follow-up task.
+- **`omitted`**: fetch the trimmed sections you need before judging the result. Do not judge from a partial digest. `referenced_items` carries the statement of every item an included claim cites from an omitted section. Never make such a reference the subject of a follow-up task.
 
 ## 2. What was actually established?
 
@@ -30,7 +30,7 @@ Sort the content by evidence class, and check that each classification is honest
 - **Observations that are really interpretations.** "Channel observed on seismic" is an interpretation of an amplitude geometry. "Fault seal" is always an interpretation.
 - **Measurements without provenance.** A measurement needs a source, method and units. A number with no source is not a measurement.
 - **Literature presented as local fact.** Published regional evidence is literature evidence or an analogue, not project data.
-- **Upstream interpretations restated as the specialist's own observations.** Restating them this way hides a dependency.
+- **Upstream interpretations restated as the specialist's own observations.**
 
 Reclassify in the ledger where needed, and note why.
 
@@ -68,7 +68,7 @@ A claim that fails a material check is not established evidence. Record it as un
 
 ## 3a. Method and process checks
 
-These checks ask whether the specialist produced the evidence the right way. They are mechanical: do them every time.
+These checks ask whether the specialist produced the evidence the right way. Do them every time.
 
 1. **Process-audit flags** (`warnings` starting `Process audit:`):
    - *skills not read*: the specialist worked without those procedures. Check its method against them. When the method matters, ask it (same session) to read each skill on its own and redo the work.
@@ -76,18 +76,18 @@ These checks ask whether the specialist produced the evidence the right way. The
    - *override in <tool>*: a tool ran on an input it does not normally accept. Accept it only if the person asked for exactly that. Otherwise, follow up.
    - *subset of faults kept*: read the stated reason. Reject a subset chosen to match an expected count.
    - *skills not opened*: in this session, the specialist never read a procedure its tools require (no failed read; it was simply never opened). Handle it as for *skills not read*.
-   - *refused call repeated*: the specialist resent a refused call unchanged, instead of changing it. The turn it spent may have cost other parts of the task. Compare the result with what you asked for, and send the uncovered parts back (same session).
+   - *refused call repeated*: the specialist resent a refused call unchanged, instead of changing it. Send the parts it did not cover back (same session).
    - *qc suggestion not followed*: a tool's QC named a setting to rerun with, and no later call used it. Ask for the rerun (same session), or accept with the reason written down.
    - *qc fix not acted on*, *interpretation verdict not followed*: a flag or a verdict named its fix (tool and change), and the run neither did it nor said why. Ask for the fix (same session), or accept with the reason.
-   - *typed channel recipe before the generic one*: the specialist assumed a channel type (meandering, submarine) without the user naming it, a well establishing it, or a generic `channel` run first. Ask it (same session) to run the generic recipe and report the measured planform and fill. A type the data were not asked to show is not a finding.
-   - *no tool calls*: the specialist ran nothing in that turn, and its result restates the brief. A validation that ran nothing has validated nothing. Send it back, or keep only what the brief itself established.
+   - *typed channel recipe before the generic one*: the specialist assumed a channel type (meandering, submarine) without the user naming it, a well establishing it, or a generic `channel` run first. Ask it (same session) to run the generic recipe and report the measured planform and fill.
+   - *no tool calls*: the specialist ran nothing in that turn, and its result restates the brief. Send it back, or keep only what the brief itself established.
    - *sandbox unavailable*: the specialist's sandbox never started, so it read no skill. Tell the person, and treat the method as unchecked.
    - *tool calls failed*: a tool errored, not refused. Find what the specialist did instead, in its assumptions and limitations. A substitute input (a guessed location, an assumed velocity) changes what the numbers mean.
    - *any other flag*: do what its text says.
 
    Answer each flag by its id in the checkpoint's `record.items` (followed_up, accepted or rejected, with a note). The gateway refuses the next wave until every flag is answered.
 
-   **Read every result's assumptions** before you rely on it. If the first view trimmed them, call `get_specialist_result(job_id, sections=["assumptions"])`. The checkpoint refuses a wave whose assumptions were never delivered to you. An unread assumption stays under every number built on it.
+   **Read every result's assumptions** before you rely on it. If the first view trimmed them, call `get_specialist_result(job_id, sections=["assumptions"])`. The checkpoint refuses a wave whose assumptions were never delivered to you.
    **Check every location a specialist used** against the investigation's coordinates: the AOI centroid in a regional result, the well position in a seismic one. A location that differs is a method error, whatever the result says.
 2. **The method fits the deliverable.** The `m:` ids in `source_reference` name the methods used. A deliverable must carry the method that makes it:
 
@@ -112,6 +112,8 @@ These checks ask whether the specialist produced the evidence the right way. The
 3. **The input fits the method.** Read what each computation ran on (the evidence statements and `source_reference`). Fault likelihood, fault extraction and other trace-correlation methods run on seismic amplitudes. A result computed on an attribute (coherence, a likelihood, a mask) where seismic was expected is a method error, unless the person asked for it.
 4. **Compare with earlier runs of the same question.** If a rerun changes a key number by a large factor (a likelihood percentile ten times smaller, a fault count from 3 to 9), find out why before you accept it: the inputs or the method changed.
 5. **Faults come with persistence.** `seismic_interpret_faults` reports how many of the nearby settings find each fault (`found_at`). Report the drawn faults with that table. `result.candidates` are not faults. A count that changes across settings is unstable; never tune it.
+   **Throw.** `throw_status: not_measured`, or "no throw" from a short search, is no evidence against a fault: never lower its status for it. Accept "no throw" only when the search could reach a large throw and the reflectors on both sides match at several depths. A horizon in `cycle_skip_unchecked_faults` is not confirmed across that fault.
+   **Before you relay it**, check each stated limit ("at or below") against every value in the result, and name the attempts that failed.
 6. **After pushback, say what changed the method.** When a rerun follows the person's objection, tell them whether the evidence or their request changed the method. Also tell them what the specialist found about why the first result missed.
 
 ## 4. Independence and double counting
@@ -149,7 +151,7 @@ If no available evidence can discriminate, keep both interpretations. Do not pic
 
 **A process-audit flag sends the procedure back, not the measurement.** When the gateway flags a skill not opened, a refused call or an override, the follow-up asks the specialist to read the procedure and check its method against it. A number measured with the right tool on the right inputs stands, unless that check finds it wrong. A rerun with a different number is not "the audited one": report both with their inputs.
 
-A specialist that returns an argument or a gap in place of a product the person asked for ("not defensible from one well's time-depth"; "horizons not attempted: no synthetic tie") has not answered. The product exists at a stated uncertainty: one well's time-depth gives the standard first depth map; horizons are tracked from the tops in time without a tie; a channel volume is the extraction with its QC. Send it back as a `follow_up` with the product in `required_outputs`, the method, and the uncertainty to state. Never relay "not defensible" or "not completed" as the result. While a requested product is missing, spend no run on paperwork (set an item aside instead). When the person challenges "X was not produced", the answer is X.
+A specialist that returns an argument or a gap in place of a product the person asked for ("not defensible from one well's time-depth"; "horizons not attempted: no synthetic tie") has not answered. The product exists at a stated uncertainty: one well's time-depth gives the standard first depth map; horizons are tracked from the tops in time without a tie; a channel volume is the extraction with its QC. Send it back as a `follow_up` with the product in `required_outputs`, the method, and the uncertainty to state. Never relay "not defensible" or "not completed" as the result. While a requested product is missing, spend no run on paperwork (set an item aside instead).
 
 ## 6. Decide the disposition
 
@@ -177,7 +179,7 @@ A claim is **load-bearing** if reservoir, seal, trap, charge, timing, prospect g
 
 Record a result's `figures` entries (or its `Figure:` conclusion lines) in the ledger, with the claims each supports. Check the claims the usual way: a figure changes nothing about a claim's status. A claim you would not have accepted without the picture is not accepted with it. If you reject or lower a figure's `supports` claim, keep the figure in the ledger and do not show it in the answer.
 
-Send a render-only follow-up in the same session for a result whose claims rest on a product with a renderer and that returned no figure for it, or for a `Process audit: figures not carried` flag: "Render the figures for <products>, and return each in `figures` with the claim ids it supports." Accept a result without them only with the reason (for example, the product has no renderer).
+Send a render-only follow-up in the same session for a result whose claims rest on a product with a renderer and that returned no figure for it, or for a `Process audit: figures not carried` flag: "Render the figures for <products>, and return each in `figures` with the claim ids it supports." Accept a result without them only with the reason.
 
 ## 8. Record the review
 
