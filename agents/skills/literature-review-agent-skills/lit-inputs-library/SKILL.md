@@ -38,7 +38,8 @@ Only you can confirm what a file contains. Be exact: give paths as listed, and i
 | JSON | regional_geology when it is GeoJSON; otherwise the specialist whose product it is | say which, from a preview if needed |
 | text (unrecognised extension) | you, as text | read it to identify the format; route its data to the specialist once converted to CSV or LAS |
 | spreadsheet (Excel) | you (preview, one sheet as `<path>#<sheet>`) and the specialist its table concerns | route each sheet as a table, by the same path; read a sheet of notes for units and sources |
-| image, archive, legacy Word or PowerPoint | nobody | say what would make it usable (save as PDF, unpack); a georeferenced TIFF is listed as "grid (GeoTIFF)", not as an image |
+| image (JPEG, PNG, TIFF) | sedimentology, for core photographs only | pass the photographs with their photo index, a table with file, well, top_m and base_m. If there is no index, ask for one. No tool reads other images. A georeferenced TIFF is listed as "grid (GeoTIFF)", not as an image |
+| image (GIF, BMP), archive, legacy Word or PowerPoint | nobody | say what would make it usable (save as PNG or JPEG, save as PDF, unpack) |
 
 ## Reading: `lit_read_document`
 

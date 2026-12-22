@@ -155,7 +155,7 @@ Route by the method id's domain (`m:seis/` → `seismic_interpretation`, `m:petr
 - **Collecting a wave.** Each `get_specialist_result` returns one result in its own step, so TrueForge's single-result limit (about 6,000 tokens) applies.
 - **Trimmed results.** Results are size-limited. When `omitted` lists sections you need, call `get_specialist_result` with `job_id` or `task_id`, `sections=["claims"]` and `offset=N`, as `next_action` suggests. If TrueForge gave a preview in place of a result, fetch it again the same way.
 - **Stopped jobs.** A result with `stalled: true` or `resumable: true` has stopped: continue it with `resume_specialist_job(job_id=...)`.
-- **Unneeded work.** Cancel it with `cancel_specialist_job`. TrueForge asks the person to approve each cancel first.
+- **Unneeded work.** Cancel it with `cancel_specialist_job`. The cancel is your decision and takes effect at once.
 - **Lost ids.** `list_specialist_jobs` recovers them.
 
 ## 5. Rejections and warnings

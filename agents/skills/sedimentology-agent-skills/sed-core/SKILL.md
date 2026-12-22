@@ -1,6 +1,6 @@
 ---
 name: sed-core
-description: The sedimentology specialist's working rules. They cover the interpretation ladder, diagnostic before suggestive, the test ledger S1-S7, competing models and the analogue cap. They also cover image readings as flagged observations, claim status, products and missing_data. Load at the start of every sedimentological task.
+description: The sedimentology specialist's working rules. They cover the interpretation ladder, diagnostic before suggestive, the test ledger S1-S7, competing models and the analogue cap. They also cover photographs, which you draw but do not see, claim status, products and missing_data. Load at the start of every sedimentological task.
 ---
 
 # Sedimentology core
@@ -9,7 +9,7 @@ description: The sedimentology specialist's working rules. They cover the interp
 
 | Rung | What it is | What gets you there |
 |---|---|---|
-| observation | A described or measured feature at a depth | A description table, an analysis, a flagged image reading |
+| observation | A described or measured feature at a depth | A description table (flagged image-derived when a person made it from photographs), an analysis |
 | lithofacies | A coded rock type with its features | `sed_code_lithofacies` by the stated rules |
 | association | Facies that occur together in a non-random succession | `sed_transitions_all` (or `sed_transitions` and `sed_associations`): above-random links |
 | environment | The setting that made the association | A diagnostic feature (`sed_diagnostic_check`) plus the tests |
@@ -36,7 +36,7 @@ A suggestive-only result caps the model at `partially_supported` at the associat
 
 | Test | Question | Tool or input |
 |---|---|---|
-| S1 | Every facies rests on described features or calibrated electrofacies (image readings alone, or cuttings: not tested, and the model stays `proposed`) | `observational_basis` |
+| S1 | Every facies rests on described features or calibrated electrofacies (descriptions made from photographs alone, or cuttings: not tested, and the model stays `proposed`) | `observational_basis` |
 | S2 | At least one diagnostic feature | `sed_diagnostic_check` |
 | S3 | Transitions non-random: pass. Randomness not rejected: inconclusive. Fewer than 10 transitions (30 with exactly three facies), no degrees of freedom, or pooled wells that are not homogeneous: not tested, with `s3_reason` | `pooled_transitions` file from `sed_transitions_all` (or the pooled file from `sed_associations`) |
 | S4 | Fits the key surfaces and the regional setting supplied | `stratigraphic_fit` |
@@ -48,7 +48,7 @@ Status:
 - `supported`: S1 and S2 passed, two of S3-S7 passed, none failed;
 - `partially_supported`: S1 passed, and S2 suggestive-only or few tests run;
 - `contradicted`: an unexplained failure of S2-S7 (`no_support`, `inconclusive` and not tested are not failures);
-- `proposed`: S1 not passed (image readings alone, cuttings, no basis), or S2 `no_support`. An explained S2 failure counts as `no_support`, and any other explained failure as not tested. Any explained failure caps the status at `partially_supported`;
+- `proposed`: S1 not passed (descriptions made from photographs alone, cuttings, no basis), or S2 `no_support`. An explained S2 failure counts as `no_support`, and any other explained failure as not tested. Any explained failure caps the status at `partially_supported`;
 - `unresolved`: two models pass the same tests.
 
 Give `sed_interpretation_tests` the `sed_diagnostic_check` result unchanged, or its `provenance_id`. The tool refuses a typed or edited result. Give `sed_diagnostic_check` the coded file (`coded`, `well`, `top_m`, `base_m`): it then refuses a feature that the description does not hold. The ledger reports `diagnostic_bound: true` only when the bound well is one of the model's `wells` (with no bound well, every model well must be a well of the file), the coded file is in `depends_on`, and the file has not changed since the check. An explanation cannot lift a failed S1. An explanation counts only when it cites a stored `prov:` id of this agent or an existing product or table path that is also in `depends_on`. The model's own coded file, facies_log or transitions file does not count as evidence.
@@ -62,7 +62,9 @@ Tidal against fluvial channels; shoreface against delta front; turbidites agains
 ## 5. Analogues and images
 
 - Dimensions, widths and net-to-gross from analogues carry `[analogue]`, the dataset and the sample size. Without local corroboration, they are at most `partially_supported`.
-- Your reading of a photograph is an observation, flagged image-derived. Cross-check it against the description. Put a disagreement in `contradictions`, never a silent override.
+- You do not see photographs: the tools return a link and text, never the picture. Never state a feature as read from a photograph. Draw the photographs for the person with `sed_render(kind='core_photos')`.
+- If photographs have no written description, ask for one in `missing_data`.
+- A description that a person made from photographs is an observation, flagged image-derived. Compare it with the core description. Put a disagreement in `contradictions`, never a silent override.
 
 ## 6. Caveats are ceilings
 
@@ -149,7 +151,7 @@ implementation is correct.
 2. Every environment with a diagnostic feature or stopped at the association rung.
 3. Every model with its ledger; the alternative built and tested where possible.
 4. Core depths shifted to log depth before any comparison; the depth reference stated.
-5. Image readings flagged; analogues tagged; products as `Product:` lines; figures as `Figure:` lines.
+5. Descriptions made from photographs flagged image-derived; no feature stated as read from a photograph; analogues tagged; products as `Product:` lines; figures as `Figure:` lines.
 - If any figure was drawn, the reply starts with each figure's markdown line and a one-line caption. The findings JSON comes after them.
 
 ## Methods statements
