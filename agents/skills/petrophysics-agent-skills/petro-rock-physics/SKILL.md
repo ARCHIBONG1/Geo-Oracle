@@ -23,7 +23,7 @@ The methods are Batzle-Wang (1992) for brine, oil and gas, Span-Wagner for CO2 a
 
 **Needs**: a well with trajectory, DT, RHOB, VSH, PHIE (and SW where hydrocarbon-bearing), and the parameter set above. The parameter set also needs `srd_elevation_m`: the seismic reference datum above MSL, with source. Agree it with the seismic specialist.
 
-**For a first tie**, `vs_source="none"` gives depth, Vp and density only. It needs just a trajectory, DT, RHOB and `srd_elevation_m`: no VSH, PHIE, SW or fluid parameters. It refuses substitution and Backus (`petro-time-depth`).
+**For a first tie**, `vs_source="none"` gives depth, Vp and density only. It needs just a trajectory, DT, RHOB and `srd_elevation_m`: no VSH, PHIE, SW or fluid parameters. It refuses substitution and Backus (`petro-time-depth`). `mask_bad_hole=true` leaves RHOB out in bad hole (`petro-time-depth`). The product declares the mask. It needs CALI, BS and DRHO.
 
 - **Vs**: `measured` (DTS) when present. Otherwise **Greenberg-Castagna**: predicted on the brine-substituted rock, then substituted back.
   - Predicted Vs carries its uncertainty into AVO: say "Vs predicted" wherever it matters.

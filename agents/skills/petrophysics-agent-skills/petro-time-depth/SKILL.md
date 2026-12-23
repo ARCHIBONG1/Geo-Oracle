@@ -30,7 +30,7 @@ Datum mismatches are the commonest cause of bad ties.
 
 ## A Vp and density product for a first tie
 
-`petro_elastic_logs(vs_source="none")` publishes depth, Vp and density only. It needs just DT, RHOB, a trajectory and `srd_elevation_m`: no shale volume, porosity or fluid parameters. The tool uses the logs as measured. So check `petro_qc_logs` first: washouts and spikes make false reflections. Use the full elastic product (with Vs, substitution and Backus) when AVO or fluid cases are needed.
+`petro_elastic_logs(vs_source="none")` publishes depth, Vp and density only. It needs just DT, RHOB, a trajectory and `srd_elevation_m`: no shale volume, porosity or fluid parameters. The tool uses the logs as measured. So check `petro_qc_logs` first: washouts and spikes make false reflections. If the density is bad in washouts, set `mask_bad_hole=true`: the tool leaves those density samples out. By default it then fills the gap from the sonic (Gardner) and marks it in `density_source`. With `gardner_density_fill=false` the gap stays. Report `bad_hole_mask` and the filled share. Use the full elastic product (with Vs, substitution and Backus) when AVO or fluid cases are needed.
 
 ## Water depth
 

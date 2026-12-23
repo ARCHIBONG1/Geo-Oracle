@@ -45,12 +45,13 @@ description: Structural interpretation from seismic - horizon tracking, faults a
    - `not_measured`: match the reflector package (fault step 5). If nothing matches, report the block as not tracked;
    - confirm with `seismic_list_events` at the far seed.
    When a source states the event's time in another block (a second well, a prognosis, a map), give it in `control_times`. On `HORIZON_OFF_CONTROL`, seed that block. Such a seed does not test that time.
-3. Run `seismic_track_horizon`. Check `coverage`, `correlation_p10` and `rejected_candidates`:
-   - `result.qc`: `measured.coverage`, `signal.correlation_p10`, and `stability` (the same tracking with the stopping threshold x0.9 and x1.1, and `z_margin` x2 on a band-limited run: the share of cells within one sample). Report the share that moves.
-   - Coverage below 1 is normal at faults, polarity changes and fading reflectors: state the gaps.
-   - `low_correlation` stops mean that the event changes character. Do not lower `min_correlation` to fill the map without saying so: the tracker can then cross a fault onto another loop.
-   - `window_edge` stops mean the horizon reached the edge of `z_band` (`z_margin` above and below the seeds). At the volume's top or base (`HORIZON_VOLUME_EDGE`) a larger `z_margin` does not help: report the area as not mapped.
-   - `result.qc.faults` (with `faults` given): `cycle_skip_suspected` means that the block beyond is on the wrong loop. Retrack with that block's seed at the throw-corrected time, or report the block as untracked. Never deliver such a horizon or convert it to depth. The tools still convert and publish it, with a warning and the mark `cycle_skip_faults`. Across a fault in `cycle_skip_unchecked_faults` the horizon is not confirmed. `package_mismatch`: the step agrees with the offset, but the reflectors around it do not match.
+3. Run `seismic_track_horizon` with `horizon_name`. Check `coverage`, `correlation_p10` and `rejected_candidates`:
+   - `result.qc`: `measured.coverage`, `signal.correlation_p10`, and `stability` (the same tracking with the stopping threshold x0.9 and x1.1, and `z_margin` x2 on a band-limited run: the share of cells within one sample). Report it.
+   - State coverage gaps.
+   - `HORIZON_ROUTE_CONFLICT`: two tracking routes disagree by a loop. Check a section at each place in `result.qc.routes`, then seed the right event.
+   - `low_correlation` stops mean that the event changes character. A lower `min_correlation` can take the tracker onto another loop: say so if you use it.
+   - `window_edge` stops: the horizon reached the edge of `z_band` (`z_margin` about the seeds). At the volume's top or base (`HORIZON_VOLUME_EDGE`), report the area as not mapped.
+   - `result.qc.faults` (with `faults` given): `cycle_skip_suspected` means that the block beyond is on the wrong loop. Retrack with that block's seed at the throw-corrected time, or report it as untracked. Never deliver or convert such a horizon. The tools mark it `cycle_skip_faults`. Across a fault in `cycle_skip_unchecked_faults` the horizon is not confirmed. `package_mismatch`: the step agrees with the offset, but the reflectors around it do not match.
 4. A polarity change along a horizon (for example a soft gas sand becoming a weak hard brine sand) stops a peak or trough tracker. Seed and track the opposite event beyond the change. Report where the change sits, as a candidate fluid or lithology boundary (`seismic-qi`).
 
 ## Fault procedure
@@ -116,7 +117,7 @@ Publish the horizons of one volume and one fault set in a single `seismic_publis
 
 - Horizon: tracking quality, coverage gaps and their causes, event choice (peak/trough) and phase.
 - Faults: position ±1 trace and the lateral resolution. Throw in time is apparent; below tuning thickness it is unresolved.
-- Depth: name the velocity model and its source. For a low and a high case, register two time-depth tables from the stated residual range (`seismic_register_table`). Give each one the SRD of the source table in `srd_elevation_m_above_msl`, and check `depth_datum` in each reply. Or use `constant_velocity` or `linear_velocity` with two values. Run `seismic_time_to_depth` and `seismic_closure` for each case, and report its spill and column.
+- Depth: name the velocity model and its source. Below the table's end (`below_table`), report the low and high maps. For a low and a high case, register two time-depth tables from the stated residual range (`seismic_register_table`). Give each one the SRD of the source table in `srd_elevation_m_above_msl`, and check `depth_datum` in each reply. Or use `constant_velocity` or `linear_velocity` with two values. Run `seismic_time_to_depth` and `seismic_closure` for each case, and report its spill and column.
 - Time data: geometry, dips and closures are apparent until converted.
 - Structural claims usually need an independent line (well dips) to be `supported`.
 

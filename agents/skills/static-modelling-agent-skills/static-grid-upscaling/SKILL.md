@@ -16,6 +16,8 @@ description: How to build the corner-point grid of a static model and put the we
 
 **Direction (`i_azimuth_deg`).** Omit it for the direction of the survey lines. If most faults have one strike, give that strike. The cells beside the faults are then more regular. Copy the strike from a structural product.
 
+**Pillars (`pillars`).** Omit it. The pillars then lean along each fault, and the fault keeps its place at every depth. Use `vertical` only when the task asks for vertical pillars, or when M1 fails on folded columns.
+
 **Layers.** Give one entry for each zone: `layers` (a number) or `layer_thickness_m`.
 - A thin layer keeps thin beds. The layer must be thicker than the sample step of the logs.
 - Thin layers in every zone make many cells. Use them in the reservoir, and one or two layers in a seal.
@@ -36,7 +38,8 @@ Omit `style` to use the rule that `stratigraphy` gave for the zone. If a zone st
 - `bulk_volumes` is rock volume for each zone. It has no porosity, no saturation and no contact in it. Never call it a resource or a capacity.
 - `faults.steps` gives the step of each boundary at each fault, hanging wall minus footwall. Compare it with the throw that `structural_geology` gives. Report both if they disagree.
 - A fault without cell faces is not in the grid. The limitation names it.
-- The pillars are vertical. Near a dipping fault, volumes and contacts carry an error above and below the middle depth.
+- `faults.lean` tells how well the pillars follow the faults. If `on_the_fault_at_every_depth` is less than `pillars_beside_faults`, some pillars leave the fault, by up to `largest_distance_to_fault_m`. This happens where several faults cross. Copy that limitation. Compare `mean_distance_to_fault_m` with `mean_distance_if_vertical_m`: if they are nearly the same, say that the faults are almost vertical walls in this grid.
+- With `vertical` pillars, volumes and contacts near a dipping fault carry an error above and below the middle depth.
 
 A `model_grid` is a geometry. No cell has a property.
 

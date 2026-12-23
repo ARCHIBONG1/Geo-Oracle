@@ -54,7 +54,7 @@ For each item the user supplies or mentions, record the following:
 - **Missing means absent**: data is missing only if the listing shows it absent, or if a specialist opened it and found it unusable. Data that is present but unused is "available, not used", with the reason.
 - **Documents there** (reports, papers, notes): ask `literature_review` to read or search them. It cites pages. A document of a dataset (a data sheet, a processing or well report) is also read by the specialist that uses the data: name it in that brief with "read <path> first" (each specialist has `<tag>_read_document`).
 - **Once listed**, a file's availability class is `named` until a specialist has opened it and confirmed its content (`verified`).
-- **List the whole dataset folder**, not only the subfolders the user named. A well's LAS file may sit beside its converted tables, not with them.
+- **List the whole dataset folder**, not only the subfolders the user named. A LAS file may sit beside its converted tables.
 
 **The files in your own sandbox** (chat uploads): you may handle these yourself. In your sandbox you may:
 - open files;
@@ -85,12 +85,11 @@ If the user cannot provide the item, proceed with what exists. Record the gap in
   - `description`: the source, reference frames, units, and QC caveats.
   - `excerpt`: the content itself.
 - **Tables** keep their header row with units. If you send a subset, say so, e.g. "rows for W1–W3 only; the full table has 40 wells".
-- **Bulk data** (full-resolution curves, seismic volumes, grids) goes by its path or product reference, plus a short summary, as the items below say. Never retype large numeric arrays: a single transcription error silently corrupts an analysis.
+- **Bulk data** (full-resolution curves, seismic volumes, grids) goes by its path or product reference, plus a short summary. Never retype large numeric arrays: a single transcription error silently corrupts an analysis.
 - **Seismic data** goes by its path relative to the shared inputs folder (`operations/inputs`), e.g. `{"id": "S1", "kind": "seismic_volume", "description": "survey_a/pstm_full.sgy", "excerpt": "3D PSTM, time, 2 ms; polarity and CRS not stated"}`. Only `seismic_interpretation` can open that folder.
   - A seismic file that the person uploaded through the web app is in their inputs folder. Pass it as `{"id": "S1", "kind": "seismic_volume", "description": "uploaded by the person: user_inputs/<session>/seismic.sgy", "excerpt": "..."}`, with the path exactly as the message gives it. The seismic specialist imports it.
   - A seismic file that came inside a chat message is in your sandbox, not in the folder. Pass it as `{"id": "S1", "kind": "seismic_volume", "description": "uploaded to Geo Oracle chat: /opt/tf/uploads/seismic.npy", "excerpt": "3D volume, axes T,XL,IL, 4 ms"}`, with its real sandbox path. The seismic specialist imports it.
   - If the user states an array axis order other than the default IL,XL,T (inline, crossline, time), include it.
-  - If no file name is known, list the folder with `list_shared_inputs`.
 - **Well data** goes the same way: LAS and CSV files by their path relative to `operations/inputs` (e.g. `wells/W1.las`), or as an upload (either form below). Only `wells_petrophysics` can open them. A petrophysics brief holds these items:
   - by path, each listed file in any subfolder that a requested deliverable can use: the logs, the tops table, the deviation survey or well track, checkshots, and the core, SCAL, capillary-pressure, water-analysis, pressure and temperature tables, and each test or fluid-recovery summary (DST recoveries, RFT or MDT samples) as kind `well_tests`. RFT or MDT pressure points stay a pressure table;
   - in each `excerpt`, what the file does not state: depth reference and unit, datum and its elevation, X, Y and CRS, water depth, a vertical well or its survey file, mud type (water-based or oil- or synthetic-based), the unit of each curve the file leaves blank, Rm and Rmf with their units and temperatures, BHT with its unit, and who picked the tops;
@@ -148,7 +147,7 @@ If the user cannot provide the item, proceed with what exists. Record the gap in
   - in `project_context`: the domain.
 
   The play specialist's `element_status_matrix`, `play_concepts` and `containment_assessment` go to `prospect_target` and `risk_uncertainty`. Its `discriminating_evidence` is the list to plan the next wave from.
-- **Static modelling tasks** take published products only. Give `static_modelling` all of one area's products.
+- **Static modelling tasks** take only products, all of one area's: `structural_framework`, `structural_model`, `isochore_set`, `correlation_logs`, `fluid_contacts`, `saturation_height`, `facies_log`, `facies_scheme`, `depositional_model`.
 - **Risk tasks carry the whole investigation**, with the ledger path. The brief is in `geo-play-prospect-evaluation`, section 5.
 - **Products of one specialist for another** go by their reference, exactly as it appeared in the producer's conclusions, e.g. `{"id": "T02-petro/P1", "kind": "time_depth", "description": "@petrophysics-agent/products/W1-time_depth-5cff9900cf.csv", "excerpt": "TWT from SRD at MSL; drift-corrected sonic; checkshots 300-1560 m"}`. The receiving specialist copies it into its own area. For a `well_header`, also put the well's X, Y, CRS and datum elevation from the producer's conclusions in the `excerpt`. The seismic specialist locates the well from the product with `seismic_convert_coordinates`.
 - **Pass a sandbox path in two forms only.** Specialists run in their own environments and cannot read your sandbox. The two forms are the ones above:

@@ -58,7 +58,7 @@ A framework that fails is `contradicted`. Report it, and do not build a grid on 
 
 ## 5. Faults
 
-Each fault is one vertical plane at the middle depth of the model. The throw at the fault is kept, but the place of a dipping fault is correct only at that depth. Say this when the task uses a volume or a contact near a fault.
+In the framework, each fault is one vertical plane at the middle depth of the model. The throw at the fault is kept, but the place of a dipping fault is correct only at that depth. The grid puts the fault back on its dip, unless its product says `pillars: vertical`. Say this when the task uses a thickness or a depth of the framework near a fault.
 
 `segments` names the fault blocks by the side of each fault that they lie on. A segment is a part of the map. It is not a compartment: no tool of yours tests whether a fault seals. Ask `structural_geology`.
 

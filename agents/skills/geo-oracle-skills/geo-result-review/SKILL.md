@@ -21,7 +21,8 @@ A specialist result is evidence to be evaluated, not a verdict. Review every res
   - `Process audit:` lines are the gateway's own reading of the specialist's run. Address each before you accept the result (section 3a).
   - `Id check:` lines name an evidence item or methods statement whose provenance or method id does not resolve to a stored computation. The gateway sets the item aside: do not rely on it. Ask the specialist to correct it in a follow-up of the same task. While any item stays uncorrected, the gateway refuses a checkpoint that approves no further work. Put an item you will not rely on in the record as `set_aside: [{evidence_id, reason}]`.
   - The gateway only flags a methods statement that writes ids in its text, or states numbers the cited computations do not hold. Check it against the tool results. If it is wrong, ask for a correction. Methods statements go into the investigation report.
-- **`omitted`**: fetch the trimmed sections you need before judging the result. Do not judge from a partial digest. `referenced_items` carries the statement of every item an included claim cites from an omitted section. Never make such a reference the subject of a follow-up task.
+- **`finding_lines`**: a long result gives one numbered line for each finding. Read them all. Then open those you will quote, use or judge, and the evidence they cite, in one call: `numbers=[3, 7]`. Do not judge from a cut line.
+- **`omitted`**: fetch the trimmed sections you need before you judge the result.
 
 ## 2. What was actually established?
 
@@ -75,8 +76,8 @@ These checks ask whether the specialist produced the evidence the right way. Do 
    - *tool calls refused*: the tools blocked something. Check that the delivered result does not rest on a workaround.
    - *override in <tool>*: a tool ran on an input it does not normally accept. Accept it only if the person asked for exactly that. Otherwise, follow up.
    - *subset of faults kept*: read the stated reason. Reject a subset chosen to match an expected count.
-   - *skills not opened*: in this session, the specialist never read a procedure its tools require (no failed read; it was simply never opened). Handle it as for *skills not read*.
-   - *refused call repeated*: the specialist resent a refused call unchanged, instead of changing it. Send the parts it did not cover back (same session).
+   - *skills not opened*: the specialist never read a procedure its tools require. Handle it as for *skills not read*.
+   - *refused call repeated*: the specialist resent a refused call unchanged. Send the parts it did not cover back (same session). A refusal that it corrected comes as a note, not a flag.
    - *qc suggestion not followed*: a tool's QC named a setting to rerun with, and no later call used it. Ask for the rerun (same session), or accept with the reason written down.
    - *qc fix not acted on*, *interpretation verdict not followed*: a flag or a verdict named its fix (tool and change), and the run neither did it nor said why. Ask for the fix (same session), or accept with the reason.
    - *typed channel recipe before the generic one*: the specialist assumed a channel type (meandering, submarine) without the user naming it, a well establishing it, or a generic `channel` run first. Ask it (same session) to run the generic recipe and report the measured planform and fill.
