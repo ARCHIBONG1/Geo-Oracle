@@ -69,6 +69,6 @@ In the framework, each fault is one vertical plane at the middle depth of the mo
 - `INTERVAL_WITHOUT_A_ZONE` means that the zero edges and the surfaces disagree.
 - One control well gives the same thickness everywhere. Say so.
 
-**Limits.** One framework takes 20 mapped surfaces. Its map has at most 250,000 nodes: for a larger survey the tool keeps every second line, or fewer, and says so.
+**Limits.** One framework takes at most 60 mapped surfaces. Its map has at most 1,000,000 nodes: for a larger survey the tool keeps every second line, or fewer, and says so.
 
 <!-- end of skill: static-framework -->
