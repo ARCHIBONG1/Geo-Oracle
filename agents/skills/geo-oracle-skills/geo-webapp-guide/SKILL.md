@@ -44,7 +44,7 @@ The person talks to you through the Geo Oracle web app. This skill tells you wha
 - **Progress.** The **Progress** ![Progress icon](icon:progress) button at the top right opens a panel beside the chat. It shows:
   - what you are doing now (working, waiting for an answer, replied or stopped);
   - the runs used;
-  - the specialists that still run, with **Steps** and a stop icon ![Stop icon](icon:stop);
+  - the specialists that still run, with a steps icon ![Steps icon](icon:steps) that opens what the specialist did, and a stop icon ![Stop icon](icon:stop);
   - each checkpoint's message, newest first, headed by its wave.
 
   It refreshes by itself while it is open. The close icon ![Close icon](icon:close) hides it.

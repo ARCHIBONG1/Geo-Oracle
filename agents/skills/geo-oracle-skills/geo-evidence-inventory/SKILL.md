@@ -72,20 +72,20 @@ You may not interpret. Only the specialists compute properties, pick horizons, c
 
 ## 4. Ask for what matters, once
 
-If a planned question depends on evidence that is named but not in the listing, unknown or missing, ask the user in one grouped message. Say which question each item would unblock, for example "The density log for W2 would let the petrophysics specialist estimate porosity in the target interval."
+If a planned question depends on evidence that is named but not in the listing, unknown or missing, ask the user in one grouped message. Say which question each item would unblock.
 
 If the user cannot provide the item, proceed with what exists. Record the gap in the ledger, and pass it to the specialists in `known_unknowns`.
 
 ## 5. Package evidence for a specialist
 
-- **Send what the question needs, not everything.** Irrelevant evidence dilutes attention and costs tokens.
+- **Send what the question needs, not everything.**
 - **Small evidence goes verbatim in `available_evidence`:**
   - `id`: the inventory ID.
   - `kind`: e.g. `well_tops`, `core_description`, `seismic_section`, `report_excerpt`.
   - `description`: the source, reference frames, units, and QC caveats.
   - `excerpt`: the content itself.
 - **Tables** keep their header row with units. If you send a subset, say so, e.g. "rows for W1–W3 only; the full table has 40 wells".
-- **Bulk data** (full-resolution curves, seismic volumes, grids) goes by its path or product reference, plus a short summary. Never retype large numeric arrays: a single transcription error silently corrupts an analysis.
+- **Bulk data** (full-resolution curves, seismic volumes, grids) goes by its path or product reference, plus a short summary. Never retype large numeric arrays.
 - **Seismic data** goes by its path relative to the shared inputs folder (`operations/inputs`), e.g. `{"id": "S1", "kind": "seismic_volume", "description": "survey_a/pstm_full.sgy", "excerpt": "3D PSTM, time, 2 ms; polarity and CRS not stated"}`. Only `seismic_interpretation` can open that folder.
   - A seismic file that the person uploaded through the web app is in their inputs folder. Pass it as `{"id": "S1", "kind": "seismic_volume", "description": "uploaded by the person: user_inputs/<session>/seismic.sgy", "excerpt": "..."}`, with the path exactly as the message gives it. The seismic specialist imports it.
   - A seismic file that came inside a chat message is in your sandbox, not in the folder. Pass it as `{"id": "S1", "kind": "seismic_volume", "description": "uploaded to Geo Oracle chat: /opt/tf/uploads/seismic.npy", "excerpt": "3D volume, axes T,XL,IL, 4 ms"}`, with its real sandbox path. The seismic specialist imports it.
@@ -107,7 +107,7 @@ If the user cannot provide the item, proceed with what exists. Record the gap in
   - well-outcome, show, seep and geochemistry tables → `subsurface_play`;
   - documents (PDF, Word, text, Markdown, HTML) → `literature_review`.
 
-  `risk_uncertainty` takes no uploads. If a table's owner is not obvious from its name, read the header row (in your sandbox; for a file in the person's inputs folder, use the opener that `list_shared_inputs` gives, or ask `literature_review` to preview it) and decide from the columns. If it could belong to two owners, say so in `known_unknowns`.
+  If a table's owner is not obvious from its name, read the header row (in your sandbox; for a file in the person's inputs folder, use the opener that `list_shared_inputs` gives, or ask `literature_review` to preview it) and decide from the columns. If it could belong to two owners, say so in `known_unknowns`.
 - **Regional tasks need an area of interest.** Give `regional_geology` an item `{"id": "aoi:<name>", "kind": "aoi", "description": "<EPSG code of the coordinates; what the outline is>", "excerpt": "<WKT, GeoJSON, a bbox minx,miny,maxx,maxy, or points x y; x y>"}`. For well positions, put each well's X and Y from a petrophysics `well_header` in the `excerpt`, as points (`x y; x y`). Put its CRS in the `description`.
   - The regional specialist fetches the global datasets it needs itself: nothing has to go in the inputs folder. It also uses supplied regional GIS files when they exist.
   - Publications go to it as upstream findings from `literature_review`.
@@ -147,7 +147,8 @@ If the user cannot provide the item, proceed with what exists. Record the gap in
   - in `project_context`: the domain.
 
   The play specialist's `element_status_matrix`, `play_concepts` and `containment_assessment` go to `prospect_target` and `risk_uncertainty`. Its `discriminating_evidence` is the list to plan the next wave from.
-- **Static modelling tasks** take only products, all of one area's: `structural_framework`, `structural_model`, `isochore_set`, `correlation_logs`, `fluid_contacts`, `saturation_height`, `facies_log`, `facies_scheme`, `depositional_model`.
+- **A finished product supplied as a file** (`product` in the listing) goes by its path straight to a specialist that uses it (`products`), with the product kind as `kind`, not to its maker. Write "supplied, not verified here" in the `excerpt`.
+- **Static modelling tasks** take only products, published or supplied, all of one area's: `structural_framework`, `structural_model`, `isochore_set`, `correlation_logs`, `fluid_contacts`, `saturation_height`, `facies_log`, `facies_scheme`, `depositional_model`.
 - **Risk tasks carry the whole investigation**, with the ledger path. The brief is in `geo-play-prospect-evaluation`, section 5.
 - **Products of one specialist for another** go by their reference, exactly as it appeared in the producer's conclusions, e.g. `{"id": "T02-petro/P1", "kind": "time_depth", "description": "@petrophysics-agent/products/W1-time_depth-5cff9900cf.csv", "excerpt": "TWT from SRD at MSL; drift-corrected sonic; checkshots 300-1560 m"}`. The receiving specialist copies it into its own area. For a `well_header`, also put the well's X, Y, CRS and datum elevation from the producer's conclusions in the `excerpt`. The seismic specialist locates the well from the product with `seismic_convert_coordinates`.
 - **Pass a sandbox path in two forms only.** Specialists run in their own environments and cannot read your sandbox. The two forms are the ones above:

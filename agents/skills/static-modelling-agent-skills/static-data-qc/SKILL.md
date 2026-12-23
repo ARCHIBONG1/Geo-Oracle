@@ -54,7 +54,7 @@ The tool reads what the products state. You must look at these yourself with `sm
 
 ## 4. Supplied files
 
-A model is built from published products. A raw file carries no domain, datum or checks that another specialist has made. If the brief or the person gives a raw file, name the specialist that must publish it first:
+A model is built from products: published ones, by reference, or finished ones that a person supplies as files, by path. A file that states its product kind is a finished product. A raw file states none, and it carries no domain, datum or checks that another specialist has made. If the brief or the person gives a raw file, name the specialist that must publish it first:
 
 - SEG-Y volumes, picks and fault sticks: `seismic_interpretation`;
 - LAS logs, deviation surveys, well tops, core and pressure tables: `wells_petrophysics`;
