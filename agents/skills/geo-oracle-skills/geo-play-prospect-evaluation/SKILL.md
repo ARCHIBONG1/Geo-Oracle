@@ -66,18 +66,21 @@ A play can remain a viable hypothesis while several of its elements are unknown.
 
 ## 4. Gate before `prospect_target`
 
-All of the following must hold:
-- the play concept has been evaluated, and its `element_status_matrix` is recorded;
-- each element the target relies on has traceable support, even if that support is "hypothesised";
-- the trap geometry comes from structural or seismic results in depth, with the depth-conversion status stated;
-- no element would have to be filled by an assumption that is absent from the integrated model.
+Call `prospect_target` when both of these are true:
+1. `subsurface_play` has evaluated the play, and its `element_status_matrix` is recorded.
+2. The trap comes from structural or seismic results in depth, and its depth-conversion status is stated.
+
+If one is not true, do not call the tool. Tell the user what is missing and which specialist can supply it.
+
+An element with the status `unknown` does not stop the call. Send its status as it is. Do not fill it with an assumption. The readiness tests R1-R7 grade the candidate, and a lead is a valid result. You do not grade it before the call.
+
+Decide this gate one time. Write the decision in the ledger and continue. Do not examine it again unless a new result changes one of the two conditions.
 
 When the person wants volumes, plan the petrophysics inputs before `prospect_target`:
 - Task `wells_petrophysics` for a `zone_summary` product of the reservoir zone: porosity, net-to-gross and water saturation.
 - If no water analysis is given, ask for the water resistivity from a known water leg by the Pickett method.
 - If no fluid contact is observed, the prospect volume uses a fill-to-spill scenario. Say so in the brief.
-
-If the gate fails, do not call the tool just because prospects were requested. Tell the user which elements are missing and what would supply them.
+- If a static model exists or is asked for, use its volume. Give `static_modelling` the `trap_geometry`, and the `saturation_height` and `fluid_contacts` of `wells_petrophysics`. Then give its `model_volumes` to `prospect_target`, which reads them in place of the averages.
 
 ### Maturity
 
@@ -90,7 +93,7 @@ If the gate fails, do not call the tool just because prospects were requested. T
 | prospect | R1-R5 pass; a derived location (R6) or the alternatives (R7) still missing |
 | target | R1-R7 pass |
 
-A lead gets no volume. Volumes are in place only. Never upgrade maturity because a feature has a name, a map or a volume. Never overrule the rung the tool set.
+A lead gets no prospect volume. If the person asks for its possible size, ask `prospect_target` for a screening volume. Always write "screening only, not a prospect volume" beside its numbers, never rank it against a prospect volume, and name the tests that the lead still has to pass. Volumes are in place only. Never upgrade maturity because a feature has a name, a map or a volume. Never overrule the rung the tool set.
 
 ## 5. Risk and uncertainty
 

@@ -12,7 +12,7 @@ The order is: `sm_upscale_wells`, `sm_data_analysis`, `sm_variogram`, `sm_proper
 `sm_data_analysis` gives the statistics of each zone in the cells that the wells cross. Read these points before you fit anything:
 - `mean_by_well`. If one well is very different, find out why before you use it.
 - `trend_by_layer`. If the mean changes steadily with depth, the zone can hold two units. Tell `stratigraphy`.
-- `by_facies`. If the property differs much between facies, one estimate for the zone mixes them. Say so. No tool builds a facies model yet.
+- `by_facies`. If the property differs much between facies, one estimate for the zone mixes them. Say so, or simulate the property inside each facies (skill `static-facies-property`).
 - `mean_over_declustering_cell_sizes`. A wide range means that the position of the wells affects the mean.
 
 `wells_prefer` makes wells that stand close together count less. Give it only when a product or the task says that the wells were placed to find high or low values. If nothing says so, omit it.
@@ -61,7 +61,7 @@ Expect a fit along the layers with about 20 wells or more in a zone. With fewer 
 - M5 `not tested` is not a pass.
 
 **What the model is.**
-- It is a smooth estimate. High and low values between the wells are less extreme than in the rock. Do not use it for connected volumes or for flow. No tool makes realizations yet.
+- It is a smooth estimate. High and low values between the wells are less extreme than in the rock. Do not use it for connected volumes or for flow. Use realizations for these (skill `static-facies-property`).
 - `beyond_the_range_of_every_well_percent` is the part of the volume that has only a mean. If it is large, say that the wells do not control that part.
 - `volume_weighted` is the mean of the cells by rock volume. It is not a pore volume and not a resource.
 - Wells on both sides of a fault are used together. If `structural_geology` says that the fault moved during deposition, that is wrong for this zone: say so.

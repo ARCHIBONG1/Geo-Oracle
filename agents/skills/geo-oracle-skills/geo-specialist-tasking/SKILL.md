@@ -71,11 +71,11 @@ When the person rejects or questions a result ("this is wrong", "there are more 
    - what they saw, word for word, in `reason_for_followup` (e.g. "The person: 'This tells me the binary fault interpretation was faulty.'");
    - the outcome they want, in `objective` and `required_outputs` (e.g. "a fault volume, 0 = no fault, 1 = F1, ..., that captures the faults visible on the coherence slices");
    - a method only if they named one, quoted in `known_constraints` as theirs ("The person asked: 'use the coherence attribute'"). Never add a method of your own, and never write "rather than <method>" unless they said it.
-2. **Ask when a reaction has two possible readings.** "Coherence does a better job" may describe what they see, or tell you how to compute. Before you spend a run, ask one question with both readings as options.
+2. **Ask when a reaction has two possible readings.** "Coherence does a better job" may describe what they see, or tell you how to compute. First ask one question with both readings as options.
 3. **Diagnose before rerunning.** Send a rejected result back to the same session, as a `follow_up` that asks why: "The person says <their words>. From your own tool calls and your skills' procedure, explain why the result misses it." Send the full redo as a `reanalysis`. A fresh session cannot read the run.
-4. **Carry what each run did, not a method to keep using.** Put earlier runs in `upstream_findings` and `project_context`, as what each did and produced, with `prov:` ids. Unless the person approved it, do not call an earlier run's approach "the workflow", "the guided volume" or the like.
+4. **Carry what each run did, not a method to keep using.** Put earlier runs in `upstream_findings` and `project_context`, as what each did and produced, with `prov:` ids. Unless the person approved it, do not call one "the workflow".
 5. **A number the person expects is a hypothesis to test, never a target.** "The person expects four faults: test whether the data support four and report what you find, with the persistence table." Never "can three be separated?", and never a count in `required_outputs`.
-6. **A `follow_up` adds to a result or corrects part of it, and replaces nothing. A `reanalysis` redoes the whole task and replaces it.** Both name `previous_task_id` and run in the specialist's session.
+6. **A `follow_up` adds to a result or corrects part of it, and replaces nothing. A `reanalysis` redoes the whole task and replaces it.** Both name `previous_task_id` and run in the specialist's session. **To check a claim, or when two results conflict, send a `validation`.**
 
 ## 3. Templates
 

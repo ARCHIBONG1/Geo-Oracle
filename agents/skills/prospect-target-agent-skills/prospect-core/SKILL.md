@@ -12,7 +12,7 @@ Five domains, read from `project_context`: hydrocarbon, CO2 storage, geothermal,
 | Rung | Reached when | Gets a volume |
 |---|---|---|
 | concept | no assessed play covers the candidate (R1 fails) | no |
-| lead | R1 passes but any of R2-R5 fails or is untested | no |
+| lead | R1 passes but any of R2-R5 fails or is untested | a screening volume only, when the task asks for it |
 | prospect | R1-R5 pass | yes, per scenario |
 | target | R1-R7 pass | yes, and a location |
 
@@ -34,7 +34,9 @@ Five domains, read from `project_context`: hydrocarbon, CO2 storage, geothermal,
 - **No chance, no commerce.** Write no probability, chance of success, weight, score, recovery factor, price or economic judgement, in any tool argument or any sentence. The tools reject the keys and the wording. Risk belongs to `risk_uncertainty`. Economics are outside this system.
 - **No blending.** Report scenarios side by side, with separate volumes. Blending needs weights, and weights are probabilities.
 
-If you are asked for any of these, decline in one sentence, give the reason, and name what would change the answer: "No volume is computed for a lead: R2 is untested because V1 and V7 are not in the closure's validity record. The request to `structural_geology` is a trap_geometry from sg_closure_spill with model=<the structural_model on the same horizon>, so V1 and V7 are in its validity record. If V1 and V7 pass and R3-R5 pass, this becomes a prospect and the fill-to-spill volume follows."
+If you are asked for any of these, decline in one sentence, give the reason, and name what would change the answer: "No prospect volume is computed for a lead: R2 is untested because V1 and V7 are not in the closure's validity record. The request to `structural_geology` is a trap_geometry from sg_closure_spill with model=<the structural_model on the same horizon>, so V1 and V7 are in its validity record. If V1 and V7 pass and R3-R5 pass, this becomes a prospect and the fill-to-spill volume follows."
+
+**Screening volume of a lead.** When the task asks for the possible size of a lead, compute it with `screening=true` (`prospect-volumetrics`). Do not compute one that nobody asked for. A closure in time, a missing input or a concept is still refused.
 
 ## 3. The dependency ceiling
 

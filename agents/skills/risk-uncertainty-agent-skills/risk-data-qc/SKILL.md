@@ -21,6 +21,7 @@ Without the ledger (a direct chat, a task that did not name it, a path where the
 | `stratigraphic_framework`, `correlation_alternatives` | stratigraphy | C1-C7, the alternatives |
 | `depositional_model` | sedimentology | S1-S7, the rung |
 | `burial_history`, `thermal_model` | regional_geology | the transfer record |
+| `model_volumes` | static_modelling | M1-M7 in `validity`, the volume of each realization, the contact and its basis, the closure, the rule for net rock, what was held fixed |
 
 `ru_read_product` returns the sidecar, and warns when a ledger fails. A conclusion resting on that product inherits a dependency uncertainty, and `ru_contradictions` finds it.
 

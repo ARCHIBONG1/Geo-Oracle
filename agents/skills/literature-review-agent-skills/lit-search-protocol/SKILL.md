@@ -48,6 +48,8 @@ Regional literature is often published in French, Portuguese, Spanish, Russian, 
 | Keyword or Boolean search with filters (year, type, open access, venue) | OpenAlex `search_works` | Use `preview: true` to size a query before pulling results. Record the canonical OQL query it returns. |
 | Finding papers from a description of a concept or result | Exa (`category: "publication"`); OpenAlex `search_works` in semantic mode | Resolve every hit in OpenAlex before using it |
 | Metadata for a known work; checking references | OpenAlex `get_work` (free); `resolve_references` (up to 25 per call) | See `lit-source-verification` |
+| Check the DOIs and retractions of the works you cite | `lit_crossref_check` | One call for the whole list, near the end. See `lit-source-verification` |
+| An older paper, a regional journal, or a reference that OpenAlex does not hold | `lit_crossref_search` | Only after OpenAlex found too little. All users share its queue. If it says `not_searched`, continue and state it |
 | Citation chaining (references, citing works, related works) | OpenAlex `list_citations` | Section 4 |
 | Authors, institutions, journals | OpenAlex `search_entities`, `get_entity` | Section 6 |
 | An author's works | OpenAlex `search_works` with `author_ids` (no query), then `find_candidate_works` | Section 6; never invent a `filter` argument |
@@ -117,7 +119,7 @@ Report the coverage in `limitations`, for example: "Searched OpenAlex (14 querie
 
 Report only searches in the log.
 
-Write one methods statement for the searches, with `method_ids` `m:lit/openalex-scholarly-index` (and `m:lit/exa-semantic-search` or `m:lit/tavily-web-search` when you used them) and no `provenance_ids`: a search leaves no local record.
+Write one methods statement for the searches, with `method_ids` `m:lit/openalex-scholarly-index` (and `m:lit/exa-semantic-search` or `m:lit/tavily-web-search` when you used them) and no `provenance_ids`: a search leaves no local record. The two Crossref tools are different: they leave a record, so give `m:lit/crossref-check` or `m:lit/crossref-search` with its `prov:` id.
 
 ## 8. When to stop
 

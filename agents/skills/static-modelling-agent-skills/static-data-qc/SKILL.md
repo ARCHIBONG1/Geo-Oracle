@@ -20,12 +20,12 @@ If a reference is refused, the file does not exist or the reference is wrong. Re
   - `inputs_present`: each input has at least one product that can supply it;
   - `inputs_missing`: see `missing`. `given_but_not_usable` lists products of the correct kind that cannot supply the stage. The conflicts say why;
   - `waits_for_earlier_stage`: its own inputs are present, but `waits_for` names the stage that must come first.
-- `built_by`: the tool that builds the stage, or `no tool yet`.
+- `built_by`: the tool that builds the stage.
 - `conflicts`: each has a `kind`, a sentence and the products:
 
 | Kind | Meaning | What to do |
 |---|---|---|
-| `domain` | A surface or fault product is in time, or states no domain | Ask `seismic_interpretation` for the depth version, then `structural_geology` for the surface |
+| `domain` | A surface, closure or fault product is in time, or states no domain | Ask `seismic_interpretation` for the depth version, then `structural_geology` for the surface |
 | `crs` | The products state different coordinate systems | Report both names; ask the producers to confirm |
 | `crs_unstated` | A surface or well product states no coordinate system | Ask the producer; do not assume that it is the same as the others |
 | `wells_without_position` | No product places these wells | Ask `wells_petrophysics` for the `well_header` |

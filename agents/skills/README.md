@@ -41,7 +41,7 @@ agents/skills/
    |______ subsurface-play-agent-skills/         (8)
    |______ prospect-target-agent-skills/         (7)
    |______ risk-uncertainty-agent-skills/        (7)
-   |______ static-modelling-agent-skills/        (5)
+   |______ static-modelling-agent-skills/        (7)
               |
               |______ <skill-name>/
                          |______ SKILL.md
@@ -254,7 +254,13 @@ using them correctly:
   `lit_method_provenance` answers questions about the connector tools.
 - **Retraction.** OpenAlex `get_work` carries no retraction flag. A retracted
   work appears only under `retracted_works` in a `search_works` reply, which
-  is how `lit-source-verification` checks it.
+  is how `lit-source-verification` checks it in OpenAlex. The first check is
+  Crossref (`lit_crossref_check`), which also holds the Retraction Watch
+  records. It and `lit_crossref_search` are tools of our own, not a connector:
+  their replies carry a provenance identifier. The search is used only when
+  OpenAlex finds too little. When Crossref cannot be asked, the register says
+  "not checked". The limits are in
+  [docs/instances.md](../../docs/instances.md).
 
 Geo Oracle's pack relies on two TrueForge built-in tools:
 `get_current_datetime`, the clock behind the time budget in
@@ -466,14 +472,16 @@ gates by refusing calls, and this skill tells Geo Oracle how to satisfy them.
 | `risk-audit` | contradictions carried with both sides; load-bearing assumptions |
 | `risk-planning-and-visualisation` | the reduction plan: actions, owners, modes, neutral framing; after the wave, every attempt's outcome by name (settled, settled as a failure, narrowed, unchanged, newly material, overturned, newly a settled failure, changed) |
 
-### `static-modelling-agent-skills` (5)
+### `static-modelling-agent-skills` (7)
 
 | Skill | Covers |
 | --- | --- |
-| `static-core` | what the agent can do now (check the inputs, build the zone framework and the grid, put the logs in the cells, estimate a property) and what it cannot do yet (facies, saturation, realizations, volumes); compute in tools, reason in the model; the modelling stages and who makes each input; the validity ledger M1-M7; conflicts and ceilings |
+| `static-core` | what the agent can do now (check the inputs, build the zone framework and the grid, put the logs in the cells, estimate a property, make realizations of facies and properties, fill the water saturation, take the volumes) and what it cannot do (channel or lobe shapes, quantities at the surface); compute in tools, reason in the model; the modelling stages and who makes each input; the validity ledger M1-M7; conflicts and ceilings |
 | `static-data-qc` | the input check and how to read its stages and conflicts; what to look for in a sidecar; supplied files that are not products |
 | `static-framework` | the zone framework: its inputs, wells only, the three rules that share the misfit, the tie to the wells, tests M1 and M2, faults and segments |
 | `static-grid-upscaling` | cell size, direction and layers of the corner-point grid; rock volume; the average for each curve; M2 on the cells; the export to Petrel |
+| `static-facies-property` | realizations: facies with and without an order, proportions by zone or by layer, a property inside each facies, tests M3 and M4, what the spread shows |
+| `static-saturation-volumes` | the saturation-height function, the contact and the closure, one call for each accumulation, net rock, bulk, pore and hydrocarbon pore volume, tests M6 and M7, the ledger and the status of the model, what the spread of a volume shows |
 | `static-geostatistics` | the well data in the cells, declustering, when a variogram can be fitted and when a prior range is needed, the choice of kriging, test M5, what a kriged estimate cannot show |
 
 ## Working on skills

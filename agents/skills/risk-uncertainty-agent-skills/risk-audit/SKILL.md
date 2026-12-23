@@ -22,6 +22,7 @@ Give `scenario_counts` and `volumes`. Without them the single-model check and th
 | single model | an objective with one scenario where the data allow an alternative |
 | range narrower than its inputs | a correlation that narrows a volume by more than a fifth; inputs with no spread |
 | recall as evidence | a supported claim whose source type is unknown: nothing in the data traces it |
+| spread of a static model taken as the full uncertainty | a volume range from `model_volumes` with one framework, one contact and one variogram. No tool finds this one: read `limitations` of the product and `volume_basis` |
 | transfer without status | an analogue statement carried as supported |
 
 Each finding names the owner and the evidence. A bias finding is not an accusation. It is a place where the record does not support the confidence shown. The owner is asked to supply what would.

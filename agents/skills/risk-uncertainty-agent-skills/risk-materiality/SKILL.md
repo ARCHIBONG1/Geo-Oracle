@@ -30,6 +30,12 @@ Every test takes the entry id it is for, as `ru_merge` wrote it (`U-` and six ch
 - In `ru_flip_play`, every critical element at the play's status caps the play (`capping_elements`). The conclusion changes when the status changes, or when an element that did not cap the play before caps it now. When one of several tied elements is raised and the others still cap the play, that is a tie (`tie: true`), not a flip. Give `discoveries` as the play specialist gave them: a list, or `{play: [wells]}`.
 - `ru_straddle` needs its threshold and the source of the threshold. For a `volume_ranges` product, `ru_sensitivity_read` reads the whole stored range against the threshold, not only p10, p50 and p90.
 
+## The volume of a static model
+
+- For a pore volume against a geological threshold, give the `model_volumes` product to `ru_straddle` with `field` `pore_m3` or `hydrocarbon_pore_m3`, and the threshold in m3 with its source.
+- A `volume_ranges` product can rest on a static model: `volume_basis` says so. `ru_sensitivity_read` reads it in the same way.
+- The spread of a model holds its framework, its contact, its variogram and its distributions fixed. If a threshold lies outside the spread, that does not settle the conclusion. Test the contact or the surface as an alternative case before you call the uncertainty immaterial.
+
 ## Plausible alternatives
 
 The alternatives are the statuses or outcomes that the discriminating evidence could reach, not every value on the scale. Examples:

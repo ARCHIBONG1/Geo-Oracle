@@ -1,6 +1,6 @@
 ---
 name: seismic-structural
-description: Structural interpretation from seismic - horizon tracking, faults and throw, structure and isochron maps, closure and spill point, time-to-depth conversion. It gives the procedures, traps and uncertainty rules for each tool. Load for questions about faults, traps, deformation, structure maps or depth.
+description: Structural interpretation from seismic - horizon tracking, faults and throw, structure and isochron maps, closure and spill point, time-to-depth conversion. Load for questions about faults, traps, deformation, structure maps or depth.
 ---
 
 # Structural interpretation
@@ -31,24 +31,25 @@ description: Structural interpretation from seismic - horizon tracking, faults a
 
 ## Horizon procedure
 
-1. Choose the event at a well, crest or clear location with `seismic_list_events`. Take the event kind (peak or trough) and z from its result, never from memory or a description.
-   Use the time that a top has in the supplied time-depth table only to choose the window. Choose the event in that window from seismic_list_events and, at a tied well, from the synthetic: a top is an interface, and its peak or trough can lie half a period away. State the identity as tied by table, within one cycle, and report the tracked time at each well beside the table time. Where a fault crosses the map, seed both sides.
+1. Choose the event at a well, crest or clear location with `seismic_list_events`. Take the event kind (peak or trough) and z from its result, never from memory.
+   Use the time that a top has in the supplied time-depth table only to choose the window. Choose the event in that window from seismic_list_events and, at a tied well, from the synthetic: a top is an interface, and its peak or trough can lie half a period away. State the identity as placed by table, within one cycle, and report the tracked time at each well beside the table time. Where a fault crosses the map, seed both sides.
    **At a tied well, the synthetic chooses the event.** Run `seismic_trace_events` at the well with these inputs:
    - the synthetic and the tie's shift and phase (`synthetic`, `tie_shift_ms`, `tie_phase_deg`);
    - the horizon's marker (`markers`: its top, or the synthetic's reflection at the target level). Without markers, `synthetic_reflections` matches each strong reflection.
-   Seed on `markers[].seed`: the seismic event of the polarity that the synthetic shows at the marker. For a deviated well, give `well_track` and `time_depth`, and seed at the row's `seed_inline`, `seed_crossline`, never at the surface location. Do not seed on the nearest event, and never on `first_strong_event` (the seabed criterion). If you seed on another event, say why in assumptions.
-   **No tie** (no synthetic, or it failed) does not stop horizon work. Run `seismic_trace_events` at the well with `markers_table` (the well's tops_time product). Seed on each marker's `nearest_event_ms` and `event_polarity`. With no well, seed on a strong, continuous reflector. Track, convert to depth, and state in limitations: "untied: event from the top's time; loop not confirmed". If a later tie picks another loop, track again.
+   Seed on `markers[].seed`: the seismic event of the polarity that the synthetic shows at the marker. For a deviated well, give `well_track` and `time_depth`, and seed at the row's `seed_inline`, `seed_crossline`, never at the surface location. Do not seed on the nearest event, and never on `first_strong_event` (the seabed criterion).
+   **No tie** (no synthetic, or it failed) does not stop horizon work. Run `seismic_trace_events` at the well with `markers_table` (the well's tops_time product). Seed on each marker's `nearest_event_ms` and `event_polarity`. With no well, seed on a strong, continuous reflector. Track, convert to depth, and state in limitations: "untied: event from the top's time; loop not confirmed".
+   **Tied or untied.** Every new horizon is untied. To tie it, give the tracker `well_ties`: the `provenance_id` of the `seismic_trace_events` run with the synthetic, and the marker. While `result.well_tie` says untied, the horizon's name, depth and closures are at most `partially_supported`. That a continuous reflection exists can be `supported`. If a tie comes later, track again with it.
 2. Before tracking across a faulted area, extract the faults (`seismic_interpret_faults`). Pass the fault set to the tracker as `faults`: it stops at each fault plane, so put at least one seed in each fault block. **Each block's seed takes its time from that block**, never the well's time copied across:
    - run `seismic_fault_throw` for the fault between the well's block and the next;
    - `throw_status: measured`: add the throw to the event's time on the far side (sign from `downthrown_side`);
    - `not_measured`: match the reflector package (fault step 5). If nothing matches, report the block as not tracked;
    - confirm with `seismic_list_events` at the far seed.
-   When a source states the event's time in another block (a second well, a prognosis, a map), give it in `control_times`. On `HORIZON_OFF_CONTROL`, seed that block. Such a seed does not test that time: say so.
+   When a source states the event's time in another block (a second well, a prognosis, a map), give it in `control_times`. On `HORIZON_OFF_CONTROL`, seed that block. Such a seed does not test that time.
 3. Run `seismic_track_horizon`. Check `coverage`, `correlation_p10` and `rejected_candidates`:
-   - `result.qc`: `measured.coverage`, `signal.correlation_p10`, and `stability` (the same tracking with the stopping threshold x0.9 and x1.1, and `z_margin` x2 on a band-limited run: the share of cells within one sample). Cells that move with the setting are uncertain picks: report their share.
+   - `result.qc`: `measured.coverage`, `signal.correlation_p10`, and `stability` (the same tracking with the stopping threshold x0.9 and x1.1, and `z_margin` x2 on a band-limited run: the share of cells within one sample). Report the share that moves.
    - Coverage below 1 is normal at faults, polarity changes and fading reflectors: state the gaps.
-   - `low_correlation` stops mean that the event changes character. Do not lower `min_correlation` to fill the map without saying so: a lower threshold lets the tracker cross a fault onto another loop, and a depth map inherits the error.
-   - `window_edge` stops mean the horizon reached the edge of `z_band` (`z_margin` above and below the seeds). Stops at the volume's top or base (flag `HORIZON_VOLUME_EDGE`) are not: a larger `z_margin` does not help. Report the area the flag names as not mapped.
+   - `low_correlation` stops mean that the event changes character. Do not lower `min_correlation` to fill the map without saying so: the tracker can then cross a fault onto another loop.
+   - `window_edge` stops mean the horizon reached the edge of `z_band` (`z_margin` above and below the seeds). At the volume's top or base (`HORIZON_VOLUME_EDGE`) a larger `z_margin` does not help: report the area as not mapped.
    - `result.qc.faults` (with `faults` given): `cycle_skip_suspected` means that the block beyond is on the wrong loop. Retrack with that block's seed at the throw-corrected time, or report the block as untracked. Never deliver such a horizon or convert it to depth. The tools still convert and publish it, with a warning and the mark `cycle_skip_faults`. Across a fault in `cycle_skip_unchecked_faults` the horizon is not confirmed. `package_mismatch`: the step agrees with the offset, but the reflectors around it do not match.
 4. A polarity change along a horizon (for example a soft gas sand becoming a weak hard brine sand) stops a peak or trough tracker. Seed and track the opposite event beyond the change. Report where the change sits, as a candidate fluid or lithology boundary (`seismic-qi`).
 
@@ -88,7 +89,7 @@ description: Structural interpretation from seismic - horizon tracking, faults a
 1. `seismic_closure` on a structure map gives four-way closures only.
    - `saddle`: the closure spills into a neighbouring culmination; the spill point location is part of the answer.
    - `open_basin`: the closure spills at a saddle into a low that reaches the edge of the mapped data. Held by relief, it has a real spill point (`spill_note`).
-   - `data_edge`: the closure reaches the edge of the mapped data. The true closure may be larger or fault-bounded: report the numbers as minimum values.
+   - `data_edge`: the closure reaches the edge of the mapped data. The true closure may be larger or fault-bounded: report minimum values.
    - The tool does not compute fault-dependent closure. If a fault bounds the structure, state this as a limitation.
 2. A closure in time always carries the velocity warning. Convert with `seismic_time_to_depth`, using a supplied time-depth table or a stated velocity model. Then run `seismic_closure` on the depth map. Report both and whether the closure survives conversion.
 3. The velocity model is an input: name its source (task, well W1 checkshot, wells_petrophysics finding). A constant or linear velocity is an **assumption** unless supplied.
@@ -108,9 +109,8 @@ Publish the horizons of one volume and one fault set in a single `seismic_publis
 ## Classification
 
 - Tracked horizon values, map extremes, throw, closure numbers and depths are **measurements**.
-- "Fault F1 is a normal fault downthrown to the east" is an **interpretation**.
-- "A four-way closed trap" is an **interpretation**.
-- Trap validity (seal, charge, timing) is outside seismic geometry: an **inference** at most, needing other specialists.
+- "Fault F1 is a normal fault downthrown to the east" and "a four-way closed trap" are **interpretations**.
+- Trap validity (seal, charge, timing) is outside seismic geometry: an **inference** at most.
 
 ## Uncertainty to report
 

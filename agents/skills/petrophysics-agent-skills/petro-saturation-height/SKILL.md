@@ -28,6 +28,14 @@ Parameters, each with a source:
 - **`brine_density`** and **`hydrocarbon_density`**: from pressure gradients or PVT.
 - **`fwl_tvdss_m`**: the free-water level, where capillary pressure is zero, in m TVDSS. It lies below the water-saturation contact by the entry height, and often comes from pressure gradients. If it is unknown, run cases, and report it as the main uncertainty.
 
+## For a static model
+
+`static_modelling` fills its cells with water saturation from your function. A `leverett_j` fit publishes it as `saturation_height` when `sigma_cos_res`, `brine_density` and `hydrocarbon_density` are registered. No well is needed for this. `fwl_tvdss_m` is optional: the model can take the contact from `fluid_contacts`.
+
+- If the product is not published, `saturation_height_product` in the result says which parameter to register. Register it with its source, and run the tool again.
+- `fitted_over` gives the range of porosity and permeability of the plugs. The model says how much of its rock lies outside this range.
+- If the plugs hold several rock types, one function is a weak basis for the model. Say so in `limitations`.
+
 ## Reading the comparison
 
 The result gives `SW_SHF` and log `SW` per zone:

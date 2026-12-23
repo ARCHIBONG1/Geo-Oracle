@@ -24,7 +24,19 @@ For each work you intend to cite:
 
 ## 2. Retractions and corrections
 
-OpenAlex `get_work` returns no retraction flag. `search_works` leaves retracted works out by default (its `oql` says "non-retracted") and lists them under `retracted_works`. To check a key work, run `search_works` for its DOI or exact title. If it appears only under `retracted_works`, it is retracted. If you cannot run this check, write `retraction: not checked` in its register line. If you have Crossref access, also check the work's `update-to` field for retraction or correction notices. Crossref includes the Retraction Watch data there.
+Run `lit_crossref_check` once, with the DOIs of all the works that you intend to cite (up to 40 in one call). It uses the Retraction Watch data. Read `status` and `retraction_status` for each work:
+
+| Result | What to do |
+|---|---|
+| `retracted` | Do not use the work as evidence |
+| `expression_of_concern` | Do not let a conclusion rest on it alone. State the concern |
+| `corrected` | Use the corrected version |
+| `none_recorded` | Write `retraction: none recorded` and the date. It does not show that the work is sound |
+| `not_checked`, or `status_is_old` | Do the OpenAlex check below |
+| `does_not_exist` | The DOI is wrong. Find the correct DOI, or do not cite the work |
+| `registered_elsewhere` | The DOI is real, but Crossref has no retraction data for it. Do the OpenAlex check below |
+
+**OpenAlex check.** OpenAlex `get_work` returns no retraction flag. `search_works` leaves retracted works out by default (its `oql` says "non-retracted") and lists them under `retracted_works`. To check a key work, run `search_works` for its DOI or exact title. If it appears only under `retracted_works`, it is retracted. If you cannot run this check, write `retraction: not checked` in its register line.
 
 - **Retracted work, or withdrawn preprint:** do not use it as evidence. You may mention that it was retracted or withdrawn.
 - **Corrected work:** use the corrected version, and note the correction if it matters.

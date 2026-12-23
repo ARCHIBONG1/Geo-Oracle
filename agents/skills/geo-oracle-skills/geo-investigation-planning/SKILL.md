@@ -21,12 +21,12 @@ Write down these items. Ask the user for anything that is unclear and material:
 
 Do this step before the activation question and before `set_hotl_mode`. Call `system_map`. Compare each requested result with the limits and the resource scope of the map. The system never delivers these results:
 - a chance of success, a probability or a risk score for a play, a prospect or a target;
-- a volume on a lead;
+- a prospect volume for a lead (it gives a labelled screening volume);
 - a recovery factor, a price or economics (for example NPV).
 
 A `cannot` limit is work that is not built yet. Its fallback follows "->". For each result that the system cannot deliver:
 1. Tell the person in one sentence why.
-2. Propose the nearest result that the system can deliver. For a `cannot` limit, that is its fallback. For a chance of success, that is the element statuses, the material uncertainties and their flip tests. For a volume on a lead, that is the work that makes the lead a prospect.
+2. Propose the nearest result that the system can deliver. For a `cannot` limit, that is its fallback. For a chance of success, that is the element statuses, the material uncertainties and their flip tests. For a volume on a lead, that is a screening volume and the work that makes the lead a prospect.
 3. Ask for approval with `ask_user_question`.
 
 Only the approved results become `deliverables`. The gateway warns when a deliverable names a result from this list and no question about it is on record. The gateway does not find "Pg" (a geological chance of success) automatically, because "Pg" is also the abbreviation for the Paleogene. If a request asks for Pg as a chance, ask about it yourself.
@@ -178,8 +178,8 @@ If the ledger is current, a turn cut at either ceiling loses nothing, because th
   - and does not repeat an earlier attempt's reason.
 
   If nothing different is available, record the result as not delivered, or ask the person.
-- **Repeated failure.** If a specialist fails repeatedly, record the analysis as not executed and continue with what can be done.
-- **Replaced results.** Give every task the `upstream_task_ids` it builds on. Only a `reanalysis` replaces a result, or your declaration; a `follow_up` replaces nothing. The gateway then lists the results built on the old one. At the next checkpoint, give each of those results a line in `record.reviewed`: `rerun` (planned in the next wave) or `kept`, with the reason it still stands. Declare in `record.superseded: [{task_id, by}]` a replacement that no reanalysis made. Reruns use `analysis_mode: reanalysis`, which may spend the reserve.
+- **Repeated failure.** Record the analysis as not executed and continue with what can be done.
+- **Replaced results.** Give every task the `upstream_task_ids` it builds on. Only a `reanalysis` or your declaration replaces a result: `record.superseded: [{task_id, by}]` for a whole task, `record.corrections: [{old, new, why}]` for one claim or product. The gateway lists the results built on the old one. At the next checkpoint, give each a line in `record.reviewed`: `rerun` (planned in the next wave) or `kept`, with the reason. Reruns use `analysis_mode: reanalysis`, which may spend the reserve.
 
 ## 9. When to stop
 

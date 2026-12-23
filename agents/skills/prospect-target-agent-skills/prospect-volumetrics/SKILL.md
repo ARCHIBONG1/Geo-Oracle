@@ -16,7 +16,7 @@ description: Quantities in place for every domain. It covers gross rock volume f
    | `{samples, source}` | a realization set | fewer than three values; a set without a source |
 
    The `field` must be a column or key of the product. A `row` is needed whenever the column holds more than one distinct value, and it is for a table only. For a JSON product the field must hold one number: quote a key or an indexed entry (`porosity_by_zone.2`), or give a set as `{samples, source}`; the range ends are the leaf's sibling keys `<leaf>_p10` / `<leaf>_p90`. When the field is the `p50`, `50th_percentile` or `median` key, the ends are `p10` / `p90` or `10th_percentile` / `90th_percentile` beside it. Without those keys or columns, give the range as `{range, source}`, citing the claim that states it.
-2. `pt_readiness` with that file: a prospect or a target may carry a quantity, and nothing lower may.
+2. `pt_readiness` with that file: a prospect or a target may carry a quantity. A lead may carry only a screening quantity (see below), and a concept none.
 3. `pt_grv` per scenario: the cell area times the summed column above the contact, exact on the grid.
    - The base of the reservoir is at the top plus its gross vertical thickness (`reservoir_thickness_m`, sourced: an isochore from stratigraphy or the wells). So a base above the contact truncates the volume (Samson et al. 1996).
    - Without a thickness, the tool assumes that the base lies below the contact everywhere, and says so. Give the thickness whenever the column can exceed the reservoir.
@@ -25,6 +25,10 @@ description: Quantities in place for every domain. It covers gross rock volume f
    - The tool draws the closure map at the contact in `result.figures`.
 4. `pt_quantity` per scenario: the domain's quantity from the GRV file and the inputs file, by seeded sampling. It draws the exceedance curve of `volume_ranges` in `result.figures`.
 5. `pt_sensitivity` with the readiness file: the tornado swing. It names the input whose owner's next product narrows the range most. It writes the sensitivity file and draws the tornado in `result.figures`.
+   **Screening volume of a lead.** Only when the task asks for its possible size, give `screening=true` to `pt_grv`, `pt_quantity` and `pt_sensitivity`.
+   - Give a range for every uncertain input, and use a closure with realisations for the GRV. A single value hides the uncertainty: the product lists each input that had no range.
+   - Write "Screening only, not a prospect volume" beside each number, in the claim and in the caption, with the failed or untested tests.
+   - Report p10, p50 and p90 together. Never compare it with the volume of a prospect, and never use it to raise the maturity.
 6. Carry every figure in `result.figures` into the findings, as the `prospect-visualisation` skill says.
 
 ## The quantities
@@ -39,11 +43,25 @@ description: Quantities in place for every domain. It covers gross rock volume f
 
 Each quantity is single phase: one fluid, one formation volume factor, one contact. A gas cap over an oil leg is two runs, one per phase with its own contact and factor, reported side by side.
 
-The ladder is closure-based in every domain: R2 needs a closed trap in depth. A geothermal or open-aquifer candidate without a closure stays a lead and carries no quantity. Say that this is a limit of the ladder, not a finding about the candidate.
+The ladder is closure-based in every domain: R2 needs a closed trap in depth. A geothermal or open-aquifer candidate without a closure stays a lead: heat in place can then be a screening quantity only. Say that this is a limit of the ladder, not a finding about the candidate.
 
 Densities, formation volume factors, the CO2 displacement efficiency, the cushion fraction, the heat capacity and the reference temperature are inputs like any other. They come from the PVT table, a petrophysics product, or the literature specialist with a citation. None has a default.
 
 The CO2 input is `displacement_efficiency`: the displacement terms E_v E_d alone (Goodman et al. 2011, Table 9: P10-P90 7.4-24 % for clastics, 10-21 % for limestone, 16-26 % for dolomite), with the porosity effective. Never give their whole saline factor E_saline (Table 8, about 0.4-5.5 %). It already holds the net-to-gross and porosity terms, which enter here separately, so it would count them twice. Their factors are for an open system, in which the displaced brine leaves or is managed. A closed or sealed compartment holds less, because the pressure limit binds first: Goodman et al. (2011, p. 964) give about 0.35-1 % on the scale of their whole saline factor for closed boundaries, a factor of about 3 to 6 below the open case. That number is not an E_v E_d value: never give it as `displacement_efficiency`. Say which system the closure is, and for a closed one report the capacity as an upper value. A p50 below 7.4 % or a p90 above 26 % draws a warning, and the tool refuses a percentage.
+
+## The volume of a static model
+
+When `static_modelling` gives a `model_volumes` product for this candidate's closure and contact, use it. The model holds porosity, net rock and saturation cell by cell, so their relation is kept. Averages lose it.
+
+1. Give the product to `pt_resolve_inputs` as `model_volumes`. Leave out what it holds: `net_to_gross` and `porosity`, and `sw` too when the model has a saturation. The tool refuses a term that would count twice.
+2. Give the other inputs as before (`fvf`, the CO2 density and displacement efficiency, the hydrogen density).
+3. Run `pt_grv` at the same contact, and give its file to `pt_quantity` too. It is only compared. `volume_basis` gives `model_to_map_ratio`. If the two rock volumes differ by more than 10 %, find the reason (reservoir thickness, zones, surface) and report it.
+
+- The tool refuses a model that has no closure or no contact, and one of another closure. Ask `static_modelling` for `sm_model_volumes` with this closure.
+- With three or more realizations, the volume is sampled as a set. With fewer, it is one point without a spread.
+- The spread of the model holds its framework, contact and variogram fixed. So the range is too narrow. Copy that limitation, and run a scenario for another contact.
+- The quantity is no stronger than the `status` of the model. If the model is `contradicted`, give the quantity from the closure map beside it.
+- Geothermal heat needs the volume of the rock, so it takes no model volume.
 
 ## Sampling, stated
 

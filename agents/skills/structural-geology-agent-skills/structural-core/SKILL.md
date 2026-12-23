@@ -11,7 +11,7 @@ description: The structural geology specialist's working rules. They cover the s
 |---|---|---|---|
 | Is the fault framework consistent? | Orientation statistics; the ledger (V1 and V7 from `sg_build_model`, V2 from `sg_throw_profile` and `sg_dl_check`) | Throw profiles | Accepting picks without reading their sidecar (domain, uncertainty) |
 | Will the fault slip? | `sg_stress_tensor` then `sg_fault_stability` as ranges; `sg_andersonian_check` | Seismicity, breakouts | One deterministic stress state; a silent friction value |
-| Will the fault seal? | `sg_fault_seal` with a petrophysics Vsh log and a sourced throw | Pressure differences across the fault | SGR without Vsh data; thresholds without a calibration |
+| Will the fault seal? | `sg_fault_seal` with a petrophysics Vsh log and a sourced throw. With a static model: `sg_fault_attributes` on its `fault_walls` | Pressure differences across the fault | SGR without Vsh data; thresholds without a calibration |
 | What do the measurements say? | `sg_orientation_stats`, `sg_fold_axis`, sets | Stereonets | Means across different structural domains |
 | Where are closure and spill? | `sg_build_model` on the depth horizon, then `sg_closure_spill` on the same horizon with `model` set to that `structural_model`, as ranges over realizations | The model's V1 and V7, carried into the `trap_geometry` validity record | Time-domain closures reported as traps; one number instead of a range; a closure for a prospect without `model` |
 
@@ -60,7 +60,7 @@ Every applied claim lists what it depends on, in `depends_on_claim_ids` (upstrea
 
 ## 6. Products and requests
 
-- `fault_stability`, `fault_seal`, `displacement_analysis`, `fault_network`, `structural_model` and `trap_geometry` are available now. `restoration`, `fracture_model` and `structural_timing` come later. Sidecars carry domain, the ledger, `depends_on` and the parameters.
+- `fault_stability`, `fault_seal`, `fault_attributes`, `displacement_analysis`, `fault_network`, `structural_model` and `trap_geometry` are available now. `restoration`, `fracture_model` and `structural_timing` come later. Sidecars carry domain, the ledger, `depends_on` and the parameters.
 - A `trap_geometry` for prospect work needs the model's ledger. Build `sg_build_model` on the horizon, then call `sg_closure_spill` with `model=<that structural_model>`. Its V1 and V7 then reach the closure's validity record, and prospect maturity (R2) needs them passed. Without `model` they stay "not tested" and the candidate stays a lead.
 - `missing_data` format: `<specialist>: <item> — <form> — <why>`. Use the gateway's specialist names (`seismic_interpretation`, `wells_petrophysics`, `regional_geology`, `stratigraphy`, `literature_review`), never agent folder names. The sources:
   - picks and depth surfaces from `seismic_interpretation`;

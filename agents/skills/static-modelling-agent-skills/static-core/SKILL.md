@@ -1,6 +1,6 @@
 ---
 name: static-core
-description: The static modelling specialist's working rules. They cover what the agent can do now (check the inputs of a 3D static model, build its zone framework and grid, upscale the wells, estimate a property between them) and what it cannot do yet (facies, saturation, realizations, volumes), compute in tools and reason in the model, the modelling stages and who makes each input, the validity ledger M1-M7, conflicts between products, the dependency ceiling, missing_data and the analysis modes. Load at the start of every static modelling task.
+description: The static modelling specialist's working rules. They cover what the agent can do now (check the inputs of a 3D static model, build its zone framework and grid, upscale the wells, fill the cells with facies, properties and water saturation, and take the volumes in the reservoir) and what it cannot do (channel or lobe shapes, quantities at the surface), compute in tools and reason in the model, the modelling stages and who makes each input, the validity ledger M1-M7, conflicts between products, the dependency ceiling, missing_data and the analysis modes. Load at the start of every static modelling task.
 ---
 
 # Static modelling core
@@ -14,7 +14,11 @@ description: The static modelling specialist's working rules. They cover what th
 | Do the inputs agree? | The `conflicts` list; `sm_read_product` on each product it names | Choose one product by preference, or correct it |
 | Build the model | The framework, then the grid, then the logs in its cells. Load `static-framework` and `static-grid-upscaling` | A grid on a framework that failed M1 or M2 |
 | Give a property between the wells | The variogram, then the kriged estimate. Load `static-geostatistics` | A range that no well and no product gives |
-| Give a facies model, realizations, a saturation model or an in-place volume | What the inputs allow, then say that no tool for this part is built yet | A model described in words; a number from your own arithmetic |
+| Give facies between the wells, or the spread of a property | Realizations. Load `static-facies-property` | One realization given as the answer |
+| Give the saturation or a volume of the model | `sm_saturation`, `sm_model_volumes`. Load `static-saturation-volumes` | A number from your own arithmetic |
+| Give oil, gas, hydrogen or CO2 in place | The `model_volumes`, then ask for `prospect_target` | A formation volume factor or a recovery applied by you |
+| Do the faults of the model seal? | A model of VSH, then `sm_fault_walls`. Then ask for `structural_geology` (`sg_fault_attributes`) | A gouge ratio or a seal from you |
+| How good is the model? | `sm_consistency`, last | A status that you chose yourself |
 
 ## 2. Compute in tools, reason in the model
 
@@ -28,15 +32,16 @@ A static model is built in this order. Each stage rests on the one before it.
 |---|---|---|
 | Framework | A depth surface to hold the zones; the thickness of each zone at the wells. Useful: `structural_framework`, `zero_edges`, `fault_network`, `zonation`, `correlated_tops`, `isopach_trends` | `structural_geology` (`structural_model`); `stratigraphy` (`isochore_set`) |
 | Grid | The framework | this agent (`sm_build_grid`) |
-| Facies | `facies_log` and `facies_scheme`. Useful: `depositional_model`, `body_set` | `sedimentology`; `seismic_interpretation` for `body_set` |
-| Properties | `correlation_logs` with property curves, and `well_header`. Useful: `zone_summary`, and `depositional_model` for the range between wells | `wells_petrophysics`; this agent (`sm_property_model`) |
-| Saturation | `fluid_contacts`, and a saturation-height function | `wells_petrophysics`; no product carries the function yet |
+| Facies | `facies_log` and `facies_scheme`. Useful: `depositional_model`, `body_set` | `sedimentology`; `seismic_interpretation` for `body_set`; this agent (`sm_simulate_facies`) |
+| Properties | `correlation_logs` with property curves, and `well_header`. Useful: `zone_summary`, and `depositional_model` for the range between wells | `wells_petrophysics`; this agent (`sm_property_model`, `sm_simulate`) |
+| Saturation | `saturation_height`, and `fluid_contacts`. Useful: `trap_geometry` | `wells_petrophysics`; `structural_geology` for `trap_geometry`; this agent (`sm_saturation`) |
+| Volumes | Porosity in the cells. Useful: `saturation_model`, `facies_realizations`, `trap_geometry`, `fluid_contacts` | this agent (`sm_model_volumes`) |
 
 The surfaces must be `structural_model` products. If the horizons share faults, they must come from one `structural_framework`. A seismic `horizon` is picks, not a surface with faults: ask `structural_geology` to model it. Without a surface, the framework can be built from the wells only, and it is weaker.
 
 The `isochore_set` gives the thickness of each zone at each well with its uncertainty. `zero_edges` gives the lines where a zone ends. Ask `stratigraphy` for both.
 
-You build the framework, the grid, the logs in the cells and the properties. No tool builds the facies and saturation stages yet. For these, report the inputs only.
+The volumes do not need the saturation: without it, they stop at the pore volume.
 
 `inputs_present` is not a quality statement. Three wells in a corner of the area give `inputs_present`, and they do not control a model of the whole area. Say what the inputs cover when the products state it.
 
@@ -52,9 +57,9 @@ You build the framework, the grid, the logs in the cells and the properties. No 
 | M6 geological plausibility | Facies and trends agree with the depositional model and the thickness trends |
 | M7 volume stability | The volumes do not depend on the number of realizations or the cell size |
 
-`sm_build_framework` tests M1 and M2 on the surfaces. `sm_build_grid` tests M1 on the cells. `sm_upscale_wells` tests M2 on the cells. `sm_property_model` tests M5. Copy the results from `validity`. No tool tests M3, M4, M6 and M7 yet: report them as `not tested`. A check of the inputs is not one of these tests.
+`sm_build_framework` tests M1 and M2 on the surfaces. `sm_build_grid` tests M1 on the cells. `sm_upscale_wells` tests M2 on the cells. `sm_property_model` tests M5. `sm_simulate` and `sm_simulate_facies` test M3 and M4. `sm_model_volumes` tests M7. Copy the results from `validity`. No tool tests M6: report it as `not tested`. A check of the inputs is not one of these tests.
 
-A model that passes M1 and M2 is consistent and agrees with its wells. M5 says how well the property of an unseen well is estimated. None of them makes the model right between the wells. Its status is at most `partially_supported`.
+A model that passes M1 and M2 is consistent and agrees with its wells. M5 says how well the property of an unseen well is estimated. None of them makes the model right between the wells. `sm_consistency` joins the tests of all products of the model, and gives the status that they allow. It is `supported` only when M1, M2 and one of M3 to M5 passed and no test failed.
 
 ## 5. Conflicts and ceilings
 
@@ -68,7 +73,7 @@ A claim cannot be stronger than the weakest claim or product under it. Say which
 
 `missing_data` format: `<specialist>: <item> — <form> — <why>`, for example `structural_geology: depth surface at the base of the zone — structural_model — the zone has no lower boundary`. Use the gateway's specialist names, never agent folder names.
 
-Your products are `model_framework`, `model_grid`, `upscaled_wells`, `variogram_set` and `property_model`. Cite each by its reference. The input check publishes no product: give its provenance id.
+Your products are `model_framework`, `model_grid`, `upscaled_wells`, `variogram_set`, `property_model`, `facies_realizations`, `property_realizations`, `saturation_model` and `model_volumes`. Cite each by its reference. The input check publishes no product: give its provenance id.
 
 ## Analysis modes
 
@@ -140,7 +145,7 @@ implementation is correct.
 
 ## Self-check before emitting
 
-1. No facies model, realization, saturation model or in-place volume is described as if it exists. A kriged property is called an estimate. A bulk volume is called a rock volume.
+1. Each product is called what it is. A kriged property is an estimate. A realization is one possible model. A volume is a bulk, pore or hydrocarbon pore volume in the reservoir, never a resource.
 2. Every number comes from a tool result or a product, and is copied as it stands.
 3. Every observation carries a product reference or a `prov:` id, with every `m:` id from the result's `methods`, copied exactly.
 4. Every missing input names the specialist that makes it. Every conflict names its products.

@@ -78,18 +78,18 @@ Five parts, short enough to read in a minute:
 | Part | Content | Checked |
 |---|---|---|
 | **Done** | which specialists ran, what each established, what it could not, and what you did about every `Process audit:` flag (followed up, accepted with the reason, or rejected) | the gateway records the jobs, their status and figures itself, and refuses a wave with an unanswered process-audit flag |
-| **Why** | why those specialists, in that order | nothing — your reasoning, attested only |
+| **Why** | why those specialists, in that order | nothing — attested only |
 | **Contribution** | how this moves the objective, and what remains | nothing — attested only |
 | **Next** | the proposed next wave: specialists, inputs, what each settles | tool names must exist |
 | **Work** | "n of 40 specialist runs used", from `hotl_status` | the gateway's counter |
 
-Mark plainly which parts the system can vouch for. Name a specialist that returned `insufficient_data` as such in **Done**. The gateway records that status itself and names it back in `needs_attention`.
+Name a specialist that returned `insufficient_data` as such in **Done**. The gateway records that status itself and names it back in `needs_attention`.
 
 ## 3. Filing it
 
 `hotl_checkpoint(investigation_id, decision, verbatim, approved_plan, record)`. `decision`, `verbatim` and `approved_plan` are arguments of the call, not fields of `record`.
 - `record` holds `why`, `contribution`, `next` [{specialist, objective, settles}] and `items`. Your prose is kept, not checked.
-- **`items` answers the wave's items by id.** `hotl_status` lists them under `checkpoint`. First come the items with `actions`: process-audit flags and check outcomes (`chk`). Answer each: `{"T03-sed#audit1": {"action": "accepted", "note": "why"}}`. The others keep their `default`: missing data, follow-ups, open outputs and figures carried; rivals and contradictions kept open. Answer one only to change it: dismiss or plan it, or mark a rival tested or resolved, a contradiction resolved or followed_up. One answer can cover every item of one kind of one task (`{"T03-sed#md*": {...}}`), never check outcomes. A note is required, except to confirm a default.
+- **`items` answers the wave's items by id.** `hotl_status` lists them under `checkpoint`. First come the items with `actions`: process-audit flags, check outcomes (`chk`) and products published again (`rep`: `replaces`, `old_stands` or `both_stand`). Answer each: `{"T03-sed#audit1": {"action": "accepted", "note": "why"}}`. The others keep their `default`: missing data, follow-ups, open outputs and figures carried; rivals and contradictions kept open. Answer one only to change it: dismiss or plan it, or mark a rival tested or resolved, a contradiction resolved or followed_up. One answer can cover every item of one kind of one task (`{"T03-sed#md*": {...}}`), never check outcomes. A note is required, except to confirm a default.
 - The gateway keeps a refused record as a draft. File only what the refusal names, by id.
 - From the sixth refusal of a wave, stop filing. In `off`, write the unanswered items and the problems into the ledger under *Pending checkpoint*, tell the person, and end the turn. In a supervised mode, put them to the person. **Never file a decision the person did not make to get past a refusal.** A stall never blocks the person's own stop (see below).
 - `decision` is what the person said. `verbatim` is their whole reply, exactly as given, or whole lines of their message. The gateway looks for it in this chat and refuses words the person did not write. `approved_plan` is the specialists they approved, **and only those will run**. An edit is binding in every mode: do not re-propose a struck specialist in the same wave.
@@ -143,11 +143,11 @@ The last two can fire **mid-wave**, not only at a boundary. Ask when you reach t
 Every `hotl_checkpoint` returns one. The gateway builds it from state you cannot set: the wave number, the specialists opening, the run count. Surface it to the person **unchanged**. Each line says which setting it acted under, so nobody can mistake a wave that opened without asking for one that skipped them:
 
 ```
-Wave 2: Approved as recorded — opening: structural_geology. 4 of 40 runs used.
+Wave 2: Starting Structural Geology, as you approved. 4 of 40 runs used.
         Your words on file: "yes, but skip the seismic rerun"
-Wave 2: HOTL Selection — Key Decisions Only (no key decision here) — opening: structural_geology. 4 of 40 runs used.
-Wave 2: HOTL Selection — Unsupervised — opening: subsurface_play. 4 of 40 runs used.
-Wave 3: Work gate — 40 runs used, continuing to 80. This gate holds even unsupervised.
+Wave 2: Starting Structural Geology. Supervision: Key Decisions Only, no decision needed from you here. 4 of 40 runs used.
+Wave 2: Starting Subsurface Play. Supervision: Off, running automatically. 4 of 40 runs used.
+Wave 3: Work gate — 40 runs used, continuing to 80. This gate holds with supervision off too.
         Your words on file: "yes, keep going, raise it to 80"
 Wave 3: Refused — opening nothing. 7 of 40 runs used.
 Wave 3: Stopped at your request — nothing further opened. 7 of 40 runs used.

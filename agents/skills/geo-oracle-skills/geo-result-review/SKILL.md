@@ -139,13 +139,13 @@ When results disagree, first rule out false conflicts. Many are:
 - scale or resolution mismatches;
 - different definitions: net-reservoir cutoffs, formation names.
 
-Then classify the conflict as a data conflict, an interpretation conflict or a model conflict, and record it in the ledger with:
+Then classify it as a data, an interpretation or a model conflict, and record it in the ledger with:
 - the items involved (by id);
 - the possible explanations;
 - the evidence that would discriminate between them;
-- the task that could test it, if any.
+- the task that could test it: a `validation` or a `challenge`, never a `follow_up`.
 
-If no available evidence can discriminate, keep both interpretations. Do not pick one by majority, plausibility or convenience.
+If no evidence can discriminate, keep both. Do not pick one by majority, plausibility or convenience. If one is wrong, declare it in `record.corrections`.
 
 ## 5a. A deliverable is delivered with its uncertainty, not withheld
 
@@ -165,7 +165,7 @@ A specialist that returns an argument or a gap in place of a product the person 
 | Reanalysis | An upstream input changed, or a QC failure | Reanalysis task with `previous_task_id` |
 | Reject | Fabricated, or unsupported on a material point | Record why; do not propagate |
 
-A claim is **load-bearing** if reservoir, seal, trap, charge, timing, prospect geometry or a drilling implication depends on it. Load-bearing claims deserve validation whenever independent evidence exists.
+A claim is **load-bearing** if reservoir, seal, trap, charge, timing, prospect geometry or a drilling implication depends on it. Validate it whenever independent evidence exists.
 
 ## 7. Literature results
 
