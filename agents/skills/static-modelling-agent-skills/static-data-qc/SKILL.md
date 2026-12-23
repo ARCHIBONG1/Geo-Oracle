@@ -39,6 +39,8 @@ If a reference is refused, the file does not exist or the reference is wrong. Re
 - `products`: what each sidecar states. `usable` is false when the product cannot supply its stage, or when no stage uses its kind.
 - `surfaces_given` and `surfaces_named_by_the_zones`: two lists of names for you to compare.
 
+**Read a product only with `sm_read_product`.** It gives the parts of the product in `values`. It names each part that is too long in `not_shown`: read that part alone with `field=<its name>`. Your sandbox holds no product file. It cannot reach the tool server or a download link of `sm_export`. Do not search the sandbox for a product, and do not try network addresses. If `sm_read_product` does not give a fact, the fact is missing: write it in `missing_data`.
+
 ## 3. What the tool does not check
 
 The tool reads what the products state. You must look at these yourself with `sm_read_product`, and report what you find:

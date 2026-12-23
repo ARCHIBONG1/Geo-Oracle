@@ -62,6 +62,7 @@ Tidal against fluvial channels; shoreface against delta front; turbidites agains
 ## 5. Analogues and images
 
 - Dimensions, widths and net-to-gross from analogues carry `[analogue]`, the dataset and the sample size. Without local corroboration, they are at most `partially_supported`.
+- The static model needs body sizes where wells are few. If a table of analogue sizes is supplied, register it as an `analogue_table`. Give the registered table to `sed_interpretation_tests` as `analogue_bodies`. The rows go into the `depositional_model` unchanged. Keep only the body types that this model proposes, with `analogue_body_types`. If no table is supplied and the task needs sizes, name it in `missing_data`.
 - You do not see photographs: the tools return a link and text, never the picture. Never state a feature as read from a photograph. Draw the photographs for the person with `sed_render(kind='core_photos')`.
 - If photographs have no written description, ask for one in `missing_data`.
 - A description that a person made from photographs is an observation, flagged image-derived. Compare it with the core description. Put a disagreement in `contradictions`, never a silent override.

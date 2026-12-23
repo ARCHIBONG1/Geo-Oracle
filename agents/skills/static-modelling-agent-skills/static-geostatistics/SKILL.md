@@ -27,7 +27,7 @@ A variogram says how alike two cells are at a distance. `sm_variogram` makes one
 
 Expect a fit along the layers with about 20 wells or more in a zone. With fewer wells, the tool usually refuses and asks for a prior.
 
-**A prior range.** If the tool refuses, find the range in a product. The `depositional_model` of `sedimentology` is the first place: the size of its bodies and their direction. Give in `priors`:
+**A prior range.** If the tool refuses, find the range in a product. The `depositional_model` of `sedimentology` is the first place. Read it with `sm_read_product`: `values.bodies` holds analogue bodies with their thickness, width, length and source. If `not_shown` names a part, read it with `field`. The next place is an upstream finding of the brief that gives a size with its source. Give in `priors`:
 
 | Field | What it is |
 |---|---|
@@ -37,7 +37,8 @@ Expect a fit along the layers with about 20 wells or more in a zone. With fewer 
 | `vertical_range_m` | Only when the tool says that the wells do not show it |
 | `basis` | The product or source that gives the ranges. The tool refuses a prior without it |
 
-- Never invent a range, and never take one from your own knowledge. If no product gives one, stop. Write `missing_data`: `sedimentology: size and direction of the sand bodies — depositional_model — the wells do not show a range`.
+- With several rows for one body type, use the values of one row that you name in `basis`. Never average rows yourself. Then test the smallest and the largest row, and give the results in `alternatives`.
+- Never invent a range, and never take one from your own knowledge. If no product or finding gives one, stop. Write `missing_data`: `sedimentology: size and direction of the sand bodies, from an analogue table — depositional_model with bodies — the wells do not show a range`.
 - A body has a width and a length, and a range is not the same thing. Say in `assumptions` how you went from one to the other.
 - A prior is an assumption. Say so with every number that rests on it. Run a second prior, for example half the range, if the answer depends on it. Give the result in `alternatives`.
 
