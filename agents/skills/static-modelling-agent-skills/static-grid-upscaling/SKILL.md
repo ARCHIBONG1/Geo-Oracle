@@ -30,7 +30,7 @@ description: How to build the corner-point grid of a static model and put the we
 
 Omit `style` to use the rule that `stratigraphy` gave for the zone. If a zone states no rule, the tool uses `proportional` and says so. Ask `stratigraphy`.
 
-**The limit.** One grid has at most 20,000,000 cells on this server (`STATIC_MAX_CELLS`). A larger one is refused, with the number of cells that it would have. Use larger cells or fewer layers. Say in `limitations` what the task asked for, because the server's owner can raise the limit.
+**The limit.** The server sets the largest number of cells in one grid (`STATIC_MAX_CELLS`). A larger one is refused, with the number of cells that it would have. Use larger cells or fewer layers. Say in `limitations` what the task asked for, because the server's owner can raise the limit.
 
 ## 2. Read the grid result
 
