@@ -34,11 +34,12 @@ Expect a fit along the layers with about 20 wells or more in a zone. With fewer 
 | `zone` | Omit it to use the prior for every zone |
 | `range_m` | The distance along the layers where two cells are no longer alike |
 | `minor_range_m`, `azimuth_deg` | The shorter range, and the direction of the longer one, clockwise from north. Give both or none |
-| `vertical_range_m` | Only when the tool says that the wells do not show it |
+| `vertical_range_m` | The distance up and down where two cells are no longer alike. Give it with `range_m` in the same call, from the thickness of the same body. The tool uses it only in a zone where the wells do not show one |
 | `basis` | The product or source that gives the ranges. The tool refuses a prior without it |
 
 - With several rows for one body type, use the values of one row that you name in `basis`. Never average rows yourself. Then test the smallest and the largest row, and give the results in `alternatives`.
 - Never invent a range, and never take one from your own knowledge. If no product or finding gives one, stop. Write `missing_data`: `sedimentology: size and direction of the sand bodies, from an analogue table — depositional_model with bodies — the wells do not show a range`.
+- If one zone has no usable size, do not lose the other zones. Call the tool with `zones` for the zones that have one. Report the zone left out in `limitations`, and its size in `missing_data`. Thinner layers can also give a vertical range.
 - A body has a width and a length, and a range is not the same thing. Say in `assumptions` how you went from one to the other.
 - A prior is an assumption. Say so with every number that rests on it. Run a second prior, for example half the range, if the answer depends on it. Give the result in `alternatives`.
 
@@ -69,7 +70,7 @@ Expect a fit along the layers with about 20 wells or more in a zone. With fewer 
 
 **Permeability.** The tool estimates its logarithm. Each value is then a median, and the arithmetic mean is higher. Say so when you quote it.
 
-**Saturation.** The tool refuses it. Saturation follows the height above the contact. No tool builds it yet.
+**Saturation.** The tool refuses it. Saturation follows the height above the contact: use `sm_saturation` (skill `static-saturation-volumes`).
 
 ## 4. What to report
 
