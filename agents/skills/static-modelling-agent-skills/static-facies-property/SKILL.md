@@ -92,6 +92,6 @@ A failure means that the wells do not agree with the model. Read `largest_differ
 - The spread is that of the model. The variogram, the proportions and the framework stay fixed, so the full uncertainty is larger. Say so each time. Do not give the spread as the uncertainty of the reservoir.
 - A mean of a zone is not a pore volume and not a resource. For a volume, load `static-saturation-volumes`.
 - A claim takes the `status` of its product, and never a higher one.
-- `sm_export_petrel` writes the first five realizations. The person must import the grid first.
+- `sm_export_petrel` writes the first 20 realizations. The person must import the grid first.
 
 <!-- end of skill: static-facies-property -->

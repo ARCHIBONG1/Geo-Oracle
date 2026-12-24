@@ -1,6 +1,6 @@
 # Skills: the agents' operating procedures
 
-This folder holds 103 skills in 12 packs, one pack per agent. There are twelve
+This folder holds 107 skills in 12 packs, one pack per agent. There are twelve
 agents, all running on the TrueForge agent platform: Geo Oracle, which plans
 and runs an investigation for a person, and the eleven specialists it calls
 (literature review, regional geology, seismic interpretation and so on). A
@@ -41,7 +41,7 @@ agents/skills/
    |______ subsurface-play-agent-skills/         (8)
    |______ prospect-target-agent-skills/         (7)
    |______ risk-uncertainty-agent-skills/        (7)
-   |______ static-modelling-agent-skills/        (7)
+   |______ static-modelling-agent-skills/        (8)
               |
               |______ <skill-name>/
                          |______ SKILL.md
@@ -98,8 +98,8 @@ alone whether it needs a document.
 | --- | --- | --- |
 | `<tag>-core` | 10 | The pack's operating procedure, read first: how to read a task, handle a tool result, classify evidence, set claim status, report missing data, and shape the findings. |
 | `<tag>-data-qc` | 9 | Getting data in and judging whether it can bear the question: uploads, units, depth conventions, reading other agents' products. |
-| `<tag>-visualisation` | 7 | What the figure tools enforce, describing before interpreting, and what a figure may and may not support. |
-| Domain skills | 77 | One per body of method: attributes, saturation, fault seal, sequence stratigraphy, flip tests and so on. |
+| `<tag>-visualisation` | 8 | What the figure tools enforce, describing before interpreting, and what a figure may and may not support. |
+| Domain skills | 80 | One per body of method: attributes, saturation, fault seal, sequence stratigraphy, flip tests and so on. |
 
 Not every pack has all three of the first kinds. Geo Oracle's procedure is spread
 across planning, tasking and review, and the literature specialist's sits in
@@ -152,26 +152,30 @@ the directories disagree. Because the registered path is
 `<root>/<pack>/<name>`, moving the packs within the repository needs only a
 change to `root` and a re-provision.
 
-### Skills need the sandbox (known limitation)
+### When the sandbox does not start
 
 TrueForge copies an agent's skills into its sandbox, and the agent reads each
 one with a sandbox command (`cat /opt/tf/skills/<name>/SKILL.md`). TrueForge's
 own API states that skills require a sandbox. When the sandbox does not start
-(the sandbox service is down or out of disk, for example), the agent can read
-no skill at all. Its tools still answer, so the run goes on without its
-procedures and no tool call fails.
+(the sandbox service is down or out of disk, for example), that read fails. The
+agent then calls `read_skill` with the skill's name. Every tool server and the
+gateway have this tool (`src/geo_oracle/skill_reader.py`). It gives the agent the
+whole text of one of its own skills, and the gateway counts it as a full read.
 
-Preloading does not avoid this. TrueForge can paste a `SKILL.md` into the
+`read_skill` reads the files in this folder, and the sandbox reads GitHub. After
+an edit that is not pushed yet, the two can differ, so push before you test.
+
+Preloading is not an alternative. TrueForge can paste a `SKILL.md` into the
 prompt (`preload`) only for skills held in a TrueFoundry registry. For Git
 skills, which all of these are, it refuses `preload` with an error (checked in
 TrueForge 0.180.0). The provisioner therefore attaches every skill with
 `preload: false`.
 
-What catches such a run is the gateway's process audit, which runs after each
-specialist turn and can report these items:
+The gateway's process audit runs after each specialist turn and catches a run
+that worked without its procedures. It can report these items:
 
-- `sandbox unavailable`: the sandbox did not start, so the specialist read no
-  skill and ran no command.
+- `sandbox unavailable`: the sandbox did not start. The item says which skills
+  the specialist read with `read_skill`, if any.
 - `skills not opened` and `skills not read`: a skill the tools or the findings
   require was never read in full.
 
@@ -182,9 +186,7 @@ report draft written without reading `lit-investigation-report` or
 not give the person the report link yet, and sends the draft back with
 `request_report` for another round.
 
-The audit reports the gap; it does not prevent it. Two remedies are possible
-but not built: a host-side skill reader on each agent's tool server, or moving
-the critical skills to a TrueFoundry registry, where `preload` works.
+The audit reports the gap; it does not prevent it.
 
 ### Reading costs budget
 
@@ -476,7 +478,7 @@ gates by refusing calls, and this skill tells Geo Oracle how to satisfy them.
 
 | Skill | Covers |
 | --- | --- |
-| `static-core` | what the agent can do now (check the inputs, build the zone framework and the grid, put the logs in the cells, estimate a property, make realizations of facies and properties, fill the water saturation, take the volumes) and what it cannot do (channel or lobe shapes, quantities at the surface); compute in tools, reason in the model; the modelling stages and who makes each input; the validity ledger M1-M7; conflicts and ceilings |
+| `static-core` | what the agent can do now (check the inputs, build the zone framework and the grid, put the logs in the cells, estimate a property, make realizations of facies and properties, fill the water saturation, take the volumes) and what it cannot do (find the shape of a body, quantities at the surface); compute in tools, reason in the model; the modelling stages and who makes each input; the validity ledger M1-M7; conflicts and ceilings |
 | `static-data-qc` | the input check and how to read its stages and conflicts; what to look for in a sidecar; supplied files that are not products |
 | `static-framework` | the zone framework: its inputs, wells only, the three rules that share the misfit, the tie to the wells, tests M1 and M2, faults and segments |
 | `static-grid-upscaling` | cell size, direction and layers of the corner-point grid; rock volume; the average for each curve; M2 on the cells; the export to Petrel |

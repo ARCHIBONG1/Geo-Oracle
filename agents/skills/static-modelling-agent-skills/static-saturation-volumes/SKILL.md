@@ -111,6 +111,6 @@ Run `sm_consistency` last, with every product of the model, also the `model_plau
 
 A task for CO2 or hydrogen storage needs the pore volume. The saturation-height function here is that of a hydrocarbon in water. Do not use it for another fluid.
 
-For Petrel, `sm_export_petrel` writes the first five realizations of a `saturation_model` with the keyword SWAT. Cells outside the accumulation hold 1, which is water.
+For Petrel, `sm_export_petrel` writes the first 20 realizations of a `saturation_model` with the keyword SWAT. Cells outside the accumulation hold 1, which is water.
 
 <!-- end of skill: static-saturation-volumes -->
