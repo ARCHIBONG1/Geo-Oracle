@@ -472,7 +472,7 @@ gates by refusing calls, and this skill tells Geo Oracle how to satisfy them.
 | `risk-audit` | contradictions carried with both sides; load-bearing assumptions |
 | `risk-planning-and-visualisation` | the reduction plan: actions, owners, modes, neutral framing; after the wave, every attempt's outcome by name (settled, settled as a failure, narrowed, unchanged, newly material, overturned, newly a settled failure, changed) |
 
-### `static-modelling-agent-skills` (7)
+### `static-modelling-agent-skills` (8)
 
 | Skill | Covers |
 | --- | --- |
@@ -480,9 +480,10 @@ gates by refusing calls, and this skill tells Geo Oracle how to satisfy them.
 | `static-data-qc` | the input check and how to read its stages and conflicts; what to look for in a sidecar; supplied files that are not products |
 | `static-framework` | the zone framework: its inputs, wells only, the three rules that share the misfit, the tie to the wells, tests M1 and M2, faults and segments |
 | `static-grid-upscaling` | cell size, direction and layers of the corner-point grid; rock volume; the average for each curve; M2 on the cells; the export to Petrel |
-| `static-facies-property` | realizations: facies with and without an order, proportions by zone or by layer, a property inside each facies, tests M3 and M4, what the spread shows |
-| `static-saturation-volumes` | the saturation-height function, the contact and the closure, one call for each accumulation, net rock, bulk, pore and hydrocarbon pore volume, tests M6 and M7, the ledger and the status of the model, what the spread of a volume shows |
-| `static-geostatistics` | the well data in the cells, declustering, when a variogram can be fitted and when a prior range is needed, the choice of kriging, test M5, what a kriged estimate cannot show |
+| `static-visualisation` | a figure of a chosen layer or section with `sm_render`, equal colours for two models, what a figure cannot prove |
+| `static-facies-property` | realizations: facies with and without an order, the chance of each facies, seismic bodies and attributes for the facies, proportions by zone or by layer, a property inside each facies, tests M3 and M4, what the spread shows |
+| `static-saturation-volumes` | the saturation-height function, the contact and the closure, one call for each accumulation, net rock, bulk, pore and hydrocarbon pore volume, the uncertainty of the surfaces and faults, tests M6 and M7, the ledger and the status of the model, what the spread of a volume shows |
+| `static-geostatistics` | the well data in the cells, declustering, when a variogram can be fitted and when a prior range is needed, the choice of kriging, test M5, what a kriged estimate cannot show, a property that follows a seismic attribute or another property |
 
 ## Working on skills
 

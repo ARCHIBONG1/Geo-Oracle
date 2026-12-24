@@ -80,7 +80,7 @@ When the person wants volumes, plan the petrophysics inputs before `prospect_tar
 - Task `wells_petrophysics` for a `zone_summary` product of the reservoir zone: porosity, net-to-gross and water saturation.
 - If no water analysis is given, ask for the water resistivity from a known water leg by the Pickett method.
 - If no fluid contact is observed, the prospect volume uses a fill-to-spill scenario. Say so in the brief.
-- If a static model exists or is asked for, use its volume. Give `static_modelling` the `trap_geometry`, and the `saturation_height` and `fluid_contacts` of `wells_petrophysics`. Then give its `model_volumes` to `prospect_target`, which reads them in place of the averages.
+- If a static model exists or is asked for, use its volume. Give `static_modelling` the `trap_geometry`, and the `saturation_height` and `fluid_contacts` of `wells_petrophysics`. Then give its `model_volumes` to `prospect_target`, which reads them in place of the averages. If the spread must include the surfaces and the faults, ask `structural_geology` for `framework_realizations` first, with the errors and their sources, and give them to `static_modelling`.
 
 ### Maturity
 

@@ -1,6 +1,6 @@
 ---
 name: static-facies-property
-description: How to make realizations of the facies and of a property such as porosity or permeability in a static model. It covers when a realization is better than one kriged estimate, facies with a natural order and facies without one, proportions by zone or by layer, a property inside each facies, the number of realizations, the limits of the property, tests M3 and M4, and what the spread of the realizations does and does not show. Load before sm_simulate_facies or sm_simulate.
+description: How to make realizations of the facies and of a property such as porosity or permeability in a static model. It covers when a realization is better than one kriged estimate, facies with a natural order and facies without one, channels and lobes of given sizes, proportions by zone or by layer, a property inside each facies, the number of realizations, the limits of the property, tests M3 and M4, and what the spread of the realizations does and does not show. It also covers the chance of each facies, seismic bodies in the grid and facies that follow a seismic attribute. Load before sm_simulate_facies, sm_facies_probability, sm_bodies_to_cells, sm_simulate_bodies or sm_simulate.
 ---
 
 # Realizations of facies and properties
@@ -16,7 +16,10 @@ Load `static-geostatistics` first: the same rules for data, ranges and priors ap
 | The most likely value in each cell, or a map of the mean | `sm_property_model` |
 | The spread of a mean, connected rock, or the high and low values | `sm_simulate` |
 | Which rock is where between the wells | `sm_simulate_facies` |
-| A property that differs much between facies | `sm_simulate_facies`, then `sm_simulate` inside it |
+| How sure the facies is at each place, or one map of the most likely facies | `sm_facies_probability` |
+| Facies that a seismic volume shows as bodies | `sm_bodies_to_cells`, then `sm_simulate_facies` with `bodies` |
+| The same, when a product gives the shape, sizes and direction of the bodies | `sm_simulate_bodies` |
+| A property that differs much between facies | One of the two facies tools, then `sm_simulate` inside it |
 
 Look at `by_facies` in `sm_data_analysis`. If the means of the facies are close to each other, simulate the property without facies. If they are far apart, use the facies.
 
@@ -30,7 +33,36 @@ Look at `by_facies` in `sm_data_analysis`. If the means of the facies are close 
 
 **Proportions.** `zone` uses one proportion for each facies in the whole zone. Use `by_layer` when `facies_proportions` in `sm_data_analysis` changes steadily with depth in most wells.
 
-**The bodies have a size, not a shape.** The model does not draw channels or lobes. Do not describe a depositional form from it.
+**These bodies have a size, not a shape.** `sm_simulate_facies` does not draw channels or lobes. Do not describe a depositional form from it.
+
+### The chance of each facies
+
+`sm_facies_probability` takes the `variogram_set` of curve `facies`. It gives the chance of each facies in each cell, without random numbers.
+- Use it to show where the wells say something on the facies and where they do not. `below_0.6_percent_of_the_volume` is the part where no facies is clearly the most likely.
+- **The most likely facies is not a model of the rock.** It shows too little of the rare facies. Compare `mean_chance` with `part_where_it_is_the_most_likely`. Never take a volume, a net part or connected rock from it: use the realizations.
+- M5 estimates each well without its own facies. It rarely shows a range that is too short, so a pass does not prove the range. If the limitations say that the other wells tell no more than the proportions, say that the map between the wells holds little information.
+
+### Facies that follow the seismic
+
+Use the seismic once: the attribute or the bodies, not both.
+- **An attribute.** Give the `cell_attribute` as `secondary` to `sm_variogram` with curve `facies`. The rules of `static-geostatistics`, section 4, apply. Use `proportions` `zone`.
+- **Bodies.** Run `sm_bodies_to_cells` on a `body_set` in depth. Then give `bodies`, `body_facies` and `body_basis` to `sm_simulate_facies`. The basis is a product that says which facies the bodies are: the shape on the seismic does not say it. If no product says it, ask `sedimentology` or `seismic_interpretation`.
+- The bodies are the same in every realization, so the spread does not hold their error. Say so.
+- `BODIES_AGAINST_WELLS` means that the wells in the bodies hold another facies. Report it. Do not change the name of the facies to make it agree.
+
+### Channels and lobes
+
+`sm_simulate_bodies` places whole channels and lobes. It needs `upscaled_wells` with facies, and no variogram.
+
+1. Look for the sizes in the products: a `depositional_model` or a `body_set`, or a table that the person gave. If no product gives the shape, the sizes and the direction, ask for them in `missing_data` and use `sm_simulate_facies`. Never use a typical size of your own.
+2. Give one entry in `bodies` for each facies that is a body. Put first the body that cuts the others. Give each size as [lowest, most frequent, highest], and the product in `basis`.
+3. Leave exactly one facies out: it is the rock around the bodies. If more are left, give them as bodies too, or ask for a facies log that groups them.
+
+- A `channel` crosses the whole zone. A `lobe` ends inside it and needs `length_m`.
+- `azimuth_deg` is the direction of the length. Give `azimuth_spread_deg` when the product gives a range of directions.
+- Each well cell keeps its facies. If the tool says that no body fits a well, the sizes, the direction or the order do not agree with that well. Compare them with their basis. Do not change a size only to make the tool run.
+- If the tool says that the grid cannot show the bodies, the cells are too large. Build a grid with smaller cells, or use `sm_simulate_facies`.
+- Report the sizes as given by their basis, not as a result. The bodies go through the faults and are not the bodies that a seismic volume shows: for those, use `sm_bodies_to_cells`.
 
 ## 3. The property
 
@@ -47,7 +79,7 @@ A saturation is refused, as in `sm_variogram`: it depends on the height above th
 ## 4. Tests M3 and M4
 
 - **M3:** the realizations have the distribution, or the proportions, of the wells.
-- **M4:** the realizations have the variogram of the model.
+- **M4:** the realizations have the variogram of the model. For channels and lobes, two cells differ in facies as often as in the model.
 
 The tool compares the average of the realizations with fields drawn from the model. The limits allow for chance. The tests are lenient: a pass does not prove that the variogram is right.
 

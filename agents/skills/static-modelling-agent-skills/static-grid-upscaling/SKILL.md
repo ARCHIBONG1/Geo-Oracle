@@ -1,6 +1,6 @@
 ---
 name: static-grid-upscaling
-description: How to build the corner-point grid of a static model and put the well logs into its cells. It covers the choice of cell size, orientation, layers and layering style, faults on cell faces, bulk volume, the averages for porosity, saturation, permeability and facies, tests M1 and M2 on the cells, and the export of the grid to Petrel as GRDECL and EGRID. Load before sm_build_grid, sm_upscale_wells or sm_export_petrel.
+description: How to build the corner-point grid of a static model and put the well logs into its cells. It covers the choice of cell size, orientation, layers and layering style, faults on cell faces, bulk volume, the averages for porosity, saturation, permeability and facies, tests M1 and M2 on the cells, and the export of the grid to Petrel as GRDECL, EGRID and ROFF. Load before sm_build_grid, sm_upscale_wells or sm_export_petrel.
 ---
 
 # The grid, and the logs in its cells
@@ -69,7 +69,7 @@ A `model_grid` is a geometry. No cell has a property.
 | Product | Files |
 |---|---|
 | `model_framework` | One IRAP grid for each boundary |
-| `model_grid` | `.grdecl` (exact) and `.egrid` (positions rounded to 32-bit), a `-properties.grdecl` with ZONE and SEGMENT, and a table of the zone names |
+| `model_grid` | `.grdecl` (exact) and `.egrid` and `.roff` (positions rounded to 32-bit), a `-properties.grdecl` with ZONE and SEGMENT, and a table of the zone names |
 | `property_model` | One GRDECL property for the exported grid |
 | `upscaled_wells` | Points with attributes |
 

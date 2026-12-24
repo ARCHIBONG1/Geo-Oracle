@@ -1,6 +1,6 @@
 ---
 name: structural-modelling
-description: How to build the structural model (fault planes, horizons per fault block). It also covers the validity tests V1 and V7, seeded realizations within pick uncertainty, and closures and spill points with fault-bounded cases. It covers the model's V1 and V7 carried into the closure, and the structural_model and trap_geometry products. It covers the framework of several horizons that share their faults. Load before sg_build_model, sg_build_framework or sg_closure_spill.
+description: How to build the structural model (fault planes, horizons per fault block). It also covers the validity tests V1 and V7, seeded realizations within pick uncertainty, and closures and spill points with fault-bounded cases. It covers the model's V1 and V7 carried into the closure, and the structural_model and trap_geometry products. It covers the framework of several horizons that share their faults. It covers the uncertainty of a framework. Load before sg_build_model, sg_build_framework, sg_framework_realizations or sg_closure_spill.
 ---
 
 # Structural modelling, closures and spill
@@ -29,10 +29,20 @@ Use it for two or more depth horizons cut by the same faults: for a static model
 - **`PICKS_OFF_THEIR_WALL`** names picks beside a fault that have the depth of the other wall, or a depth between the walls. A normal fault opens a gap where the horizon does not exist, so the tool leaves these picks out. Many such picks can also mean a wrong fault dip. Report them, and ask for a check.
 - The throw comes from the horizons, along the strike of each fault. A limitation names a fault whose throw changes between horizons. That can be growth on the fault, or a mis-tie of one horizon.
 - V1 tests the cutoffs and that no two neighbouring horizons cross. V7 tests the held-out picks of each horizon. Compare `holdout_rms_m` with `holdout_rms_alone_m`.
+- **Curved faults.** Where a `fault_set` gives a fault a `depth_profile` (its shape with depth, from sticks of a person), the framework follows that shape. A fault without one is a plane. The hanging wall moves by vertical shear with a constant heave (the Chevron construction). Other constructions give other shapes, so the limitation names this one. The picks correct the surface near them only.
 - Between the picks, the surface is a model result. Do not report it as an observation.
 - For a closure, give `sg_closure_spill` the horizon and the `structural_model` that this tool made from that same horizon.
 - Send static modelling the `structural_framework` and the `structural_model` of each horizon in it. Do not mix surfaces of two frameworks.
 - **A request that is too large is refused.** The message names the limit (faults, fault blocks or horizons) and the faults with the smallest throw. Merge the faults of one zone, or leave out the smallest with `fault_ids`, and report each fault that you leave out. Do not split one field into two frameworks to get below a limit.
+
+## `sg_framework_realizations`
+
+Use it when a volume or a decision needs the uncertainty of the surfaces and the faults. It fits the framework again many times, each time with other picks, depths and faults within their errors. The product `framework_realizations` goes to `static_modelling`.
+
+- **Give each error with its source in `basis`.** The pick uncertainty comes from the framework. Give the depth-conversion error (`depth_error_m` with `depth_error_range_m`) from the well misties or from the seismic specialist. Give `fault_position_error_m` and `fault_dip_error_deg` only when a product or a person states them. Never invent an error. An error that you leave out counts as zero, and the result says so.
+- Each realization is a full fit. 20 show the middle of the spread. The 10 % and 90 % values need more.
+- The number of faults and how they connect do not change. Another interpretation is another framework: see Alternatives.
+- If the tool says that the framework fitted again does not give the published surface, build the framework again first.
 
 ## Alternatives
 

@@ -1,6 +1,6 @@
 ---
 name: static-saturation-volumes
-description: How to fill a static model with water saturation, take its volumes, and state the status of the model. It covers the saturation-height function and who makes it, the contact, the closure, one call for each accumulation, net rock, bulk, pore and hydrocarbon pore volume, tests M6 and M7, the ledger, and what the spread of a volume does and does not show. Load before sm_saturation, sm_model_volumes or sm_consistency.
+description: How to fill a static model with water saturation, take its volumes, and state the status of the model. It covers the saturation-height function and who makes it, the contact, the closure, one call for each accumulation, net rock, bulk, pore and hydrocarbon pore volume, tests M6 and M7, the ledger, the uncertainty of the surfaces and faults, and what the spread of a volume does and does not show. Load before sm_saturation, sm_model_volumes, sm_structural_spread, sm_plausibility or sm_consistency.
 ---
 
 # Saturation, volumes and the status of the model
@@ -54,11 +54,39 @@ If M7 fails for the realizations, use more of them. If it fails for the cells, u
 
 When the task gives two sets of surfaces or faults, build each model on its own and give each its own `name`. Then run `sm_model_volumes` for one with the `model_volumes` product of the other as `alternative`. The contact, the zones and the rule for net rock must be the same in both. The result gives the difference of each volume, zone by zone, and the faults of each model. Report the difference with its unit and its per cent. Say which input causes it, as an interpretation.
 
+## 4b. The uncertainty of the surfaces and the faults
+
+`sm_structural_spread` takes your `model_volumes` and the `framework_realizations` product of `structural_geology`. It builds the grid again on each version of the surfaces and faults, ties it to the wells, and takes the volume again. Its product holds both spreads: with the base surfaces, and with the changed ones.
+
+- Run it on the volume of the base model. Then report its result with the base volume, not in place of it.
+- If the brief has no `framework_realizations`, ask `structural_geology` for one. Say which errors matter: the picks, the depth conversion, the place and the dip of the faults. Never give an error of your own.
+- The contact stays fixed. A volume that is filled to its spill point is refused, because the spill point moves with the surfaces. Ask `structural_geology` for the realizations of the closure.
+- A model that an earlier version of a tool made can be refused. Build the framework, the grid and the volume again.
+- The tool names the versions that fail M1. If there are many, the errors are too large for this framework. Report it to `structural_geology`.
+
 ## 5. M6 and the ledger
 
-No tool tests M6. Compare the facies and the trends of the model with the `depositional_model` yourself. Write what agrees and what does not as an interpretation. In the ledger, M6 stays `not tested`.
+`sm_plausibility` measures the model against statements about the rock. You read the products and decide what each one states. The tool measures, and gives `met`, `contradicted` or `not shown` for each statement.
 
-Run `sm_consistency` last, with every product of the model. It joins the tests and gives the `status`:
+- Take each statement from a product of another specialist: `depositional_model`, `facies_log`, `isopach_trends`, `body_set`. Give its reference as `basis`, and its own words as `statement`.
+- Write the statements before you look at the model. A statement chosen because the model shows it tests nothing.
+- Do not use a number that you gave to the simulation, such as a proportion or a body size. The model meets it by construction. The best statements come from a product that the model did not use.
+- Take a number only as the product gives it. If the product says "sand decreases to the north" with no number, use `increases` with the opposite direction.
+
+| `expected` | Give |
+|---|---|
+| `absent` | `facies` |
+| `proportion` | `facies`, `low` and `high` as parts of 1 |
+| `increases` | `towards` (up, down or an azimuth). Also `facies` for a facies model |
+| `extent` | `facies`, `towards`, `low` and `high` in metres |
+| `not_beside` | `facies` and `beside` |
+| `thickens` | `towards`, an azimuth |
+
+- `not shown` is not a failure: the realizations do not agree. Then M6 is `not tested`.
+- If the model contradicts a statement, find the reason before you change anything. The model can be wrong, or the statement can be about another area or zone. Report both references. Never remove the statement to pass the test.
+- If no product states anything that can be measured, M6 stays `not tested`. Say so.
+
+Run `sm_consistency` last, with every product of the model, also the `model_plausibility`. It joins the tests and gives the `status`:
 
 | Status | Rule |
 |---|---|
@@ -77,8 +105,8 @@ Run `sm_consistency` last, with every product of the model. It joins the tests a
 - The volume by its name: bulk volume, pore volume, or hydrocarbon pore volume in the reservoir. Never "reserves", "resources" or "oil in place".
 - The contact with its basis, the closure, the rule for net rock, and the number of realizations.
 - The percentiles in words: "10 % of the realizations are below". Two conventions exist for P10 and P90.
-- **What the spread is not.** It is the spread of the simulated properties. The framework, the contact, the variogram and the distribution are held fixed. The full uncertainty is larger. Say so each time.
-- The result of M7, also when it is `not tested`.
+- **What the spread is not.** From `sm_model_volumes`, it is the spread of the simulated properties: the framework is held fixed. From `sm_structural_spread`, it also holds the surfaces and the faults. In both, the contact, the variogram and the distribution are held fixed, and the full uncertainty is larger. Say so each time.
+- The results of M6 and M7, also when they are `not tested`.
 - Each limitation that the tool gives and that touches the volume.
 
 A task for CO2 or hydrogen storage needs the pore volume. The saturation-height function here is that of a hydrocarbon in water. Do not use it for another fluid.

@@ -1,6 +1,6 @@
 ---
 name: static-core
-description: The static modelling specialist's working rules. They cover what the agent can do now (check the inputs of a 3D static model, build its zone framework and grid, upscale the wells, fill the cells with facies, properties and water saturation, and take the volumes in the reservoir) and what it cannot do (channel or lobe shapes, quantities at the surface), compute in tools and reason in the model, the modelling stages and who makes each input, the validity ledger M1-M7, conflicts between products, the dependency ceiling, missing_data and the analysis modes. Load at the start of every static modelling task.
+description: The static modelling specialist's working rules. They cover what the agent can do now (check the inputs of a 3D static model, build its zone framework and grid, upscale the wells, fill the cells with facies, properties and water saturation, and take the volumes in the reservoir) and what it cannot do (find the shape of a body, quantities at the surface), compute in tools and reason in the model, the modelling stages and who makes each input, the validity ledger M1-M7, conflicts between products, the dependency ceiling, missing_data and the analysis modes. Load at the start of every static modelling task.
 ---
 
 # Static modelling core
@@ -15,6 +15,7 @@ description: The static modelling specialist's working rules. They cover what th
 | Build the model | The framework, then the grid, then the logs in its cells. Load `static-framework` and `static-grid-upscaling` | A grid on a framework that failed M1 or M2 |
 | Give a property between the wells | The variogram, then the kriged estimate. Load `static-geostatistics` | A range that no well and no product gives |
 | Give facies between the wells, or the spread of a property | Realizations. Load `static-facies-property` | One realization given as the answer |
+| Show one place in the model | `sm_render`. Load `static-visualisation` | A picture from a script of your own |
 | Give the saturation or a volume of the model | `sm_saturation`, `sm_model_volumes`. Load `static-saturation-volumes` | A number from your own arithmetic |
 | Give oil, gas, hydrogen or CO2 in place | The `model_volumes`, then ask for `prospect_target` | A formation volume factor or a recovery applied by you |
 | Do the faults of the model seal? | A model of VSH, then `sm_fault_walls`. Then ask for `structural_geology` (`sg_fault_attributes`) | A gouge ratio or a seal from you |
@@ -32,7 +33,7 @@ A static model is built in this order. Each stage rests on the one before it.
 |---|---|---|
 | Framework | A depth surface to hold the zones; the thickness of each zone at the wells. Useful: `structural_framework`, `zero_edges`, `fault_network`, `zonation`, `correlated_tops`, `isopach_trends` | `structural_geology` (`structural_model`); `stratigraphy` (`isochore_set`) |
 | Grid | The framework | this agent (`sm_build_grid`) |
-| Facies | `facies_log` and `facies_scheme`. Useful: `depositional_model`, `body_set` | `sedimentology`; `seismic_interpretation` for `body_set`; this agent (`sm_simulate_facies`) |
+| Facies | `facies_log` and `facies_scheme`. Useful: `depositional_model`, `body_set` | `sedimentology`; `seismic_interpretation` for `body_set`; this agent (`sm_simulate_facies`, `sm_simulate_bodies`, `sm_facies_probability`, `sm_bodies_to_cells`) |
 | Properties | `correlation_logs` with property curves, and `well_header`. Useful: `zone_summary`, and `depositional_model` for the range between wells | `wells_petrophysics`; this agent (`sm_property_model`, `sm_simulate`) |
 | Saturation | `saturation_height`, and `fluid_contacts`. Useful: `trap_geometry` | `wells_petrophysics`; `structural_geology` for `trap_geometry`; this agent (`sm_saturation`) |
 | Volumes | Porosity in the cells. Useful: `saturation_model`, `facies_realizations`, `trap_geometry`, `fluid_contacts` | this agent (`sm_model_volumes`) |
@@ -54,10 +55,10 @@ The volumes do not need the saturation: without it, they stop at the pore volume
 | M3 distribution reproduction | The realizations have the distribution of the well data |
 | M4 variogram reproduction | The realizations have the spatial continuity of the variogram model |
 | M5 cross-validation | A well left out is estimated without bias |
-| M6 geological plausibility | Facies and trends agree with the depositional model and the thickness trends |
+| M6 geological plausibility | Facies, trends and thickness agree with what the products of other specialists state |
 | M7 volume stability | The volumes do not depend on the number of realizations or the cell size |
 
-`sm_build_framework` tests M1 and M2 on the surfaces. `sm_build_grid` tests M1 on the cells. `sm_upscale_wells` tests M2 on the cells. `sm_property_model` tests M5. `sm_simulate` and `sm_simulate_facies` test M3 and M4. `sm_model_volumes` tests M7. Copy the results from `validity`. No tool tests M6: report it as `not tested`. A check of the inputs is not one of these tests.
+`sm_build_framework` tests M1 and M2 on the surfaces. `sm_build_grid` tests M1 on the cells. `sm_upscale_wells` tests M2 on the cells. `sm_property_model` and `sm_facies_probability` test M5. `sm_simulate`, `sm_simulate_facies` and `sm_simulate_bodies` test M3 and M4. `sm_plausibility` tests M6. `sm_model_volumes` tests M7. Copy the results from `validity`. A check of the inputs is not one of these tests.
 
 A model that passes M1 and M2 is consistent and agrees with its wells. M5 says how well the property of an unseen well is estimated. None of them makes the model right between the wells. `sm_consistency` joins the tests of all products of the model, and gives the status that they allow. It is `supported` only when M1, M2 and one of M3 to M5 passed and no test failed.
 
@@ -73,7 +74,7 @@ A claim cannot be stronger than the weakest claim or product under it. Say which
 
 `missing_data` format: `<specialist>: <item> — <form> — <why>`, for example `structural_geology: depth surface at the base of the zone — structural_model — the zone has no lower boundary`. Use the gateway's specialist names, never agent folder names.
 
-Your products are `model_framework`, `model_grid`, `upscaled_wells`, `variogram_set`, `property_model`, `facies_realizations`, `property_realizations`, `saturation_model` and `model_volumes`. Cite each by its reference. The input check publishes no product: give its provenance id.
+Your products are `model_framework`, `model_grid`, `upscaled_wells`, `variogram_set`, `cell_attribute`, `cell_bodies`, `property_model`, `facies_probability`, `facies_realizations`, `property_realizations`, `saturation_model`, `model_plausibility`, `fault_walls` and `model_volumes`. Cite each by its reference. The input check publishes no product: give its provenance id.
 
 ## Analysis modes
 

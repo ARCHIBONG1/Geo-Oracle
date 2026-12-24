@@ -1,6 +1,6 @@
 ---
 name: static-geostatistics
-description: How to estimate a property such as porosity or permeability in every cell of a static model from the wells. It covers the statistics of the well data, declustering, trends, when a variogram can be fitted and when a prior range is needed, the direction of the longer range, the choice of kriging, test M5 (each well estimated without its own data), what a kriged model cannot show, and permeability as a logarithm. Load before sm_data_analysis, sm_variogram or sm_property_model.
+description: How to estimate a property such as porosity or permeability in every cell of a static model from the wells. It covers the statistics of the well data, declustering, trends, when a variogram can be fitted and when a prior range is needed, the direction of the longer range, the choice of kriging, test M5 (each well estimated without its own data), what a kriged model cannot show, permeability as a logarithm, and a property that follows a seismic attribute or another property. Load before sm_data_analysis, sm_attribute_to_cells, sm_variogram or sm_property_model.
 ---
 
 # A property between the wells
@@ -72,7 +72,26 @@ Expect a fit along the layers with about 20 wells or more in a zone. With fewer 
 
 **Saturation.** The tool refuses it. Saturation follows the height above the contact: use `sm_saturation` (skill `static-saturation-volumes`).
 
-## 4. What to report
+## 4. A property that follows a second one
+
+A second property that is known in every cell can guide the first one between the wells. There are two kinds:
+- a seismic attribute. `seismic_interpretation` publishes it as `attribute_volume`, in depth. Put it in the cells with `sm_attribute_to_cells`;
+- another property that you simulated, such as porosity for permeability. Give its `property_realizations`. Each realization then follows its own porosity.
+
+Call `sm_variogram` with `for_simulation` and `secondary`, then `sm_simulate`. The kriging tool does not take a secondary.
+
+- **There must be a reason.** The `meaning` of the attribute says which property it can show, and with which sign. If the correlation at the wells has the other sign, do not use it: report the conflict to `seismic_interpretation`.
+- **The tool tests the correlation.** Cells of one well are alike, so many cells can be few independent data. The tool counts the independent data, and refuses a correlation that chance can explain. It needs 5 wells. The level of 5 % is a design value.
+- **Do not search.** If you try many attributes, one of them fits by chance. Test the one that has a reason. Report each attribute that you tried.
+- **Few wells.** You can give `secondary_correlation` with `correlation_basis`, from a rock-physics study or a product. It is an assumption. Never give one from your own knowledge.
+- **The prior range** is now that of the part that the secondary does not explain. That part usually has a shorter range than the property.
+- **The mean of the zone stays that of the wells.** If the result says that the wells lie where the secondary is not typical, the mean of the model can be wrong. Report the direction.
+- **Thin layers.** The seismic does not resolve layers below its resolution. Then the attribute gives a trend over several layers, and not the detail.
+- Always run the same model without the secondary. Report both. If the volume changes much, say that it rests on the attribute.
+
+**Facies, and a property in each facies.** With curve `facies`, `secondary` takes a `cell_attribute`: the proportions then follow it from cell to cell. With `by_facies`, the property follows the secondary in each facies on its own. A facies whose wells show no relation is modelled without it, and the result names it. `secondary_correlation` cannot serve each facies on its own.
+
+## 5. What to report
 
 - A claim on a property model takes the `status` of its product, and never a higher one. Name M5 and the source of each range in it.
 - Give the figure of the variogram and the figure of the model.

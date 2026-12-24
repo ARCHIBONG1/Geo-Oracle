@@ -41,7 +41,7 @@ If a static model with Vsh exists, use `sg_fault_attributes`: the beds and the t
 - **`deepest_contact_held_m`**, for each pair of zones: the deepest contact that the gouge holds, and its weakest point. The cap rock and the spill point can hold less. Compare it with the closure from `sg_closure_spill`.
 - `reservoirs_meet_without_sgr_m2` is the area where reservoir lies against reservoir and no ratio exists, for example at the end of a fault with almost no throw. These places can leak, and `deepest_contact_held_m` does not count them. Name them with every column that you report.
 - `without_sgr` is the part of the surface with no ratio: a bed without Vsh slipped past it, or the throw is below 0.5 m.
-- A `stability` product adds the slip tendency, as one value for each fault.
+- A `stability` product adds the slip tendency, as one value for each fault. For a value at each point, give `tensors`: the files of `sg_stress_tensor` above and below the faults. The stress lies on a straight line between those depths, which is an assumption. Give one or the other.
 - The flag `FAULT_WINDOW` names the pairs of zones where the gouge is not taken to seal.
 
 ## Pitfalls

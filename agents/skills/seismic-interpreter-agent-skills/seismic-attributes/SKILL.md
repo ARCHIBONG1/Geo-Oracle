@@ -1,6 +1,6 @@
 ---
 name: seismic-attributes
-description: Choosing, parameterising, running and reading seismic attributes with the six attribute tools (complex trace, edge detection, dip/azimuth, frequency, noise reduction, signal processing). Covers the question-to-attribute decision matrix, parameter rules, chaining and pitfalls. Load before any seismic_*_attribute call.
+description: Choosing, parameterising, running and reading seismic attributes with the six attribute tools (complex trace, edge detection, dip/azimuth, frequency, noise reduction, signal processing). Covers the question-to-attribute decision matrix, parameter rules, chaining and pitfalls. It also covers an attribute volume for a static model. Load before any seismic_*_attribute call.
 ---
 
 # Seismic attributes
@@ -131,5 +131,16 @@ Axis-aligned attributes read dipping but continuous reflectors as discontinuous,
   - `max_shift` (samples) bounds the steering. The tool clips a dip estimate beyond it.
 
 Both are computed from the same seismic as everything else. Steering removes a false discontinuity. It does not add evidence.
+
+## An attribute for a static model
+
+`seismic_publish_attribute` publishes one attribute volume as `attribute_volume`. `static_modelling` averages it over the cells of a grid, tests it against the wells, and can let a property follow it.
+
+1. Compute the attribute on the time volume. Then convert the attribute volume to depth with `seismic_time_to_depth`. The tool refuses a volume in time, and a volume with no map coordinates.
+2. Give `z_range` around the target, with some 100 m above and below. This keeps the file small.
+3. In `meaning`, say which property the attribute can show here, with which sign, and why. Name the evidence: a well tie, a crossplot or a rock-physics result. If there is none, say that.
+4. Give `resolution_m` from `seismic_resolution_limits`.
+
+Publish the one attribute that has a reason. Do not send many attributes for a trial: one of them fits a few wells by chance.
 
 <!-- end of skill: seismic-attributes -->
