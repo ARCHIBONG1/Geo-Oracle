@@ -9,11 +9,14 @@ description: How to fill a static model with water saturation, take its volumes,
 
 | Inputs | Volumes | Tool |
 |---|---|---|
+| A grid alone | The bulk rock volume, by zone and fault segment: give `grid` and no `porosity` | `sm_model_volumes` |
 | A grid with porosity in its cells | Bulk, net and pore volume, by zone and fault segment | `sm_model_volumes` |
 | Also a contact, and a closure if there is one | The same, above the contact and inside the closure | `sm_model_volumes` |
 | Also permeability in the cells and a `saturation_height` product | Water saturation of each cell, then the hydrocarbon pore volume | `sm_saturation`, then `sm_model_volumes` |
 
 All volumes are in the reservoir. The quantity at the surface needs a formation volume factor, and `prospect_target` computes it from your `model_volumes`. Never multiply or divide a volume yourself.
+
+When the task asks only for the rock volume, give `grid`. Every zone then counts, also one that has no porosity. Do not make a property for it.
 
 If there is no `saturation_height`, give the pore volume and stop there. Ask `wells_petrophysics` for the function: it needs capillary-pressure data, and `petro_saturation_height` publishes it with method `leverett_j`. Do not put a saturation from the logs of the wells in all cells.
 
@@ -46,6 +49,10 @@ M7 asks if the volume is stable. It has two parts:
 For the second part, build a second grid of the same framework with at least 2 times fewer (or more) cells. Fill it in the same way, run `sm_model_volumes` on it, and give that product as `compare_with`. Without it, M7 is `not tested`. The two limits are design rules of this system, not published ones.
 
 If M7 fails for the realizations, use more of them. If it fails for the cells, use finer cells. If you cannot, report the volume as not stable.
+
+## 4a. Two models of one field
+
+When the task gives two sets of surfaces or faults, build each model on its own and give each its own `name`. Then run `sm_model_volumes` for one with the `model_volumes` product of the other as `alternative`. The contact, the zones and the rule for net rock must be the same in both. The result gives the difference of each volume, zone by zone, and the faults of each model. Report the difference with its unit and its per cent. Say which input causes it, as an interpretation.
 
 ## 5. M6 and the ledger
 

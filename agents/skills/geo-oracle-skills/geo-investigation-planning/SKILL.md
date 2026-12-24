@@ -157,11 +157,11 @@ If the ledger is current, a turn cut at either ceiling loses nothing, because th
 2. **Estimate before you start.** A specialist call costs three to five minutes and two to four iterations (start, poll, collect, review). A wave of three parallel calls costs about the same time as one call, but three times the iterations. A skill read or a ledger update is one iteration. If the estimate exceeds either limit, plan the turn as the first part of the investigation, and say so to the user.
 3. **Before every specialist call and every poll**, compute the remaining turn time from `get_current_datetime` and the start time in the ledger: `remaining = limit - elapsed`. Then:
    - `wait_seconds = min(cap, remaining - 120)`: a call may never run past the turn's end. If the wait would be under 60 s, it is not worth making: checkpoint instead.
-   - Keep launching work until about ten minutes of the turn remain, or about 90 % of the iterations are spent. If you stop earlier, you waste the turn. A 24-hour turn abandoned at forty minutes leaves most of the turn unused, and hands the person a resumption they did not ask for.
+   - Keep launching work until about ten minutes of the turn remain, or about 90 % of the iterations are spent. Do not stop earlier while there is useful work.
    - If the turn limit cuts a specialist call, the call returns a timeout error and the turn ends there. The job itself is unharmed and the next turn collects it, but the checkpoint was never written. The arithmetic above prevents that.
 4. **Checkpoint before the cut:** update the ledger (running job ids, open questions, next steps). Then end the turn with a short summary drawn from the ledger, and the sentence "Continue, and I resume from the ledger." The next turn first reads the ledger and collects any jobs still running.
-5. **Never start a specialist call you cannot collect.** A job started ten minutes before the cut will finish after it. Start it with `wait_seconds: 0` and record its job id, so the next turn collects it. Or leave it for the next turn. Specialist runs on several wells take 10 to 20 minutes, and waves run in parallel. So a 24-hour turn holds many runs across several waves: most investigations fit in one turn.
-6. **A running job is not a reason to end a turn.** While the clock allows, poll it with a real wait, and carry on. If you hand back because something is in flight, you waste the rest of the turn. You also give the person a checkpoint they did not ask for.
+5. **Never start a specialist call you cannot collect.** A job started ten minutes before the cut will finish after it. Start it with `wait_seconds: 0` and record its job id, so the next turn collects it. Or leave it for the next turn. Most investigations fit in one 24-hour turn.
+6. **A running job is not a reason to end a turn.** While the clock allows, poll it with a real wait, and carry on.
 
 **The checkpoint is where a person joins.** With a human on the loop, the checkpoint summary is the point at which Geo Oracle asks them whether to continue, change direction or stop (`geo-human-on-the-loop`). `ask_user_question` exists for that moment and for material ambiguities in the objective, not for routine progress. Specialists never ask: their "ask user" capability is off, and a question from one stalls its job.
 
@@ -178,6 +178,7 @@ If the ledger is current, a turn cut at either ceiling loses nothing, because th
   - and does not repeat an earlier attempt's reason.
 
   If nothing different is available, record the result as not delivered, or ask the person.
+- **Rerun only when something has changed.** Before you send a task or a check again, name the new input, method or question, and how its result could change the answer to the objective. If you cannot, do not send it: the same data cannot supply what they do not hold. Write the open point as a limitation, with what would settle it, and finish.
 - **Repeated failure.** Record the analysis as not executed and continue with what can be done.
 - **Replaced results.** Give every task the `upstream_task_ids` it builds on. Only a `reanalysis` or your declaration replaces a result: `record.superseded: [{task_id, by}]` for a whole task, `record.corrections: [{old, new, why}]` for one claim or product. The gateway lists the results built on the old one. At the next checkpoint, give each a line in `record.reviewed`: `rerun` (planned in the next wave) or `kept`, with the reason. Reruns use `analysis_mode: reanalysis`, which may spend the reserve.
 

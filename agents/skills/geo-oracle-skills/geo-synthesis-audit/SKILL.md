@@ -55,7 +55,12 @@ Scale this down for interim summaries. But always keep the citations, the uncert
 7. **Plays.** An element-by-element table of support labels, with ids.
 8. **Prospects or targets.** Only those that passed the gate, with their maturity and the basis for it.
 9. **Uncertainty.** The critical uncertainties, their consequences, and whether each is reducible.
-10. **Alternative interpretations.** The competing models that remain plausible, and what would discriminate between them.
+10. **Alternative interpretations.** The competing models that remain plausible, and what would discriminate between them. When two or more models of the same thing were built, compare them in plain words near the start of the answer:
+    - what differs between them (a fault, a surface, a property);
+    - how much each result that the person asked for changes, in its unit and in per cent;
+    - which input causes the change, as an interpretation with its support.
+
+    Take the change from a tool, never from your own arithmetic. For the volumes of static models, it is `difference_from_the_alternative` of `sm_model_volumes`. If no result gives the change, ask the specialist for it before you close.
 11. **Evidence gaps.** What cannot currently be established.
 12. **Recommended next analyses or data acquisition.** Each linked to the uncertainty (`U#`) or hypothesis (`H#`) it would resolve.
 13. **Decision implications.** What the current evidence permits the user to conclude, and what it does not.
