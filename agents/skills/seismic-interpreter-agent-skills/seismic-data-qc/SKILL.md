@@ -55,7 +55,7 @@ Ingest refuses duplicate inline/crossline pairs, which mean prestack data or wro
 4. `seismic_describe_volume` gives the ranges, content id and lineage. Quote the inline, crossline and z ranges before you choose sections.
 5. `seismic_extract_window` crops by inline, crossline and z, and keeps the exact geometry. If the volume is much larger than the target area, use it before attribute work.
 6. `seismic_convert_coordinates` converts between inline/crossline and X/Y. Use it whenever the task gives well or prospect locations in X/Y.
-7. `seismic_register_table` validates and stores supplied tables: time_depth (twt_ms, depth_m), well_tops (well, top, twt_ms) and horizon_picks (inline, crossline, z). It reads comma, tab or semicolon tables, and it finds a header below a metadata block or on a `#` line. It lists the lines above the header in `result.comment_lines`: read them for the datum and the units. It rejects malformed or non-monotonic tables. Report a rejection in `missing_data` or `contradictions`. Never repair the table yourself.
+7. `seismic_register_table` validates and stores supplied tables: time_depth (twt_ms, depth_m; or tvdss_m with `srd_elevation_m_above_msl`, which the tool converts), well_tops (well, top, twt_ms) and horizon_picks (inline, crossline, z). It reads comma, tab or semicolon tables, and it finds a header below a metadata block or on a `#` line. It lists the lines above the header in `result.comment_lines`: read them for the datum and the units. It rejects malformed or non-monotonic tables. Report a rejection in `missing_data` or `contradictions`. Never repair the table yourself.
 
 ## Quality checks with seismic_qc
 
@@ -66,7 +66,7 @@ Run it over the **interval of interest** (`z_range`), not the whole trace, becau
 | amplitude | percentiles, max_abs, dead_trace_fraction, rms_bottom_to_top_ratio | Sets the scale for "bright". |
 | spectrum | peak and centroid frequency, band_minus20db_hz | The peak for `seismic_resolution_limits` (`peak_frequency_hz`) and the -20 dB band as its `band_hz`; usable band limits for frequency attributes. |
 | snr | snr_median, p10, p90 | Below about 2, continuity and attribute detail are unreliable. |
-| phase | apparent_phase_deg_mod180, confidence, window_notes | Near 0° means peaks sit on interfaces; near ±90° means they don't. Phase is known only modulo 180°. A window under about 500 ms or fewer than 50 traces is noted (Levy & Oldenburg 1987): widen the window around the zone of interest. |
+| phase | apparent_phase_deg_mod180, confidence, window_notes | Near 0° means peaks sit on interfaces; near ±90° means they don't. Phase is known only modulo 180°. At low confidence the tool gives no value: that is no conflict with a tie or a stated phase, and a tie outranks any estimate. A window under about 500 ms or fewer than 50 traces is noted (Levy & Oldenburg 1987): widen the window around the zone of interest. |
 
 What each flag means for you:
 - **CLIPPING**: the highest amplitudes are unreliable. Make no amplitude-strength claims for the brightest events.
@@ -80,7 +80,7 @@ What each flag means for you:
 
 ## Resolution limits
 
-Call `seismic_resolution_limits` with the spectrum's peak frequency of the target interval as `peak_frequency_hz`, and with an interval velocity when a product gives it.
+Call `seismic_resolution_limits` with the spectrum's peak frequency of the target interval as `peak_frequency_hz`, and with an interval velocity when a product gives it. If a time-depth table exists, give it as `time_depth`: the tool reads the velocities at the target from it, and refuses a velocity that disagrees strongly. If the bed itself was measured (a sonic log), say so in `interval_velocity_source`.
 - The tuning thickness takes the **predominant** frequency, the reciprocal of the wavelet's breadth (Kallweit & Wood 1982). For a Ricker wavelet, it is 1.283 times the peak. The tool converts the peak, and says so in `frequency`.
 - Give `dominant_frequency_hz` instead only when you have the predominant frequency itself, such as one over the breadth of an extracted wavelet.
 - Pass the spectrum's `band_minus20db_hz` as `band_hz`. If the band spans two octaves or more, the result adds Kallweit & Wood's broadband tuning, 1/(1.4 fu), as a cross-check (`broadband`).

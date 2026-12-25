@@ -46,7 +46,9 @@ Only you can confirm what a file contains. Be exact: give paths as listed, and i
 - **Pages**: `first_page`/`last_page` select pages, and `max_chars` caps a call; continue from `next_page`.
 - **Page numbers**: PDF pages are real pages. Word, text, Markdown and HTML have no pages. For them, the tool uses fixed-length pages. Cite them as "page n of the tool's paging".
 - **Metadata** (title, author) comes with the first read.
-- **Empty text** means a scanned document without a text layer. Say so: OCR is not available.
+- **Scanned pages**: the tool reads a page that is only a picture by machine (OCR) and marks it `read_from_scan`. This is slow: read only the pages you need, and continue from `next_page`. A digit can be wrong, a comma can read as a point (1,000 as 1.000), and two numbers can run together. Check each number against a second one in the document, for example the same depth in feet and in metres. State that the value came from a scan. `uncertain` lists pieces that the reader was not sure of.
+- **Empty text** with the note that OCR is not installed: say that the document is a scan that the tools could not read. Never supply its content.
+- **A search** does not see scanned pages that no one has read. `skipped` names those documents.
 
 ## Searching: `lit_search_documents`
 

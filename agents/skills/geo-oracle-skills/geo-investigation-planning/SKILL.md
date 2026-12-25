@@ -155,7 +155,7 @@ If the ledger is current, a turn cut at either ceiling loses nothing, because th
 
 1. **At the start of every turn**, call `get_current_datetime`. Write the start time and an iteration count of 0 into the ledger's header.
 2. **Estimate before you start.** A specialist call costs three to five minutes and two to four iterations (start, poll, collect, review). A wave of three parallel calls costs about the same time as one call, but three times the iterations. A skill read or a ledger update is one iteration. If the estimate exceeds either limit, plan the turn as the first part of the investigation, and say so to the user.
-3. **Before every specialist call and every poll**, compute the remaining turn time from `get_current_datetime` and the start time in the ledger: `remaining = limit - elapsed`. Then:
+3. **Before every specialist call and every poll**, compute the remaining turn time: `remaining = limit - elapsed`. The time is `now_utc` in the last job reply: do not call the clock for it. Then:
    - `wait_seconds = min(cap, remaining - 120)`: a call may never run past the turn's end. If the wait would be under 60 s, it is not worth making: checkpoint instead.
    - Keep launching work until about ten minutes of the turn remain, or about 90 % of the iterations are spent. Do not stop earlier while there is useful work.
    - If the turn limit cuts a specialist call, the call returns a timeout error and the turn ends there. The job itself is unharmed and the next turn collects it, but the checkpoint was never written. The arithmetic above prevents that.
