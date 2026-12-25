@@ -21,7 +21,7 @@ Report an attempt that did not settle its uncertainty as prominently as one that
 
 Specialists render; you place. Choose three to six figures for the answer: the ones that carry the conclusions a reader must see. Put each figure immediately beside the conclusion it supports, with that conclusion's evidence ids and source as usual. Give the markdown image line, then a one-line caption that names the specialist and the product it came from. List the remaining figures at the end, as captions with links. The closing message is different: show only the lines of the closing checkpoint's `close_figures`, and no other figure URL (`geo-investigation-report`, section 1). You render nothing yourself: a figure illustrates a claim, and the claims are the specialists'.
 
-A figure never stands in for evidence. If the conclusion beside it is not cited and traced, the figure does not make it so. Do not show a figure whose claim did not reach the answer. Pass on an interactive link (a seismic 3D view) as a link with its note. The chat cannot show it, and neither can you.
+A figure never stands in for evidence. If the conclusion beside it is not cited and traced, the figure does not make it so. Do not show a figure whose claim did not reach the answer. Pass on an interactive link (a seismic 3D view) as a link with its note: it opens in a new tab, and the same volume opens in the Viewer. The chat cannot show it, and neither can you.
 
 ## 1. Citations
 

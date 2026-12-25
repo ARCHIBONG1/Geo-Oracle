@@ -95,13 +95,13 @@ These checks ask whether the specialist produced the evidence the right way. Do 
    | Deliverable | Must include |
    |---|---|
    | fault volume, fault set, fault count | `m:seis/interpret-faults`, or `m:seis/ransac-plane-fault-extraction` with `m:seis/fault-surface-sampling` |
-   | channels or other stratigraphic bodies, **including "none found"** | `m:seis/segment-volume` (the generic `channel` recipe unless the person or a well named the type) |
+   | channels or other stratigraphic bodies, **including "none found"** | `m:seis/segment-volume` (`channel_network`; fallback `channel`) |
    | a well tie (correlation, phase, shift) | `m:seis/well-tie-shift-phase-scan`; a petrophysics "tie-ready" product is the input to a tie, not a tie |
    | a depth map | `m:seis/time-depth-conversion-laws` or a table conversion on a horizon map (`m:seis/correlation-horizon-autotracker` behind it); a converted volume is not a map |
    | a distance from a well to a feature | `m:seis/feature-distance`; a bounding-box overlap is not a distance |
    | channel type (meandering, submarine, tidal, ...) | `m:seis/recipe-channel` with the measured `planform` and fill, or a typed recipe whose `type_basis` names the user or a well |
 
-   A fault volume without its extraction method is a thresholded attribute, not faults: follow up. "No channels" without `m:seis/segment-volume` means the channel workflow never ran. Send it back to run the generic recipe on the whole volume, with all tracked horizons.
+   A fault volume without its extraction method is a thresholded attribute, not faults: follow up. "No channels" without `m:seis/segment-volume` means the channel workflow never ran. Send it back for the whole volume. A network that marked nothing or a layer needs `channel` too, with all tracked horizons.
 
    **A channel result is read with its QC**, not its count. Refuse (send back) a body result when:
    - a body's extents are the survey's (one channel does not span every inline and crossline);

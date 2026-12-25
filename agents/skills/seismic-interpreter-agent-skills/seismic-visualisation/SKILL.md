@@ -90,7 +90,7 @@ For structure maps (z down), the minimum is the shallowest point. Describe maps 
 
 ## Showing figures to the user
 
-Every figure in `result.figures` carries `markdown`, a ready image line such as `![caption](http://<host>:<port>/files/seismic-figures/….png)`. TrueForge's chat displays it inline. Open your final message with the `markdown` line of every figure you publish, and a one-line caption for each. Then give the findings JSON in a ```json block (see the output contract). A user request adds figures to these. It is never the condition for them. Never send the user to a link to view a static figure, and never put figures in a `sandbox_artifacts` block.
+Every figure in `result.figures` carries `markdown`, a ready image line such as `![caption](http://<host>:<port>/files/seismic-figures/….png)`. The chat displays it inline. Open your final message with the `markdown` line of every figure you publish, and a one-line caption for each. Then give the findings JSON in a ```json block (see the output contract). A user request adds figures to these. It is never the condition for them. Never send the user to a link to view a static figure, and never put figures in a `sandbox_artifacts` block.
 
 ## 3D views with CIGVIS (`seismic_render_3d`)
 
@@ -120,7 +120,7 @@ The tool draws faults black and bodies yellow, so both stand out on the Petrel-c
 - Leave `zoom` unset. The tool frames the scene automatically on any display: it zooms out if the scene would be clipped, and in if it is small, then it crops. Set `zoom` only to look closer at a detail (for example 2 for twice as close).
 - State the camera and slices in the caption.
 
-**How to present a 3D view**: show the static image inline (its `markdown` line). Then give `interactive_url` with the tool's `interactive_note`. For example: "TrueForge's chat can show images but not interactive 3D, so the static view is shown here; to rotate, zoom and pan the same scene, open the interactive link in a browser tab: <interactive_url>". The interactive page is the same CIGVIS scene, decimated when large.
+**How to present a 3D view**: show the static image inline (its `markdown` line). Then give `interactive_url` with the tool's `interactive_note`. For example: "The picture is a still view. To rotate, zoom and pan the same scene, open the interactive link in a new tab, or open the same volume in the web app's Viewer with Open 3D view: <interactive_url>". The interactive page is the same CIGVIS scene, decimated when large.
 
 - Time slices cut across dipping strata. Label any time-slice pattern as mixed-level unless the strata are flat.
 - In findings, never describe what a figure "shows". Describe the measurements behind it. Only the caption says what the figure shows, and from which product.

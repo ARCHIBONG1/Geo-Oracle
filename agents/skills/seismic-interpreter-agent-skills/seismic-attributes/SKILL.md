@@ -1,6 +1,6 @@
 ---
 name: seismic-attributes
-description: Choosing, parameterising, running and reading seismic attributes with the six attribute tools (complex trace, edge detection, dip/azimuth, frequency, noise reduction, signal processing). Covers the question-to-attribute decision matrix, parameter rules, chaining and pitfalls. It also covers an attribute volume for a static model. Load before any seismic_*_attribute call.
+description: Choosing, parameterising, running and reading seismic attributes with the six attribute tools (complex trace, edge detection, dip/azimuth, frequency, noise reduction, signal processing). Covers the question-to-attribute decision matrix, parameter rules, chaining and pitfalls. It also covers the trained networks for karst and channels, and an attribute volume for a static model. Load before any seismic_*_attribute call.
 ---
 
 # Seismic attributes
@@ -131,6 +131,20 @@ Axis-aligned attributes read dipping but continuous reflectors as discontinuous,
   - `max_shift` (samples) bounds the steering. The tool clips a dip estimate beyond it.
 
 Both are computed from the same seismic as everything else. Steering removes a false discontinuity. It does not add evidence.
+
+## Trained networks for karst and channels
+
+`seismic_feature_probability` runs a trained 3D network on the amplitudes, and gives the probability of `karst` or of channels per voxel. It is the default for channels and for karst, as the network is for faults. The attribute recipes `channel` and `paleokarst` are the fallback: run them when the verdict says so, when the network cannot run, or when the person asks for an attribute result.
+
+1. Give the seismic amplitudes and a `z_range` around the target. The job is slow, and its time grows with the window.
+2. Choose the network before you see a result. For channels, use `channel_meandering`. Use `channel_submarine` only when the user, a well or an earlier interpretation establishes a deep-water setting. `channel_tributary` marks nearly the same bodies as `channel_meandering`. Do not run all of them and choose by the result.
+3. Read the warnings. If the network marked more than a third of the window, do not report its bodies: run the attribute recipe. If the wavelet is outside the range of the training data (`wavelet_period_samples`), the network can mark a whole layer or miss the channels.
+4. Run `seismic_segment_volume` with recipe `karst_network` or `channel_network`, and `inputs: {probability: <the volume>}`.
+5. Follow `result.verdict`, and look at each body on a section. When the verdict sends you to the attribute recipe, compare the two (`seismic_compare_extractions`), deliver one set of bodies, and say why.
+
+Read `result.map_cover`. If `outline_resolved` is false, the bodies cover more than half of the map: they are a layer, not a mapped channel or karst. Report "level found, outline not resolved" and the `level`. Give no outline, size, shape or well contact. `seismic_publish_bodies` refuses these bodies. If a body covers more than a quarter of the map (`broad_bodies`), the result is doubtful: it can be a wide valley or part of a layer. The attribute recipes give the same check for one body.
+
+Say that the bodies come from a trained network, and name it. The probability is not a chance of being right. The name of the network does not show the channel type, and no network was trained on distributary channels. A network that marks nothing does not show that there is no channel or karst.
 
 ## An attribute for a static model
 
