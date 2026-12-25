@@ -31,6 +31,8 @@ Tools that need an area refuse a line. The message names the alternative.
 Run `seismic_line_ties` before you compare picks between lines.
 - Give a `z_range` with strong, flat reflections around the target. Do not use the full trace.
 - If one line ties a well, name it in `fixed_lines`. Its shift stays zero.
+- If a 3D survey covers part of the lines, give the 3D volume as `survey_3d`. Do not cut sections from it. The survey stays fixed, and `against_survey` gives the shift and the phase of each line.
+- If nothing is fixed, the shifts only bring the lines to each other. Do not compare such a map with a well or a 3D survey.
 - Read each crossing: the shift, the phase, and the correlation before and after. A low correlation means that the crossing is not used.
 - `shift_to_subtract` gives one value for each line. If `fit_is_tested` is false, no closed loop of crossings exists. Then the fit cannot show an error.
 - If the phase differs by more than 45 degrees, a peak on one line is not the same event as a peak on the other. Check the polarity and the processing of the two lines.
@@ -50,7 +52,7 @@ A mis-tie that differs between crossings of the same line is not a constant shif
 
 - State the number of lines, their spacing and directions, and the largest mis-tie before and after the shifts.
 - State the left-out-line error with each depth or closure.
-- 2D lines and a 3D survey are not tied by `seismic_line_ties`. If both cover the target, compare them at the same X/Y on two sections, and report the difference.
+- If a 3D survey covers part of the lines, state the shift and the phase of each line against it, and the range of the shift along the line.
 - The person can open each line in the web app's Viewer. The crossing lines are marked there, and a click opens the other line.
 
 <!-- end of skill: seismic-2d-lines -->

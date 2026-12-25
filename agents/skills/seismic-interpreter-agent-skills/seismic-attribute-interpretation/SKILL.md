@@ -68,10 +68,10 @@ The tools here are general: one engine, driven by recipes. It serves faults when
      - it runs the per-sample reading as a second pass, and compares it.
 
      Report per body:
-     - `per_sample.category`: `confirmed` (the median of the body's per-sample mean excess is above the 95th percentile of the background traces), or `map-only` (seen in map view only). Report the `confirmed` bodies as the result (`result.reading.result`), and the `map-only` bodies as candidates (`reading.candidates`): keep them in the body table, and never count them as channels;
+     - `per_sample.category`: `confirmed` (the median of the body's per-sample mean excess is above the 95th percentile of the background traces), or `map-only` (seen in map view only). Report the `confirmed` bodies as the result (`result.reading.result`), and the `map-only` bodies as candidates (`reading.candidates`): never count them as channels. If the verdict says that no channel is shown, do not report the shapes;
      - `stacked_with`: vertically separate bodies in one corridor. Report them apart;
      - `stratal.joined_across_faults`;
-     - the notes in warnings. A body elongated less than 2:1 may be two channels touching in plan. Its level, top and base follow the strongest bounding reflection (typically a few samples off the fill). So the thickness is an estimate, and below the tuning thickness an upper bound.
+     - the notes in warnings. A body elongated less than 2:1 may be two channels touching in plan. Its level, top and base follow the strongest bounding reflection, so the thickness is an estimate, and below the tuning thickness an upper bound.
 
      Every constraint bounds the bodies (`constraints`). Seeds, `qc_sweep` and `cross_check` do not run in stratal mode (`constraints_detail.not_applied`). Use `segmentation='per_sample'` for them.
 
