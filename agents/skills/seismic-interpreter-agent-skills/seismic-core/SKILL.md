@@ -121,7 +121,7 @@ Write each entry as one string. Do not list your own unfinished outputs here: pu
 
 No tool serves these analyses:
 - Closure, bodies, fault planes and time slices on one 2D line (see seismic-2d-lines).
-- Velocity models that vary laterally. No tool uses one. Use a 1D function with `seismic_depth_residual_correction` at the wells, or ask the `user` for a depth-converted product.
+- Interval or instantaneous velocity volumes, and depth from RMS or stacking velocities without wells. Give average velocity, or RMS velocity with wells, to `seismic_velocity_model`.
 - Fault-dependent closure, juxtaposition and fault seal. structural_geology owns them.
 - 4D time-shift volumes and time-strain volumes at full sample resolution. `seismic_4d_difference` gives one value per 100 ms window.
 - CRS reprojection.
