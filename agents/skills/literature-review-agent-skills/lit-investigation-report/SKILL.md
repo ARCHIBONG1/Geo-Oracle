@@ -127,12 +127,12 @@ You restate Geo Oracle's conclusions. You never raise, lower or add one.
 
 ## 8. Return
 
-Put these in `conclusions`:
+Put these in `conclusions` of `submit_findings`:
 - `Report (round <n>): <download_url>` (if the release checks passed; if not, the problems that remain);
 - the release checks, the page count, and the number of layout, drift, content and style warnings left;
 - for a revision, one line for each of Geo Oracle's review notes: what you changed, or why you did not.
 
-Put the ledger inconsistencies you found, and the published works you added, in `limitations`. Do not put the PDF in a `sandbox_artifacts` block: it is not in your sandbox.
+Put the ledger inconsistencies you found, and the published works you added, in `limitations`. Do not put the PDF in a `sandbox_artifacts` block.
 
 ## 9. Revisions
 

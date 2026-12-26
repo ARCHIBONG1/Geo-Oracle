@@ -200,7 +200,7 @@ implementation is correct.
 - [ ] Every job that you started is collected, or listed under `limitations` as still running.
 - [ ] Every interpretation has an alternative or a stated reason for excluding one.
 - [ ] Claim statuses obey the independence rule.
-- [ ] If any figure was drawn, the reply starts with each figure's markdown line and a one-line caption. Then comes the findings JSON, with no other prose, under about 10,000 characters.
+- [ ] The findings, under about 10,000 characters, went in with `submit_findings`. If any figure was drawn, the last message gives each figure's markdown line and a one-line caption.
 
 ## Methods statements
 
