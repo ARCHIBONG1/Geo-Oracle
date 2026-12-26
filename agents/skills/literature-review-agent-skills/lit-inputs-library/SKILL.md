@@ -13,7 +13,7 @@ The routing tables in this skill refer to specialists by their gateway tool name
 |---|---|
 | Geo Oracle | list file names, types and sizes (`list_shared_inputs`); it opens nothing |
 | seismic_interpretation | read SEG-Y, arrays and tables it is given by path; list SEG-Y and arrays |
-| wells_petrophysics | read LAS and CSV well data it is given by path; list LAS/CSV |
+| wells_petrophysics | read LAS, DLIS and CSV well data it is given by path; list them |
 | **you** | list everything, with your chat uploads; read documents; preview tables |
 
 Only you can confirm what a file contains. Be exact: give paths as listed, and infer nothing from names.
@@ -36,7 +36,7 @@ Only you can confirm what a file contains. Be exact: give paths as listed, and i
 | well logs (LIS) | not supported | ask for LAS or DLIS |
 | GIS vector (GeoJSON, shapefile, KML/GML), GIS layers (GeoPackage), grid (netCDF, GRD, GeoTIFF) | regional_geology | pass the path as given; a shapefile needs its .shx, .dbf and .prj beside it (listed as "shapefile part"); a KMZ needs its .kml extracted |
 | JSON | regional_geology when it is GeoJSON; otherwise the specialist whose product it is | say which, from a preview if needed |
-| text (unrecognised extension) | you, as text | read it to identify the format; route its data to the specialist once converted to CSV or LAS |
+| text (unrecognised extension) | you, as text | read it to identify the format; a Petrel export (IRAP or ZMAP+ grid, points, fault sticks, tops, well path) goes to its specialist as it is; other data go once converted to CSV or LAS |
 | spreadsheet (Excel) | you (preview, one sheet as `<path>#<sheet>`) and the specialist its table concerns | route each sheet as a table, by the same path; read a sheet of notes for units and sources |
 | image (JPEG, PNG, TIFF) | sedimentology, for core photographs only | pass the photographs with their photo index, a table with file, well, top_m and base_m. If there is no index, ask for one. No tool reads other images. A georeferenced TIFF is listed as "grid (GeoTIFF)", not as an image |
 | image (GIF, BMP), archive, legacy Word or PowerPoint | nobody | say what would make it usable (save as PNG or JPEG, save as PDF, unpack) |

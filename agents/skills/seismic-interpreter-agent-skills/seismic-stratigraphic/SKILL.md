@@ -62,7 +62,7 @@ Use `seismic_detect_terminations` on sections along and across depositional dip 
 
 ## Not available
 
-No tool serves Wheeler (chronostratigraphic) transforms or automatic sequence-stratigraphic interpretation. Use terminations, key surfaces and stratal slices, and say that a Wheeler diagram could not be produced.
+No tool serves Wheeler (chronostratigraphic) transforms or automatic sequence-stratigraphic interpretation. Use terminations, key surfaces and stratal slices, and say that you made no Wheeler diagram. `stratigraphy` draws one from its correlation panel and age models.
 
 ## Uncertainty to report
 

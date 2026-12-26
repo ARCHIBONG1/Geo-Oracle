@@ -17,7 +17,7 @@ The tools here are general: one engine, driven by recipes. It serves faults when
 | Second opinion | `seismic_compare_extractions` | `pieces`: what each method drew at a place, and if the reflectors step there; `differences`: where only one drew |
 | Figure of any body volume | `seismic_render_extraction` | inline, crossline and z slices with each body coloured, map footprints |
 | Cross-check any structure against discontinuity attributes | `seismic_structure_qc` | per body its share in the attribute's anomalous tail; the share of the tail the structure captures; tall anomalies no body explains |
-| Hand bodies to other specialists | `seismic_publish_bodies` | a `body_set` product (footprints in X/Y, sizes, orientation, channel/karst/fault metrics, stability, resolution flags) for prospect_target, structural_geology and sedimentology |
+| Hand bodies to other specialists | `seismic_publish_bodies` | a `body_set` product (footprints in X/Y, sizes, orientation, channel/karst/fault metrics, stability, resolution flags) for static_modelling and sedimentology |
 
 ## When fault likelihood looks poor (your judgement)
 
