@@ -62,7 +62,7 @@ When the brief gives you a revised report, you are no longer a first reader: you
 
 ## 6. What to return
 
-Hand in the findings with `submit_findings`, as usual. `conclusions` is a list of strings: one string for each answer and for each list item, each starting with its heading:
+Return the findings as usual. `conclusions` is a list of strings: one string for each answer and for each list item, each starting with its heading:
 
 - `Answers:` one entry for each question: the question's number, your answer, where you found it, and `clear`, `inferred` or `not found`.
 - `What I take from this report:` your five sentences.

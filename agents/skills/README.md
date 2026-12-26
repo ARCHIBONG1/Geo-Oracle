@@ -59,7 +59,7 @@ rule sometimes appears in two packs in different words.
 name: seismic-core
 description: Core operating procedure for every seismic interpretation task -
   task reading, tool-result handling, provenance citation, evidence
-  classification, claim status, missing-data format and the findings JSON.
+  classification, claim status, missing-data format and the findings.
   Load at the start of every task.
 ---
 
@@ -291,15 +291,18 @@ builds from a specialist's reply.
 the skill says what to return
         │
         ▼
-the specialist returns one JSON object
+the specialist returns one block for each section
         │
         ▼
 parse_findings()  ──▶  SpecialistFindings  ──▶  identifiers scoped as <task_id>/E1 ...  ──▶  Geo Oracle
 ```
 
-A skill that drifts from the model raises no error: the reply fails to parse and
-reaches Geo Oracle as raw text with a warning. The content survives, but it is
-no longer structured evidence. The core skills and the reply models in
+A specialist writes each section in its own fenced block (a line
+```` ```json claims ````, the JSON value, a closing fence), so a slip costs that
+section and no other. The gateway asks the specialist once, in the same chat, to
+send the missing or faulty sections again. A skill that drifts from the model
+therefore raises no error, but it costs that extra turn each time, and a section
+that is still wrong reaches Geo Oracle as raw text with a warning. The core skills and the reply models in
 `geological_mcp.py` must therefore be changed together.
 
 ## The packs

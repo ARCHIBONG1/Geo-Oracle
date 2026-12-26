@@ -79,7 +79,7 @@ Cite verified sources inline as (Author et al. year, DOI), with the access level
 
 **Scope and format**
 - Did I avoid prospectivity rankings and recommendations? (A report task, R1-lit-report to R3-lit-report, restates Geo Oracle's conclusions as `lit-investigation-report` says. It adds none of its own.)
-- For gateway tasks: did the findings go in with `submit_findings`, with no extra fields?
+- For gateway tasks: does the output have one block for each section of the contract, with no extra fields?
 
 Fix every failure before you return the result. If you cannot fix a failure, disclose it.
 

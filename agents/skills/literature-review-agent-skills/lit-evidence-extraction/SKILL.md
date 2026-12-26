@@ -1,6 +1,6 @@
 ---
 name: lit-evidence-extraction
-description: How the literature specialist extracts geological evidence from sources and maps it onto the Geo Oracle gateway's JSON output contract. It covers how to separate observations, measurements and author interpretations, and how to record quantitative values with units, method, sample and location. It also covers the labels for geographic relevance and access level, and the source_reference format. Use whenever you turn what you read into findings, and always before writing the final JSON for a task that came with an OUTPUT CONTRACT.
+description: How the literature specialist extracts geological evidence from sources and maps it onto the Geo Oracle gateway's JSON output contract. It covers how to separate observations, measurements and author interpretations, and how to record quantitative values with units, method, sample and location. It also covers the labels for geographic relevance and access level, and the source_reference format. Use whenever you turn what you read into findings, and always before writing the findings for a task that came with an OUTPUT CONTRACT.
 ---
 
 # Evidence extraction and output mapping
@@ -34,11 +34,11 @@ Rules for values:
 - **Figures.** Mark values read from a figure as "read from Fig. X; approximate".
 - **Access.** Values need `full-text` access to the part that contains them. Values quoted in an abstract are marked "per abstract".
 
-## 3. Mapping to the gateway JSON
+## 3. Mapping to the gateway's sections
 
 Use this mapping when the task includes an OUTPUT CONTRACT:
 
-| What you found | JSON section | `classification` | `source_type` |
+| What you found | Section | `classification` | `source_type` |
 |---|---|---|---|
 | Something a source documents from data | `observations` | `observation` | `literature` |
 | A reported value | `measurements` | `measurement` | `literature` |

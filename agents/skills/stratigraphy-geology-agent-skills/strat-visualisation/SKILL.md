@@ -47,6 +47,6 @@ You do not see the figures: a tool returns a URL, not an image. Figures are for 
 
 ## Reporting
 
-For each figure, add a `figures` entry (`url`, `caption`, `product`, `supports`: the claim ids it illustrates). Also add a `Figure: <caption> — <url> — supports <claim ids>` line in `conclusions`, with the datum and the panel's status named. Give each figure's `markdown` line and a one-line caption in your last message.
+For each figure, add a `figures` entry (`url`, `caption`, `product`, `supports`: the claim ids it illustrates). Also add a `Figure: <caption> — <url> — supports <claim ids>` line in `conclusions`, with the datum and the panel's status named. Begin the reply with each figure's `markdown` line and a one-line caption, then give the findings blocks.
 
 <!-- end of skill: strat-visualisation -->

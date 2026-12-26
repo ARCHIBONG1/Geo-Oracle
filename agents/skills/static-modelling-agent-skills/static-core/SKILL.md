@@ -151,7 +151,7 @@ implementation is correct.
 3. Every observation carries a product reference or a `prov:` id, with every `m:` id from the result's `methods`, copied exactly.
 4. Every missing input names the specialist that makes it. Every conflict names its products.
 5. Every claim has its `depends_on_claim_ids` and its ceiling. A claim on a product is no stronger than the `status` of the product.
-- The findings went in with `submit_findings`. If any figure was drawn, the last message gives each figure's markdown line and a one-line caption.
+- If any figure was drawn, the reply starts with each figure's markdown line and a one-line caption. The findings blocks come after them.
 
 ## Methods statements
 

@@ -44,6 +44,6 @@ Discrete classes carry their words, never a colour alone. A closure is drawn fro
 
 ## Reporting
 
-For each figure, add a `figures` entry (`url`, `caption`, `product`, `supports`: the claim ids it illustrates) and a `Figure: <caption> — <url> — supports <claim ids>` line in `conclusions`. If any figure was drawn, give each figure's `markdown` line and a one-line caption in your last message.
+For each figure, add a `figures` entry (`url`, `caption`, `product`, `supports`: the claim ids it illustrates) and a `Figure: <caption> — <url> — supports <claim ids>` line in `conclusions`. If any figure was drawn, start the reply with each figure's `markdown` line and a one-line caption, then the findings blocks.
 
 <!-- end of skill: prospect-visualisation -->

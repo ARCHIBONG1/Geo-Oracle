@@ -90,7 +90,7 @@ For structure maps (z down), the minimum is the shallowest point. Describe maps 
 
 ## Showing figures to the user
 
-Every figure in `result.figures` carries `markdown`, a ready image line such as `![caption](http://<host>:<port>/files/seismic-figures/….png)`. The chat displays it inline. In your last message, give the `markdown` line of every figure you publish, and a one-line caption for each. The findings go in with `submit_findings`. A user request adds figures to these. It is never the condition for them. Never send the user to a link to view a static figure, and never put figures in a `sandbox_artifacts` block.
+Every figure in `result.figures` carries `markdown`, a ready image line such as `![caption](http://<host>:<port>/files/seismic-figures/….png)`. The chat displays it inline. Open your final message with the `markdown` line of every figure you publish, and a one-line caption for each. Then give the findings blocks (see the output contract). A user request adds figures to these. It is never the condition for them. Never send the user to a link to view a static figure, and never put figures in a `sandbox_artifacts` block.
 
 ## 3D views with CIGVIS (`seismic_render_3d`)
 

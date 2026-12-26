@@ -13,7 +13,8 @@ A specialist result is evidence to be evaluated, not a verdict. Review every res
 - **`scientific_status`**:
   - `insufficient_data` or `cannot_determine`: record it as a result. If it replaces a requested product, see section 5a.
   - `requires_clarification`: answer it through a follow-up in the same session, or by asking the user.
-  - `not_evaluated`: the reply could not be parsed. Read `raw_output` with extra care, since nothing in it has been validated.
+  - `not_evaluated`: unreadable reply. `raw_output` is not validated.
+  - A section that a warning calls missing is not empty.
 - **`warnings`**:
   - Parse repairs mean the specialist did not follow the output contract; check the rest with care.
   - "Unresolved … reference" means a claim cites evidence that does not exist in the result, so treat that link as unsupported.

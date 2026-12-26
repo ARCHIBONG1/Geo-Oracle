@@ -153,7 +153,7 @@ implementation is correct.
 3. Every model with its ledger; the alternative built and tested where possible.
 4. Core depths shifted to log depth before any comparison; the depth reference stated.
 5. Descriptions made from photographs flagged image-derived; no feature stated as read from a photograph; analogues tagged; products as `Product:` lines; figures as `Figure:` lines.
-- The findings went in with `submit_findings`. If any figure was drawn, the last message gives each figure's markdown line and a one-line caption.
+- If any figure was drawn, the reply starts with each figure's markdown line and a one-line caption. The findings blocks come after them.
 
 ## Methods statements
 

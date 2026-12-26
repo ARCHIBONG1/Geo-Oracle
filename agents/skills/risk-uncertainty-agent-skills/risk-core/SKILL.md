@@ -150,7 +150,7 @@ implementation is correct.
 3. No new geology; every request addressed to its owner with a mode and a neutral framing.
 4. Every shared entry once; every contradiction with both sides.
 5. In follow-up: every attempt reported, succeeded or not.
-- The findings went in with `submit_findings`. If any figure was drawn, the last message gives each figure's markdown line and a one-line caption.
+- If any figure was drawn, the reply starts with each figure's markdown line and a one-line caption. The findings blocks come after them.
 
 ## Methods statements
 

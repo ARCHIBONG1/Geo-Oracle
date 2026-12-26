@@ -166,7 +166,7 @@ implementation is correct.
 3. Correlation in TVDSS; every pick with MD and TVDSS.
 4. The alternative panel built where possible, and compared.
 5. Products as `Product: …` lines; figures as `Figure: …` lines.
-- The findings went in with `submit_findings`. If any figure was drawn, the last message gives each figure's markdown line and a one-line caption.
+- If any figure was drawn, the reply starts with each figure's markdown line and a one-line caption. The findings blocks come after them.
 
 ## Methods statements
 

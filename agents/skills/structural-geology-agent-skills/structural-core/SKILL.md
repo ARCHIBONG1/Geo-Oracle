@@ -169,7 +169,7 @@ implementation is correct.
 4. Every parameter sourced or flagged as an assumption with its range.
 5. Alternatives stated where the data permit.
 6. Products as `Product: …` lines; figures as `Figure: …` lines.
-- The findings went in with `submit_findings`. If any figure was drawn, the last message gives each figure's markdown line and a one-line caption.
+- If any figure was drawn, the reply starts with each figure's markdown line and a one-line caption. The findings blocks come after them.
 
 ## Methods statements
 

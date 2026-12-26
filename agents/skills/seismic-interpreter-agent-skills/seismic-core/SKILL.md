@@ -1,6 +1,6 @@
 ---
 name: seismic-core
-description: Core operating procedure for every seismic interpretation task. It covers task reading, tool-result handling, provenance citation, evidence classification and claim status. It also covers the missing-data format and the findings JSON. Load at the start of every task.
+description: Core operating procedure for every seismic interpretation task. It covers task reading, tool-result handling, provenance citation, evidence classification and claim status. It also covers the missing-data format and the findings. Load at the start of every task.
 ---
 
 # Seismic core procedure
@@ -200,7 +200,7 @@ implementation is correct.
 - [ ] Every job that you started is collected, or listed under `limitations` as still running.
 - [ ] Every interpretation has an alternative or a stated reason for excluding one.
 - [ ] Claim statuses obey the independence rule.
-- [ ] The findings, under about 10,000 characters, went in with `submit_findings`. If any figure was drawn, the last message gives each figure's markdown line and a one-line caption.
+- [ ] If any figure was drawn, the reply starts with each figure's markdown line and a one-line caption. Then come the findings blocks, one for each section, with no other prose, under about 10,000 characters.
 
 ## Methods statements
 
